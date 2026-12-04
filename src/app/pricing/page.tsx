@@ -23,7 +23,7 @@ import { breadcrumbSchema, pricingProductSchema, faqSchema } from '@/lib/structu
 export const metadata: Metadata = pageMetadata({
   title: 'Pricing — Free Forever, Pro from $19/mo',
   description:
-    'Clienter pricing: a free forever plan, Pro from $19/month and Ultra from $39/month (₹199 and ₹799 in India). Every plan includes the whole product.',
+    'Clienter pricing: a free forever plan, Pro from $19/month and Ultra from $39/month (₹399 and ₹799 in India). Every plan includes the whole product.',
   path: '/pricing',
   keywords: [
     'Clienter pricing',
@@ -322,7 +322,7 @@ const PRICING_FAQS = [
   },
   {
     q: 'Which currency am I billed in?',
-    a: 'Two billing regions, and you are in one of them. In India you are billed in Indian Rupees through Razorpay, which supports UPI, cards, net banking and wallets: ₹199 a month for Pro and ₹799 for Ultra. Everywhere else you are billed in US Dollars through PayPal: $19 a month for Pro and $39 for Ultra. These are two separate price lists, not one converted into the other, so the figure you see is the figure you pay.',
+    a: 'Two billing regions, and you are in one of them. In India you are billed in Indian Rupees through Razorpay, which supports UPI, cards, net banking and wallets: ₹399 a month for Pro and ₹799 for Ultra. Everywhere else you are billed in US Dollars through PayPal: $19 a month for Pro and $39 for Ultra. These are two separate price lists, not one converted into the other, so the figure you see is the figure you pay.',
   },
   {
     q: 'How is my billing region decided, and can I change it?',

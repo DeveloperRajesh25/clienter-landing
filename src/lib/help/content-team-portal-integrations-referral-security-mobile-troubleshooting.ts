@@ -202,7 +202,7 @@ export const HELP_REMAINING: Record<string, HelpArticle> = {
         heading: 'Don\'t want to upgrade?',
         level: 2,
         content: 'You can also free up a seat by removing an inactive team member. Go to Settings → Team, click the three-dot menu next to the member, and select "Remove Member." The seat becomes available immediately.',
-        callout: { type: 'tip', text: 'Pro at ₹199/month gives you 5 seats — great value for small teams just getting started.' }
+        callout: { type: 'tip', text: 'Pro at ₹399/month gives you 5 seats — great value for small teams just getting started.' }
       }
     ],
     relatedLinks: [

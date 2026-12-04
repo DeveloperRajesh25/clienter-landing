@@ -42,7 +42,7 @@ export const CLIENTER_VS_FRESHSALES: ComparePageConfig = {
     { feature: 'Live profit dashboard', clienter: 'Built in', other: 'Sales reporting, not profit/expenses' },
     { feature: 'Built-in phone & AI', clienter: 'Not the focus', other: 'Yes — phone, email, Freddy AI' },
     { feature: 'Learning curve', clienter: 'Set up in an afternoon', other: 'Approachable; more to configure' },
-    { feature: 'Pricing', clienter: 'Free, or Pro ₹199/mo (launch)', other: 'Free tier; paid scales per user' },
+    { feature: 'Pricing', clienter: 'Free, or Pro ₹399/mo flat', other: 'Free tier; paid scales per user' },
   ],
   clienterPros: [
     'Clients, projects, invoices, payments, and a portal in one tool',
@@ -72,7 +72,7 @@ export const CLIENTER_VS_FRESHSALES: ComparePageConfig = {
     heading: 'Pricing: a sales CRM vs an all-in-one',
     body: [
       'Freshsales offers a free tier and paid plans that scale as you add users and move up tiers, and because Freshworks is Indian-founded, rupee pricing is available. It is fair value for a sales team, but it is a sales CRM — to match what Clienter does, you would add separate tools for project delivery and GST invoicing, and those become extra cost and extra logins.',
-      'Clienter is all-in-one. There is a Free plan forever (up to 3 clients and 5 projects, with the full pipeline, invoicing, and meetings), Pro at $19/month (₹199 in India) — up to 20 clients, 40 projects, 5 team members, and the branded portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything. No per-seat sales-team pricing, because Clienter is not built for a sales floor.',
+      'Clienter is all-in-one. There is a Free plan forever (up to 3 clients and 5 projects, with the full pipeline, invoicing, and meetings), Pro at $19/month (₹399 in India) — up to 20 clients, 40 projects, 5 team members, and the branded portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything. No per-seat sales-team pricing, because Clienter is not built for a sales floor.',
       'The honest summary: Freshsales can be affordable as a sales CRM, especially on its free tier, but a full client-services setup means bolting on delivery and invoicing tools. Clienter bundles the pipeline, projects, invoicing, payments, and a portal into one low monthly price.',
     ],
   },
@@ -118,7 +118,7 @@ export const CLIENTER_VS_FRESHSALES: ComparePageConfig = {
     },
     {
       q: 'Which is cheaper, Clienter or Freshsales?',
-      a: 'Freshsales has a free tier and paid plans priced per user, and you would still add tools for delivery and invoicing. Clienter has a Free plan forever, with paid plans from $19/month (₹199 in India) that already include projects, invoicing, payments, and a portal — so for an all-in-one setup Clienter is usually the more affordable path.',
+      a: 'Freshsales has a free tier and paid plans priced per user, and you would still add tools for delivery and invoicing. Clienter has a Free plan forever, with paid plans from $19/month (₹399 in India) that already include projects, invoicing, payments, and a portal — so for an all-in-one setup Clienter is usually the more affordable path.',
     },
   ],
   related: [

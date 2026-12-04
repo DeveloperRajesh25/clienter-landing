@@ -85,18 +85,18 @@ export const HONEYBOOK_ALTERNATIVE: AlternativePageConfig = {
     heading: 'Priced in rupees, ready for GST',
     body: [
       'This is the honest heart of the comparison. HoneyBook is a paid, USD-priced product; for an Indian creative that converts to a meaningful monthly cost, with no free tier to grow into and no GST invoicing when you need to bill a client properly.',
-      'Clienter starts free forever — up to 3 clients and 5 projects, with the full pipeline, proposals, GST invoicing, and meetings included. Pro is $19/month (₹199 in India) and adds the branded client portal for every client and higher limits, while Ultra at $39/month (₹799 in India) removes limits entirely. Your data exports anytime, so moving in — or back out — is never a trap.',
+      'Clienter starts free forever — up to 3 clients and 5 projects, with the full pipeline, proposals, GST invoicing, and meetings included. Pro is $19/month (₹399 in India) and adds the branded client portal for every client and higher limits, while Ultra at $39/month (₹799 in India) removes limits entirely. Your data exports anytime, so moving in — or back out — is never a trap.',
     ],
   },
   faqHeading: 'HoneyBook alternative FAQs',
   faqs: [
     {
       q: 'What is the best HoneyBook alternative in India?',
-      a: 'For Indian creatives, the best HoneyBook alternative is one that keeps the smooth proposal-to-payment flow but adds GST invoicing and rupee pricing. Clienter does exactly that — proposals with e-signature, GST invoices, projects, payments, and a client portal in one tool, starting free and with Pro at $19/month (₹199 in India).',
+      a: 'For Indian creatives, the best HoneyBook alternative is one that keeps the smooth proposal-to-payment flow but adds GST invoicing and rupee pricing. Clienter does exactly that — proposals with e-signature, GST invoices, projects, payments, and a client portal in one tool, starting free and with Pro at $19/month (₹399 in India).',
     },
     {
       q: 'Is Clienter cheaper than HoneyBook?',
-      a: 'For most Indian creatives, yes. HoneyBook is USD-priced with no lasting free tier, while Clienter has a free plan forever and paid plans in rupees from ₹199/month. The exact gap depends on the exchange rate and the HoneyBook plan you’d pick, so it’s worth comparing current prices on both sites.',
+      a: 'For most Indian creatives, yes. HoneyBook is USD-priced with no lasting free tier, while Clienter has a free plan forever and paid plans in rupees from ₹399/month. The exact gap depends on the exchange rate and the HoneyBook plan you’d pick, so it’s worth comparing current prices on both sites.',
     },
     {
       q: 'Does Clienter do proposals and contracts like HoneyBook?',
@@ -111,7 +111,7 @@ export const HONEYBOOK_ALTERNATIVE: AlternativePageConfig = {
     { href: '/alternatives/dubsado-alternative', label: 'Dubsado alternative', desc: 'Another creative-suite alternative for India.' },
     { href: '/alternatives/bonsai-alternative', label: 'Bonsai alternative', desc: 'A rupee-priced take on the all-in-one freelancer tool.' },
     { href: '/for/freelancers', label: 'For Freelancers', desc: 'How Clienter fits a creative freelance business.' },
-    { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+    { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
   ],
   ctaTitle: 'Get a creative suite built for India',
   ctaSubtitle: 'Start Clienter free and run proposals, GST invoices, and payments in rupees.',

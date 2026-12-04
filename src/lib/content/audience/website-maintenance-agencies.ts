@@ -134,7 +134,7 @@ export const WEBSITE_MAINTENANCE_AGENCIES: AudiencePageConfig = {
     heading: 'Pricing that suits a growing book',
     body: [
       'Free covers 3 clients and 5 projects with the whole product, including recurring invoices and client portals — enough to run your first care plans properly before you pay anything. Free forever, no card.',
-      'Pro at $19/month (₹199 in India) covers 20 clients, 40 projects and 5 team members with branded portals, which fits most agencies early in their retainer push. A book of thirty or more maintenance clients belongs on Ultra at $39/month (₹799 in India) — unlimited clients, projects and team members. Since billing isn’t per seat, adding support staff doesn’t add cost.',
+      'Pro at $19/month (₹399 in India) covers 20 clients, 40 projects and 5 team members with branded portals, which fits most agencies early in their retainer push. A book of thirty or more maintenance clients belongs on Ultra at $39/month (₹799 in India) — unlimited clients, projects and team members. Since billing isn’t per seat, adding support staff doesn’t add cost.',
     ],
   },
   faqHeading: 'Website maintenance agency FAQs',

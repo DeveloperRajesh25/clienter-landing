@@ -138,7 +138,7 @@ export const SAAS_DEVELOPMENT_AGENCIES: AudiencePageConfig = {
     heading: 'One flat price for the whole studio',
     body: [
       'Free covers 3 clients and 5 projects with every feature on — pipeline, SOWs, phase boards, change logs, milestone and recurring invoicing, client portals. Free forever and no card to begin.',
-      'A small studio fits Pro at $19/month (₹199 in India) with 20 clients, 40 projects, 5 team members and branded portals. A shop running several long engagements at once takes Ultra at $39/month (₹799 in India) for unlimited clients, projects and team members. Nothing is charged per seat, so a hiring round never changes the software bill.',
+      'A small studio fits Pro at $19/month (₹399 in India) with 20 clients, 40 projects, 5 team members and branded portals. A shop running several long engagements at once takes Ultra at $39/month (₹799 in India) for unlimited clients, projects and team members. Nothing is charged per seat, so a hiring round never changes the software bill.',
     ],
   },
   faqHeading: 'SaaS development agency FAQs',

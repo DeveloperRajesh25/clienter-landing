@@ -84,7 +84,7 @@ export const DUBSADO_ALTERNATIVES: AlternativePageConfig = {
       {
         icon: Wallet,
         title: 'Free forever, then flat',
-        desc: 'Free with no card, then $19 or $39 a month (₹199 / ₹799 in India), five team members included on Pro.',
+        desc: 'Free with no card, then $19 or $39 a month (₹399 / ₹799 in India), five team members included on Pro.',
       },
       {
         icon: FolderKanban,
@@ -109,7 +109,7 @@ export const DUBSADO_ALTERNATIVES: AlternativePageConfig = {
     items: [
       {
         name: '1. Clienter — best if you want to start today',
-        desc: 'Leads, AI-assisted quotes, e-signed contracts, projects with budgets, a branded client portal, invoices in ~30 currencies, team payouts and payroll. Free forever, then $19 or $39 a month flat (₹199 / ₹799 in India). The honest trade against Dubsado: you lose the form builder and branching workflows entirely, and there is no time tracking or payment processing. Choose it if "I never finished setting it up" is why you are reading this page.',
+        desc: 'Leads, AI-assisted quotes, e-signed contracts, projects with budgets, a branded client portal, invoices in ~30 currencies, team payouts and payroll. Free forever, then $19 or $39 a month flat (₹399 / ₹799 in India). The honest trade against Dubsado: you lose the form builder and branching workflows entirely, and there is no time tracking or payment processing. Choose it if "I never finished setting it up" is why you are reading this page.',
       },
       {
         name: '2. Moxie — best gentler suite for one person',
@@ -152,7 +152,7 @@ export const DUBSADO_ALTERNATIVES: AlternativePageConfig = {
     body: [
       'Dubsado’s pricing page, read on 4 October 2026, listed two plans — Starter and Premier — and a free trial. The figures themselves were not rendered in the HTML we read, so we are not going to print a number we cannot stand behind. Open their page, which is linked below, before you budget.',
       'The others, monthly, from their own pages on the same date. HoneyBook: $36 Starter, $59 Essentials, $129 Premium ($29 / $49 / $109 annually), with promotional rates also showing. Bonsai, per user: $15 Basic, $25 Essentials, $39 Premium, $59 Elite. Plutio: $19 Core (9 active clients), $49 Pro, $199 Max. Moxie: roughly $12 to $40 with an ambiguous monthly/annual split.',
-      'Clienter: free forever, then $19 a month for Pro and $39 for Ultra, billed in USD through PayPal — or ₹199 and ₹799 in INR through Razorpay in India. Flat for the workspace, five team members on Pro, unlimited on Ultra.',
+      'Clienter: free forever, then $19 a month for Pro and $39 for Ultra, billed in USD through PayPal — or ₹399 and ₹799 in INR through Razorpay in India. Flat for the workspace, five team members on Pro, unlimited on Ultra.',
       'The real cost of Dubsado is not on its pricing page, though. It is the weekend you spend building workflows, which is either the best investment you make this quarter or a weekend you never get back, depending entirely on whether you finish. That is the number to estimate honestly before you compare subscriptions.',
     ],
   },

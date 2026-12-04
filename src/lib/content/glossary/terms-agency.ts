@@ -94,7 +94,7 @@ export const AGENCY_TERMS: GlossaryTermConfig[] = [
       { href: '/features/verified-reviews', label: 'Verified Reviews', desc: 'Turn finished work into proof.' },
       { href: '/crm-for-freelancers', label: 'CRM for Freelancers', desc: 'Keep every happy client on file.' },
       { href: '/features/project-management', label: 'Project Management', desc: 'Deliver work worth praising.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399.' },
     ],
     relatedTerms: [
       { term: 'Case study', slug: 'case-study' },
@@ -190,7 +190,7 @@ export const AGENCY_TERMS: GlossaryTermConfig[] = [
       { href: '/features/invoicing', label: 'Invoicing', desc: 'Bill for hours and costs cleanly.' },
       { href: '/features/project-management', label: 'Project Management', desc: 'Track the work as it grows.' },
       { href: '/project-management-crm', label: 'Project Management CRM', desc: 'Projects and billing together.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399.' },
     ],
     relatedTerms: [
       { term: 'Fixed bid', slug: 'fixed-bid' },
@@ -222,7 +222,7 @@ export const AGENCY_TERMS: GlossaryTermConfig[] = [
       { href: '/features/invoicing', label: 'Invoicing', desc: 'Invoice a fixed price cleanly.' },
       { href: '/features/project-management', label: 'Project Management', desc: 'Keep the agreed scope on record.' },
       { href: '/project-management-crm', label: 'Project Management CRM', desc: 'Scope, work, and billing in one.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399.' },
     ],
     relatedTerms: [
       { term: 'Time and materials', slug: 'time-and-materials' },

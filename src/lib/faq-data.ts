@@ -22,7 +22,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: 'How much does Clienter cost?',
-    a: 'Three plans. Free is $0 forever: up to 3 clients, 5 projects, 1 teammate and 20 active leads, plus the client portal for one client and Google Calendar sync. Pro is $19 a month, or ₹199 a month if you bill in India: up to 20 clients, 40 projects, 5 team members and 200 active leads, the portal for every client, auto-invoiced retainers and lead reminders. Ultra is $39 a month, or ₹799 in India: unlimited clients, projects, leads and team members, plus payroll, white-label branding, a custom portal domain and lead integrations. Outside India you pay in USD through PayPal; in India you pay in INR through Razorpay. Start free and upgrade whenever you outgrow it.',
+    a: 'Three plans. Free is $0 forever: up to 3 clients, 5 projects, 1 teammate and 20 active leads, plus the client portal for one client and Google Calendar sync. Pro is $19 a month, or ₹399 a month if you bill in India: up to 20 clients, 40 projects, 5 team members and 200 active leads, the portal for every client, auto-invoiced retainers and lead reminders. Ultra is $39 a month, or ₹799 in India: unlimited clients, projects, leads and team members, plus payroll, white-label branding, a custom portal domain and lead integrations. Outside India you pay in USD through PayPal; in India you pay in INR through Razorpay. Start free and upgrade whenever you outgrow it.',
   },
   {
     q: 'Which currencies can I invoice my clients in?',

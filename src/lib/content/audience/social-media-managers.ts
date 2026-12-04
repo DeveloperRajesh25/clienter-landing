@@ -125,14 +125,14 @@ export const SOCIAL_MEDIA_MANAGERS: AudiencePageConfig = {
     heading: 'Priced for social media rates, not enterprise ones',
     body: [
       'Start free forever — up to 3 clients and 5 projects with the full CRM pipeline, invoicing and meetings. For a social media manager taking on the first handful of brands, it’s enough to get properly organised before you spend a rupee.',
-      'When the roster grows, Pro is $19/month (₹199 in India) — up to 20 clients, 40 projects and 5 team members) and opens the branded client portal to every client that makes you look like the studio you’re becoming. Ultra at $39/month (₹799 in India) goes unlimited for when you’re running a full content pod. No per-seat pricing, no annual lock-in.',
+      'When the roster grows, Pro is $19/month (₹399 in India) — up to 20 clients, 40 projects and 5 team members) and opens the branded client portal to every client that makes you look like the studio you’re becoming. Ultra at $39/month (₹799 in India) goes unlimited for when you’re running a full content pod. No per-seat pricing, no annual lock-in.',
     ],
   },
   faqHeading: 'Social media manager FAQs',
   faqs: [
     {
       q: 'What’s the best client management for social media managers?',
-      a: 'The best client management for social media managers keeps many small clients, their content approvals and their monthly invoices in one place — instead of scattered across DMs. Clienter does exactly that, with content approval boards, onboarding forms, a branded client portal and recurring GST invoicing, free to start and Pro from ₹199/month.',
+      a: 'The best client management for social media managers keeps many small clients, their content approvals and their monthly invoices in one place — instead of scattered across DMs. Clienter does exactly that, with content approval boards, onboarding forms, a branded client portal and recurring GST invoicing, free to start and Pro from ₹399/month.',
     },
     {
       q: 'Does Clienter schedule or publish my social posts?',

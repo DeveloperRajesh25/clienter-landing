@@ -63,7 +63,7 @@ export const BILLING_INTEGRATIONS_PORTAL_DOCS: Record<string, DocPage> = {
     slug: 'billing/plans',
     title: 'Plan Comparison',
     metaTitle: 'Free vs Pro vs Ultra — Clienter Plan Comparison',
-    metaDescription: 'Compare Clienter Free, Pro (₹199/mo), and Ultra (₹799/mo) plans side by side — clients, projects, teammates, portal, integrations, and more.',
+    metaDescription: 'Compare Clienter Free, Pro (₹399/mo), and Ultra (₹799/mo) plans side by side — clients, projects, teammates, portal, integrations, and more.',
     breadcrumbs: [
       { label: 'Docs', href: '/docs' },
       { label: 'Billing', href: '/docs/billing' },
@@ -86,7 +86,7 @@ export const BILLING_INTEGRATIONS_PORTAL_DOCS: Record<string, DocPage> = {
         id: 'pricing',
         heading: 'Pricing',
         level: 2,
-        content: '**Free** — ₹0 forever. **Pro** — ₹199/month (international: $19/month via PayPal). **Ultra** — ₹799/month (international: $39/month via PayPal). All prices are inclusive of applicable taxes for Indian billing.',
+        content: '**Free** — ₹0 forever. **Pro** — ₹399/month (international: $19/month via PayPal). **Ultra** — ₹799/month (international: $39/month via PayPal). All prices are inclusive of applicable taxes for Indian billing.',
         callout: { type: 'info', text: 'Launch pricing is active right now. These rates are locked in for as long as your subscription stays active — even if prices increase later.' }
       },
       {
@@ -146,7 +146,7 @@ export const BILLING_INTEGRATIONS_PORTAL_DOCS: Record<string, DocPage> = {
         heading: 'How Proration Works',
         level: 3,
         content: 'When you upgrade mid-billing-cycle, Clienter calculates the unused days on your current plan and credits that amount toward the new plan. You only pay the difference for the remaining days. From the next cycle onward, you are billed the full amount of the new plan.',
-        callout: { type: 'tip', text: 'Example: If you upgrade from Pro (₹199) to Ultra (₹799) halfway through your cycle, you pay roughly ₹400 for the remaining 15 days, not the full ₹799.' }
+        callout: { type: 'tip', text: 'Example: If you upgrade from Pro (₹399) to Ultra (₹799) halfway through your cycle, you pay roughly ₹400 for the remaining 15 days, not the full ₹799.' }
       },
       {
         id: 'upgrade-confirmation',

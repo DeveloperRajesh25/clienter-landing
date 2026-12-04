@@ -130,7 +130,7 @@ export const SHOPIFY_DEVELOPERS: AudiencePageConfig = {
     heading: 'Start free, scale by usage not by seat',
     body: [
       'Free covers 3 clients and 5 projects with the full feature set — pipeline, proposals, boards, launch checklists, invoicing and the client portal. Free forever, no card required, nothing held back behind a tier.',
-      'Most working Shopify freelancers sit on Pro at $19/month (₹199 in India) for 20 clients, 40 projects, 5 team members and a branded portal per merchant. An agency running many stores and a stack of support retainers takes Ultra at $39/month (₹799 in India) for unlimited everything. There is no per-seat charge, so a second developer costs nothing extra.',
+      'Most working Shopify freelancers sit on Pro at $19/month (₹399 in India) for 20 clients, 40 projects, 5 team members and a branded portal per merchant. An agency running many stores and a stack of support retainers takes Ultra at $39/month (₹799 in India) for unlimited everything. There is no per-seat charge, so a second developer costs nothing extra.',
     ],
   },
   faqHeading: 'Shopify developer FAQs',

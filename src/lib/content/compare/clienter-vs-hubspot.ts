@@ -42,7 +42,7 @@ export const CLIENTER_VS_HUBSPOT: ComparePageConfig = {
     { feature: 'Marketing automation', clienter: 'Not the focus', other: 'Extensive' },
     { feature: 'Integrations ecosystem', clienter: 'Focused, growing', other: 'Very large' },
     { feature: 'Learning curve', clienter: 'Set up in an afternoon', other: 'Can be steep on paid tiers' },
-    { feature: 'Pricing', clienter: 'Free, or Pro ₹199/mo (launch)', other: 'Free CRM; paid tiers scale up fast' },
+    { feature: 'Pricing', clienter: 'Free, or Pro ₹399/mo flat', other: 'Free CRM; paid tiers scale up fast' },
   ],
   clienterPros: [
     'Clients, projects, invoices, payments, and a portal in one tool',
@@ -72,7 +72,7 @@ export const CLIENTER_VS_HUBSPOT: ComparePageConfig = {
     heading: 'Pricing: freelancer budget vs team budget',
     body: [
       'HubSpot’s CRM has a well-known free tier, and for a solo user that free CRM can go a long way. The cost question shows up when you need the paid Sales, Marketing, or Service hubs — those are priced for teams and scale up as you add seats and contacts, which can become a serious monthly line item for a one-person business.',
-      'Clienter keeps it simple: a Free plan forever (up to 3 clients and 5 projects, full pipeline, invoicing, and meetings), Pro at $19/month (₹199 in India) — up to 20 clients, 40 projects, 5 team members, and the branded portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything. There is no per-seat sales-team pricing because Clienter is not built for a sales floor.',
+      'Clienter keeps it simple: a Free plan forever (up to 3 clients and 5 projects, full pipeline, invoicing, and meetings), Pro at $19/month (₹399 in India) — up to 20 clients, 40 projects, 5 team members, and the branded portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything. There is no per-seat sales-team pricing because Clienter is not built for a sales floor.',
       'The honest summary: if you only ever use HubSpot’s free CRM, it costs nothing — but you will still need separate tools for projects, invoicing, and a client portal. Clienter bundles all of that into one low monthly price.',
     ],
   },
@@ -118,7 +118,7 @@ export const CLIENTER_VS_HUBSPOT: ComparePageConfig = {
     },
     {
       q: 'Which is cheaper, Clienter or HubSpot?',
-      a: 'Both have a free option. The difference is what you get: HubSpot’s free tier is a CRM only, so you add tools (and cost) for projects and invoicing. Clienter’s paid plans start at $19/month (₹199 in India) and already include projects, invoicing, and a client portal, so for an all-in-one setup Clienter is usually the more affordable path.',
+      a: 'Both have a free option. The difference is what you get: HubSpot’s free tier is a CRM only, so you add tools (and cost) for projects and invoicing. Clienter’s paid plans start at $19/month (₹399 in India) and already include projects, invoicing, and a client portal, so for an all-in-one setup Clienter is usually the more affordable path.',
     },
   ],
   related: [

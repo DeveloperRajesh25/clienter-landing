@@ -344,7 +344,7 @@ export const MISC_DOCS: Record<string, DocPage> = {
           'You share your unique referral link via any channel',
           'The prospect clicks the link and a 30-day attribution cookie is set',
           'The prospect signs up for a Clienter account',
-          'When they subscribe to Pro (₹199/mo) or Ultra (₹799/mo), your commission begins',
+          'When they subscribe to Pro (₹399/mo) or Ultra (₹799/mo), your commission begins',
           'You earn ₹40 (Pro) or ₹160 (Ultra) every billing cycle for up to 12 months'
         ]
       },

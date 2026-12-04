@@ -89,7 +89,7 @@ export const HELP_PROJECTS_LEADS_DOCUMENTS: Record<string, HelpArticle> = {
         id: 'plan-requirement',
         heading: 'Plan requirement',
         level: 3,
-        content: 'Retainer projects require a **Pro** (₹199/month) or **Ultra** (₹799/month) plan. Free plan users will see the option but will be prompted to upgrade.',
+        content: 'Retainer projects require a **Pro** (₹399/month) or **Ultra** (₹799/month) plan. Free plan users will see the option but will be prompted to upgrade.',
         callout: { type: 'info', text: 'Retainer billing is available on Pro and Ultra plans.' },
       },
     ],

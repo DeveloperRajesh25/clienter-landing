@@ -56,7 +56,7 @@ export const CLIENTER_VS_BONSAI: ComparePageConfig = {
     { feature: 'Free plan', clienter: 'Yes — free forever, no card', other: 'No free plan; 7-day trial' },
     {
       feature: 'Price (monthly, Oct 2026)',
-      clienter: '$19 or $39 flat (₹199 / ₹799 in India)',
+      clienter: '$19 or $39 flat (₹399 / ₹799 in India)',
       other: 'Basic $15, Essentials $25, Premium $39, Elite $59 — per user',
     },
   ],
@@ -91,7 +91,7 @@ export const CLIENTER_VS_BONSAI: ComparePageConfig = {
     heading: 'Pricing: per user vs per workspace',
     body: [
       'Bonsai’s own pricing page and its FAQ structured data, read on 4 October 2026, listed four tiers billed per user, per month: Basic $15, Essentials $25, Premium $39 and Elite $59, with lower rates when billed annually ($9, $19, $29 and $49). There is a 7-day free trial and no free-forever plan. The page is linked below — check it, because plans move.',
-      'Clienter is $19 a month for Pro and $39 for Ultra, billed in USD through PayPal, or ₹199 and ₹799 in INR through Razorpay if you are in India. Free is free forever with the whole product in it, for up to 3 clients and 5 projects. The number that matters: Pro includes five team members at that one price, and Ultra is unlimited, so adding a designer or a second developer does not change your bill.',
+      'Clienter is $19 a month for Pro and $39 for Ultra, billed in USD through PayPal, or ₹399 and ₹799 in INR through Razorpay if you are in India. Free is free forever with the whole product in it, for up to 3 clients and 5 projects. The number that matters: Pro includes five team members at that one price, and Ultra is unlimited, so adding a designer or a second developer does not change your bill.',
       'Work the sums for your own headcount. One person on Bonsai Basic is $15 against Clienter Pro at $19 — Bonsai wins. Three people who need proposals and invoicing are $75 a month on Essentials against $19 on Clienter Pro. At five, it is $125 against $19. That is the whole pricing argument, and it is arithmetic rather than opinion.',
       'What Bonsai’s price buys that Clienter’s does not: time tracking, a bookkeeping module and tax tooling, and a much larger template library. If you are solo and those matter to you, the per-user price is not a problem — you are the one user.',
     ],

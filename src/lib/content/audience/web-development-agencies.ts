@@ -130,7 +130,7 @@ export const WEB_DEVELOPMENT_AGENCIES: AudiencePageConfig = {
     heading: 'Everything free, limits that grow with the agency',
     body: [
       'Start free while you move your first builds in — the Free plan covers up to 3 clients and 5 projects with the full CRM pipeline, proposals, launch checklists, invoicing, and client portal, free forever and no card required. Every feature is included; only the usage limits scale.',
-      'For a working agency, Pro at $19/month (₹199 in India) covers up to 20 clients, 40 projects, and 5 team members with a branded portal for every client, while Ultra at $39/month (₹799 in India) removes the limits — unlimited clients, projects, and team members — for a shop running many sites and retainers at once. Because nothing is paywalled and there’s no per-seat charge, adding a developer or taking on a tenth project never changes what the software costs.',
+      'For a working agency, Pro at $19/month (₹399 in India) covers up to 20 clients, 40 projects, and 5 team members with a branded portal for every client, while Ultra at $39/month (₹799 in India) removes the limits — unlimited clients, projects, and team members — for a shop running many sites and retainers at once. Because nothing is paywalled and there’s no per-seat charge, adding a developer or taking on a tenth project never changes what the software costs.',
     ],
   },
   faqHeading: 'Web development agency FAQs',

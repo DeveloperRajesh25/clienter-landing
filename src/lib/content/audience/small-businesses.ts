@@ -129,7 +129,7 @@ export const SMALL_BUSINESSES: AudiencePageConfig = {
     heading: 'Full features free, limits that grow with you',
     body: [
       'Start on the Free plan and run a real business on it — clients, quotes, GST invoicing, bookings, and the team view are all included, free forever and no card needed. You’re not trialling a stripped-down version; you get the working toolset and simply have room for your first handful of clients and projects.',
-      'When the volume grows, Pro at $19/month (₹199 in India) raises the limits for a busy small team and gives every client a branded portal, while Ultra at $39/month (₹799 in India) removes the caps entirely — unlimited clients, jobs, and staff — for a business running at full tilt. Every feature stays available on every plan; you pay more only when the amount of work genuinely asks for it, never to unlock a button you needed all along.',
+      'When the volume grows, Pro at $19/month (₹399 in India) raises the limits for a busy small team and gives every client a branded portal, while Ultra at $39/month (₹799 in India) removes the caps entirely — unlimited clients, jobs, and staff — for a business running at full tilt. Every feature stays available on every plan; you pay more only when the amount of work genuinely asks for it, never to unlock a button you needed all along.',
     ],
   },
   faqHeading: 'Small business FAQs',

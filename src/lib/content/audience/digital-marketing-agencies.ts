@@ -125,14 +125,14 @@ export const DIGITAL_MARKETING_AGENCIES: AudiencePageConfig = {
     heading: 'Priced for a growing agency, not per seat',
     body: [
       'Start on the Free plan to run your first few accounts properly — up to 3 clients and 5 projects with the full CRM pipeline, invoicing and meetings, free forever. It’s enough to move one or two clients off spreadsheets and feel the difference before you pay anything.',
-      'As the roster grows, Pro is $19/month (₹199 in India) — up to 20 clients, 40 projects and 5 team members) and opens the branded client portal to every client your clients will actually see. Ultra at $39/month (₹799 in India) removes the limits for a full agency with unlimited accounts and team. No per-seat enterprise pricing, no annual lock-in — you add accounts and people as you win them.',
+      'As the roster grows, Pro is $19/month (₹399 in India) — up to 20 clients, 40 projects and 5 team members) and opens the branded client portal to every client your clients will actually see. Ultra at $39/month (₹799 in India) removes the limits for a full agency with unlimited accounts and team. No per-seat enterprise pricing, no annual lock-in — you add accounts and people as you win them.',
     ],
   },
   faqHeading: 'Digital marketing agency FAQs',
   faqs: [
     {
       q: 'What is the best agency management software for digital marketing?',
-      a: 'The best agency management software for digital marketing handles the business around the campaigns — client accounts, retainers, deliverables, reporting and GST invoicing — rather than the ad platforms you already use. Clienter brings all of that into one workspace, with a branded client portal and pricing from $19/month (₹199 in India).',
+      a: 'The best agency management software for digital marketing handles the business around the campaigns — client accounts, retainers, deliverables, reporting and GST invoicing — rather than the ad platforms you already use. Clienter brings all of that into one workspace, with a branded client portal and pricing from $19/month (₹399 in India).',
     },
     {
       q: 'Does Clienter run our ad campaigns or schedule posts?',
@@ -151,7 +151,7 @@ export const DIGITAL_MARKETING_AGENCIES: AudiencePageConfig = {
     { href: '/features/client-portal', label: 'Client Portal', desc: 'The branded portal clients log into — under your brand.' },
     { href: '/features/project-management', label: 'Project Management', desc: 'Kanban boards, deadlines and budgets for every campaign.' },
     { href: '/for/seo-agencies', label: 'For SEO Agencies', desc: 'The same workspace, tuned for long-game SEO retainers.' },
-    { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month with the client portal.' },
+    { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month with the client portal.' },
   ],
   ctaTitle: 'Run the agency, not just the campaigns',
   ctaSubtitle: 'Create your free account and bring every client account, retainer and invoice into one workspace today.',

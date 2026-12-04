@@ -144,7 +144,7 @@ export const CLIENT_PORTAL_FOR_WEB_DESIGN_CLIENTS: SeoLandingConfig = {
     },
     {
       q: 'Is the client portal free?',
-      a: 'The portal is included on every plan, including the free one. Free covers 3 clients and 5 projects; Pro at $19/month (₹199 in India) covers 20 clients and 40 projects with your own branding on the portal, and Ultra at $39/month (₹799 in India) removes the limits. Nothing about the portal is paywalled — only usage scales.',
+      a: 'The portal is included on every plan, including the free one. Free covers 3 clients and 5 projects; Pro at $19/month (₹399 in India) covers 20 clients and 40 projects with your own branding on the portal, and Ultra at $39/month (₹799 in India) removes the limits. Nothing about the portal is paywalled — only usage scales.',
     },
     {
       q: 'Will a portal really reduce how much clients chase me?',

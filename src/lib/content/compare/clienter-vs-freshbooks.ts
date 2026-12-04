@@ -35,7 +35,7 @@ export const CLIENTER_VS_FRESHBOOKS: ComparePageConfig = {
     { feature: 'Accounting reports', clienter: 'Profit view (not full books)', other: 'Stronger accounting reports' },
     { feature: 'Client portal', clienter: 'Yes (1 client on Free, all on Pro & Ultra)', other: 'Client-facing invoices' },
     { feature: 'Verified reviews', clienter: 'Yes', other: 'No' },
-    { feature: 'Pricing', clienter: 'Free, or Pro ₹199/mo (launch)', other: 'Paid, USD-priced tiers' },
+    { feature: 'Pricing', clienter: 'Free, or Pro ₹399/mo flat', other: 'Paid, USD-priced tiers' },
   ],
   clienterPros: [
     'Clients, projects, invoicing, and a portal in one place',
@@ -65,7 +65,7 @@ export const CLIENTER_VS_FRESHBOOKS: ComparePageConfig = {
     heading: 'Pricing: USD accounting vs rupee all-in-one',
     body: [
       'FreshBooks is a paid, USD-priced product with tiers based on the number of billable clients. For an Indian freelancer, that converts to a meaningful monthly cost with no free tier to grow into.',
-      'Clienter starts free forever (up to 3 clients and 5 projects), with Pro at $19/month (₹199 in India) and Ultra at $39/month (₹799 in India). If you need heavier accounting, you can keep a dedicated accounting tool alongside Clienter — but for client management plus GST invoicing, Clienter covers it in one affordable plan.',
+      'Clienter starts free forever (up to 3 clients and 5 projects), with Pro at $19/month (₹399 in India) and Ultra at $39/month (₹799 in India). If you need heavier accounting, you can keep a dedicated accounting tool alongside Clienter — but for client management plus GST invoicing, Clienter covers it in one affordable plan.',
     ],
   },
   chooseClienter: {
@@ -106,7 +106,7 @@ export const CLIENTER_VS_FRESHBOOKS: ComparePageConfig = {
     },
     {
       q: 'Which is cheaper?',
-      a: 'Clienter has a free plan and paid plans from $19/month (₹199 in India); FreshBooks is paid and USD-priced with no free tier. For an all-in-one client-and-invoicing setup, Clienter is usually the more affordable path for Indian freelancers.',
+      a: 'Clienter has a free plan and paid plans from $19/month (₹399 in India); FreshBooks is paid and USD-priced with no free tier. For an all-in-one client-and-invoicing setup, Clienter is usually the more affordable path for Indian freelancers.',
     },
     {
       q: 'Can Clienter track expenses like FreshBooks?',

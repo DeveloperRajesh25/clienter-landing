@@ -42,7 +42,7 @@ export const CLIENTER_VS_MONDAY: ComparePageConfig = {
     { feature: 'Client → project → invoice link', clienter: 'Native', other: 'You wire it together yourself' },
     { feature: 'Views & customisation', clienter: 'Focused on client work', other: 'Extremely flexible' },
     { feature: 'Learning curve', clienter: 'Set up in an afternoon', other: 'Flexible, but takes setup' },
-    { feature: 'Pricing', clienter: 'Free, or Pro ₹199/mo (launch)', other: 'Free tier; paid plans scale per seat' },
+    { feature: 'Pricing', clienter: 'Free, or Pro ₹399/mo flat', other: 'Free tier; paid plans scale per seat' },
   ],
   clienterPros: [
     'Clients, projects, invoices, payments, and a portal in one tool',
@@ -72,7 +72,7 @@ export const CLIENTER_VS_MONDAY: ComparePageConfig = {
     heading: 'Pricing: per-seat work-OS vs one flat freelancer plan',
     body: [
       'monday.com offers a free tier for individuals and scales through paid plans priced per seat, often with minimum seat counts. That model is fair for a growing team, but a solo freelancer can end up paying for capacity they never use — and if you want monday’s CRM capabilities, that is typically another product and another line item on top.',
-      'Clienter charges per workspace rather than per seat: a Free plan forever (up to 3 clients and 5 projects, with the full pipeline, invoicing, and meetings), Pro at $19/month (₹199 in India) — up to 20 clients, 40 projects, 5 team members, and the branded portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything. There is no per-seat sales model because Clienter is built for a client business, not a sales floor.',
+      'Clienter charges per workspace rather than per seat: a Free plan forever (up to 3 clients and 5 projects, with the full pipeline, invoicing, and meetings), Pro at $19/month (₹399 in India) — up to 20 clients, 40 projects, 5 team members, and the branded portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything. There is no per-seat sales model because Clienter is built for a client business, not a sales floor.',
       'The honest summary: if all you need is flexible project boards for a team, monday.com’s free tier goes a long way — but you will still bolt on separate invoicing, a CRM, and a client-portal workaround. Clienter bundles that whole client-services stack into one low monthly price.',
     ],
   },
@@ -118,7 +118,7 @@ export const CLIENTER_VS_MONDAY: ComparePageConfig = {
     },
     {
       q: 'Which is cheaper, Clienter or monday.com?',
-      a: 'Both have a free option. The difference is what you get: monday.com’s paid plans scale per seat, and adding CRM capabilities is a separate cost, so a solo user pays for pieces. Clienter’s paid plans start at $19/month (₹199 in India) and already include projects, GST invoicing, payments, and a client portal, so for an all-in-one setup Clienter is usually the more affordable path.',
+      a: 'Both have a free option. The difference is what you get: monday.com’s paid plans scale per seat, and adding CRM capabilities is a separate cost, so a solo user pays for pieces. Clienter’s paid plans start at $19/month (₹399 in India) and already include projects, GST invoicing, payments, and a client portal, so for an all-in-one setup Clienter is usually the more affordable path.',
     },
   ],
   related: [

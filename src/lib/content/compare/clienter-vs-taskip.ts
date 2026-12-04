@@ -35,7 +35,7 @@ export const CLIENTER_VS_TASKIP: ComparePageConfig = {
     { feature: 'Verified reviews', clienter: 'Yes', other: 'Not a core feature' },
     { feature: 'Meetings & calendar', clienter: 'Google Calendar & Meet', other: 'Varies' },
     { feature: 'Free plan', clienter: 'Yes — free forever', other: 'Check current plans' },
-    { feature: 'Pricing', clienter: 'Free, or Pro ₹199/mo (launch)', other: 'Check current pricing' },
+    { feature: 'Pricing', clienter: 'Free, or Pro ₹399/mo flat', other: 'Check current pricing' },
   ],
   clienterPros: [
     'Built India-first with GST invoicing and rupee pricing',
@@ -64,7 +64,7 @@ export const CLIENTER_VS_TASKIP: ComparePageConfig = {
   pricing: {
     heading: 'Pricing: check both, but start free with Clienter',
     body: [
-      'Because Taskip’s plans and pricing can change, check its current pricing directly before deciding. What Clienter offers is clear: a free plan forever (up to 3 clients and 5 projects, full pipeline, invoicing, and meetings), Pro at $19/month (₹199 in India), and Ultra at $39/month (₹799 in India) for unlimited use.',
+      'Because Taskip’s plans and pricing can change, check its current pricing directly before deciding. What Clienter offers is clear: a free plan forever (up to 3 clients and 5 projects, full pipeline, invoicing, and meetings), Pro at $19/month (₹399 in India), and Ultra at $39/month (₹799 in India) for unlimited use.',
       'For Indian freelancers and agencies, the pricing in both USD and INR, plus GST-compliant invoicing, are the practical differentiators. The smartest move with two similar tools is to run a real project through each free trial and keep the one whose workflow you don’t have to fight.',
     ],
   },

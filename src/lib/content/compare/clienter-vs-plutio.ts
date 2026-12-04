@@ -47,7 +47,7 @@ export const CLIENTER_VS_PLUTIO: ComparePageConfig = {
     { feature: 'Free plan', clienter: 'Yes — free forever, no card', other: 'No free plan; 7-day trial, no card' },
     {
       feature: 'Price (monthly, Oct 2026)',
-      clienter: '$19 or $39 (₹199 / ₹799 in India)',
+      clienter: '$19 or $39 (₹399 / ₹799 in India)',
       other: 'Core $19, Pro $49, Max $199',
     },
   ],
@@ -79,7 +79,7 @@ export const CLIENTER_VS_PLUTIO: ComparePageConfig = {
     heading: 'Pricing: global toolkit vs plans in USD and INR',
     body: [
       'Plutio is a paid subscription priced in US dollars, with tiers that add team members and features as you scale, and no free-forever plan (a trial to try it) — so check current pricing on its own site. It supports multiple currencies for invoicing, which helps global freelancers, but it is not built specifically around Indian GST.',
-      'Clienter has no active-client cap on its paid plans and no contributor count: Pro covers 20 clients and 5 team members, Ultra is unlimited. Billed in USD through PayPal, or INR through Razorpay in India. Free is $0 forever and covers up to 3 clients and 5 projects with the full pipeline, invoicing, quotations and meetings. Pro is $19/month (₹199 in India) for up to 20 clients, 40 projects, 5 team members, and the branded client portal for every client. Ultra is $39/month (₹799 in India) for unlimited everything.',
+      'Clienter has no active-client cap on its paid plans and no contributor count: Pro covers 20 clients and 5 team members, Ultra is unlimited. Billed in USD through PayPal, or INR through Razorpay in India. Free is $0 forever and covers up to 3 clients and 5 projects with the full pipeline, invoicing, quotations and meetings. Pro is $19/month (₹399 in India) for up to 20 clients, 40 projects, 5 team members, and the branded client portal for every client. Ultra is $39/month (₹799 in India) for unlimited everything.',
       'The honest summary: if you want maximum customization across many modules and you bill globally, Plutio’s toolkit is worth a look. If you bill Indian clients and want GST invoicing, rupee pricing, and a free plan, Clienter is the more direct fit.',
     ],
   },
@@ -125,7 +125,7 @@ export const CLIENTER_VS_PLUTIO: ComparePageConfig = {
     },
     {
       q: 'Which is cheaper, Clienter or Plutio?',
-      a: 'Plutio is priced in US dollars with no free-forever plan, so verify its current pricing on its own site. Clienter starts free and its Pro plan is $19/month (₹199 in India) with projects, invoicing, and a client portal included, so for a small team Clienter is usually the more affordable option.',
+      a: 'Plutio is priced in US dollars with no free-forever plan, so verify its current pricing on its own site. Clienter starts free and its Pro plan is $19/month (₹399 in India) with projects, invoicing, and a client portal included, so for a small team Clienter is usually the more affordable option.',
     },
   ],
   related: [

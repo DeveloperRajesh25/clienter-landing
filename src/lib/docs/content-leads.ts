@@ -767,7 +767,7 @@ export const LEADS_DOCS: Record<string, DocPage> = {
         content: 'Each plan comes with a different active lead allowance to match the scale of your business.',
         steps: [
           'Free plan — up to 30 active leads',
-          'Pro plan (₹199/month) — up to 300 active leads',
+          'Pro plan (₹399/month) — up to 300 active leads',
           'Ultra plan (₹799/month) — unlimited active leads'
         ],
         callout: { type: 'info', text: 'These are active lead limits. There is no cap on the total number of archived or converted leads stored in your account.' }
@@ -795,7 +795,7 @@ export const LEADS_DOCS: Record<string, DocPage> = {
         heading: 'Upgrading Your Plan',
         level: 2,
         content: 'If you regularly hit your lead cap, upgrading is the easiest solution. Go to Settings > Billing in the Clienter dashboard or visit app.clienter.co.in to compare plans and upgrade instantly. Your new limit takes effect immediately and any queued leads are imported automatically.',
-        callout: { type: 'tip', text: 'Pro at ₹199/month gives you 10x the leads of the Free plan — the best value for growing agencies.' }
+        callout: { type: 'tip', text: 'Pro at ₹399/month gives you 10x the leads of the Free plan — the best value for growing agencies.' }
       },
       {
         id: 'downgrading',

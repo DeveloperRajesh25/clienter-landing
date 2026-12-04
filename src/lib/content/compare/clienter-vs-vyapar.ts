@@ -42,7 +42,7 @@ export const CLIENTER_VS_VYAPAR: ComparePageConfig = {
     { feature: 'Offline / desktop billing', clienter: 'Cloud-based', other: 'Yes — strong offline billing' },
     { feature: 'Branded client portal', clienter: 'Built in (1 client on Free, all on Pro & Ultra)', other: 'Not a feature' },
     { feature: 'Meetings + Google Calendar/Meet', clienter: 'Built in', other: 'Not a focus' },
-    { feature: 'Pricing', clienter: 'Free, or Pro ₹199/mo (launch)', other: 'Free & paid plans (billing app)' },
+    { feature: 'Pricing', clienter: 'Free, or Pro ₹399/mo flat', other: 'Free & paid plans (billing app)' },
   ],
   clienterPros: [
     'Built for client services — pipeline, projects, invoicing, and a portal together',
@@ -72,7 +72,7 @@ export const CLIENTER_VS_VYAPAR: ComparePageConfig = {
     heading: 'Pricing: two tools for two different jobs',
     body: [
       'Vyapar has a free option and paid plans built around billing, accounting, and inventory for product businesses. We’re not quoting specific Vyapar numbers here because plans change — check vyapar.in for current pricing — but the value it charges for is billing-and-inventory depth, which is exactly what a shop or SMB is paying to get.',
-      'Clienter is priced for a services business: a Free plan forever (up to 3 clients and 5 projects, with the pipeline, invoicing, and meetings included), Pro at $19/month (₹199 in India) — up to 20 clients, 40 projects, 5 team members, and the branded client portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything.',
+      'Clienter is priced for a services business: a Free plan forever (up to 3 clients and 5 projects, with the pipeline, invoicing, and meetings included), Pro at $19/month (₹399 in India) — up to 20 clients, 40 projects, 5 team members, and the branded client portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything.',
       'The honest takeaway is that price isn’t really the deciding factor here — fit is. Paying for Vyapar’s inventory features you’ll never use, or paying for Clienter’s project and portal features when you just need counter billing, is the wrong trade either way. Pick the tool that matches the business you actually run.',
     ],
   },
@@ -125,7 +125,7 @@ export const CLIENTER_VS_VYAPAR: ComparePageConfig = {
     { href: '/compare/clienter-vs-refrens', label: 'Clienter vs Refrens', desc: 'Another India-built invoicing comparison.' },
     { href: '/client-management-software', label: 'Client management software', desc: 'What an all-in-one client tool should do.' },
     { href: '/for/indian-freelancers', label: 'Clienter for Indian freelancers', desc: 'Built for how Indian freelancers actually work.' },
-    { href: '/pricing', label: 'Clienter pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+    { href: '/pricing', label: 'Clienter pricing', desc: 'Free forever, or Pro from ₹399/month.' },
   ],
   ctaTitle: 'Use a tool built for client services',
   ctaSubtitle: 'Start Clienter free and manage clients, projects, and invoices in one workspace.',

@@ -224,7 +224,7 @@ export const HELP_ACCOUNT_BILLING_CLIENTS: Record<string, HelpArticle> = {
       },
       {
         id: 'pro-plan',
-        heading: 'Pro — ₹199/month or $19/month',
+        heading: 'Pro — ₹399/month or $19/month',
         level: 2,
         content: 'Pro is built for growing freelancers and small agencies. It includes up to 20 clients, 40 projects, 5 teammates, 200 leads, and 25 AI generations per month. On top of everything in Free, you unlock advanced invoicing, recurring invoices, multi-currency support, priority email support, and custom branding for your client portal.',
         callout: { type: 'tip', text: 'Pro is the most popular plan for freelancers scaling their business. The annual plan saves you roughly 20%.' },

@@ -87,7 +87,7 @@ export const QUICKBOOKS_ALTERNATIVE: AlternativePageConfig = {
     heading: 'Pricing, and one honest caveat',
     body: [
       'QuickBooks was a paid subscription — and for new customers in India, it isn’t available to buy at all. That alone is why most people land on this page. Clienter, by contrast, is available today and starts free.',
-      'The free plan is free forever: 3 clients, 5 projects, the full lead pipeline, GST invoicing, and meetings. Pro is $19/month (₹199 in India) with the client portal for every client and higher limits, and Ultra is $39/month (₹799 in India) for unlimited use. One honest caveat: if you also need full accounting and tax filing, budget for a dedicated tool like Zoho Books or your CA alongside it — Clienter handles the client-and-invoicing side, not your ledgers.',
+      'The free plan is free forever: 3 clients, 5 projects, the full lead pipeline, GST invoicing, and meetings. Pro is $19/month (₹399 in India) with the client portal for every client and higher limits, and Ultra is $39/month (₹799 in India) for unlimited use. One honest caveat: if you also need full accounting and tax filing, budget for a dedicated tool like Zoho Books or your CA alongside it — Clienter handles the client-and-invoicing side, not your ledgers.',
     ],
   },
   faqHeading: 'QuickBooks alternative FAQs',
@@ -102,7 +102,7 @@ export const QUICKBOOKS_ALTERNATIVE: AlternativePageConfig = {
     },
     {
       q: 'What’s the best QuickBooks alternative in India?',
-      a: 'It depends on the job. For full accounting, look at Zoho Books or TallyPrime. For the client management and GST invoicing that many freelancers actually used QuickBooks for, Clienter covers it in one place, starting free with Pro at $19/month (₹199 in India).',
+      a: 'It depends on the job. For full accounting, look at Zoho Books or TallyPrime. For the client management and GST invoicing that many freelancers actually used QuickBooks for, Clienter covers it in one place, starting free with Pro at $19/month (₹399 in India).',
     },
     {
       q: 'Does Clienter handle GST invoices?',
@@ -113,7 +113,7 @@ export const QUICKBOOKS_ALTERNATIVE: AlternativePageConfig = {
     { href: '/compare/clienter-vs-quickbooks', label: 'Clienter vs QuickBooks', desc: 'The full side-by-side comparison.' },
     { href: '/tools/invoice-generator', label: 'Invoice generator', desc: 'Create a GST invoice free, right now.' },
     { href: '/for/indian-freelancers', label: 'For Indian freelancers', desc: 'How Clienter fits an India-based freelance business.' },
-    { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+    { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
   ],
   ctaTitle: 'An India-ready alternative, available today',
   ctaSubtitle: 'Start Clienter free for GST invoicing, payments, and client management in rupees.',

@@ -81,7 +81,7 @@ export const POST: BlogPost = {
     { q: 'Should I use one all-in-one tool or several specialist tools?', a: 'Use a specialist for any function that is central to how you earn — hourly time tracking, or real accounting — and an all-in-one for everything else. If no single function dominates, the all-in-one usually wins, because the deciding factor in practice is not capability but how little friction there is in opening it. The hidden cost of a stack is four subscriptions, four places to look, and data joined up by hand.' },
     { q: 'How do I evaluate client management software quickly?', a: 'Shortlist two, then run one real client through each with real details, a real quote and a real invoice. Specifically: look at what the client receives on a phone, check an invoice PDF with the tax treatment you actually need, export everything and open the file, and notice anything that irritates you — small irritations in week one are why tools get abandoned in month three.' },
     { q: 'What should I check before migrating to a new tool?', a: 'That you can get your data back out in a readable format, before you put it in. Then migrate only your active clients and open projects — the archive can stay where it is. Also check how the tool prices a second person, because a per-user plan that is fine alone becomes an expensive decision the month you bring in a collaborator.' },
-    { q: 'What is the best client management software for freelancers in India?', a: 'The best fit for most Indian freelancers is an all-in-one that connects clients, projects, and GST invoicing at rupee pricing, rather than an enterprise CRM plus separate tools. Clienter is built for this, starting free with paid plans from $19/month (₹199 in India).' },
+    { q: 'What is the best client management software for freelancers in India?', a: 'The best fit for most Indian freelancers is an all-in-one that connects clients, projects, and GST invoicing at rupee pricing, rather than an enterprise CRM plus separate tools. Clienter is built for this, starting free with paid plans from $19/month (₹399 in India).' },
     { q: 'Is there free client management software for freelancers?', a: 'Yes. Several tools offer free tiers, though many are contacts-only. Clienter’s free plan is genuinely usable — clients, projects, the CRM pipeline, invoicing, and meetings — so you can run a solo business before upgrading.' },
     { q: 'Do I need a CRM or a project tool?', a: 'Most freelancers need both, connected. A CRM tracks the relationship and the money; a project tool tracks the work. All-in-one freelancer tools combine them so a project always knows its client and its invoice.' },
     { q: 'Can I switch tools without losing data?', a: 'You should never pick a tool you can’t leave. Choose one that lets you export your data anytime — Clienter does — so trying it or moving on later is never a trap.' },
@@ -89,6 +89,6 @@ export const POST: BlogPost = {
   related: [
     { href: '/client-management-software', label: 'Client Management Software', desc: 'How Clienter works, in detail.' },
     { href: '/compare', label: 'Compare tools', desc: 'Clienter vs the alternatives.' },
-    { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+    { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
   ],
 }

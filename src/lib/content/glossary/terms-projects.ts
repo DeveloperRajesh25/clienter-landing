@@ -30,7 +30,7 @@ export const PROJECT_TERMS: GlossaryTermConfig[] = [
       { href: '/features/project-management', label: 'Project Management', desc: 'Run retainers as ongoing projects.' },
       { href: '/features/invoicing', label: 'Invoicing', desc: 'Bill retainers on a repeatable schedule.' },
       { href: '/for/freelancers', label: 'For Freelancers', desc: 'Predictable income, less admin.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'Retainer creep', slug: 'retainer-creep' },
@@ -190,7 +190,7 @@ export const PROJECT_TERMS: GlossaryTermConfig[] = [
       { href: '/features/project-management', label: 'Project Management', desc: 'See where your effort goes.' },
       { href: '/for/web-design-agencies', label: 'For Agencies', desc: 'Track capacity across the team.' },
       { href: '/business-management-software', label: 'Business Management', desc: 'Run the numbers behind the work.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'Billable hours', slug: 'billable-hours' },

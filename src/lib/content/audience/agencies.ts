@@ -130,7 +130,7 @@ export const AGENCIES: AudiencePageConfig = {
     heading: 'Free to run your agency, priced to grow with it',
     body: [
       'Start on the Free plan, forever and without a card. It carries the full CRM pipeline, proposals, project boards, invoicing, and the client portal, with room for up to 3 clients and 5 projects so you can run real accounts while you decide it fits.',
-      'As the roster grows, Pro at $19/month (₹199 in India) opens up to 20 clients, 40 projects, and 5 team members, and Ultra at $39/month (₹799 in India) lifts the limits entirely for agencies juggling many accounts at once. Every feature is in every plan; only the volume scales. Adding a teammate or a new client never unlocks a feature you were missing, and there’s no per-seat enterprise tier waiting to surprise you.',
+      'As the roster grows, Pro at $19/month (₹399 in India) opens up to 20 clients, 40 projects, and 5 team members, and Ultra at $39/month (₹799 in India) lifts the limits entirely for agencies juggling many accounts at once. Every feature is in every plan; only the volume scales. Adding a teammate or a new client never unlocks a feature you were missing, and there’s no per-seat enterprise tier waiting to surprise you.',
     ],
   },
   faqHeading: 'Agency management software FAQs',

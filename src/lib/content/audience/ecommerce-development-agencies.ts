@@ -134,7 +134,7 @@ export const ECOMMERCE_DEVELOPMENT_AGENCIES: AudiencePageConfig = {
     heading: 'Priced for a studio, not per seat',
     body: [
       'Start on Free with 3 clients and 5 projects and the entire feature set — pipeline, proposals, boards, checklists, invoicing, portals. Nothing is locked behind a plan; only the limits change.',
-      'A small studio fits Pro at $19/month (₹199 in India) with 20 clients, 40 projects, 5 team members and a branded portal per merchant. An agency running parallel builds and a book of growth retainers takes Ultra at $39/month (₹799 in India) for unlimited clients, projects and team members. Because seats aren’t billed, hiring a developer or onboarding a tenth merchant never changes the software cost.',
+      'A small studio fits Pro at $19/month (₹399 in India) with 20 clients, 40 projects, 5 team members and a branded portal per merchant. An agency running parallel builds and a book of growth retainers takes Ultra at $39/month (₹799 in India) for unlimited clients, projects and team members. Because seats aren’t billed, hiring a developer or onboarding a tenth merchant never changes the software cost.',
     ],
   },
   faqHeading: 'Ecommerce agency FAQs',

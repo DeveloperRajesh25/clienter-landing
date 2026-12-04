@@ -167,7 +167,7 @@ const CLIENT_MANAGEMENT: SeoLandingConfig = {
     },
     {
       q: 'What is the best client management software for freelancers in India?',
-      a: 'The best fit for most Indian freelancers is software built for their workflow — invoices in ₹ with GST, UPI-friendly payments, and pricing that makes sense in rupees. Clienter is built exactly for this: it combines client management, projects, GST-ready invoicing, and a CRM pipeline in one app, starting free and with Pro at $19/month (₹199 in India).',
+      a: 'The best fit for most Indian freelancers is software built for their workflow — invoices in ₹ with GST, UPI-friendly payments, and pricing that makes sense in rupees. Clienter is built exactly for this: it combines client management, projects, GST-ready invoicing, and a CRM pipeline in one app, starting free and with Pro at $19/month (₹399 in India).',
     },
     {
       q: 'What is a client management system?',
@@ -181,7 +181,7 @@ const CLIENT_MANAGEMENT: SeoLandingConfig = {
   related: [
     { href: '/crm-for-freelancers', label: 'CRM for Freelancers', desc: 'A sales & client CRM sized for solo freelancers.' },
     { href: '/features', label: 'All features', desc: 'Every tool Clienter gives you, in detail.' },
-    { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+    { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     { href: '/invoice', label: 'Free invoice generator', desc: 'Make a professional invoice in seconds.' },
   ],
   ctaTitle: 'Bring every client into one calm workspace',
@@ -238,7 +238,7 @@ const CRM_FOR_FREELANCERS: SeoLandingConfig = {
       {
         icon: CreditCard,
         title: 'Priced for one person',
-        desc: 'Free to start, Pro at $19/month (₹199 in India) — not enterprise seat pricing that assumes a sales team.',
+        desc: 'Free to start, Pro at $19/month (₹399 in India) — not enterprise seat pricing that assumes a sales team.',
       },
       {
         icon: BadgeCheck,
@@ -271,7 +271,7 @@ const CRM_FOR_FREELANCERS: SeoLandingConfig = {
     ],
     calm: [
       'Sign up and add your first lead in five minutes',
-      'Free to start; Pro at a freelancer-friendly ₹199/month',
+      'Free to start; Pro at a freelancer-friendly ₹399/month',
       'Just the pipeline, clients, invoices, and reviews you use',
       'Projects, invoices, and files built into the same CRM',
       'Designed from scratch for freelancers and small agencies',
@@ -281,7 +281,7 @@ const CRM_FOR_FREELANCERS: SeoLandingConfig = {
   faqs: [
     {
       q: 'What is the best CRM software for freelancers in India?',
-      a: 'The best CRM for an Indian freelancer is one that speaks your workflow: leads and clients in one place, invoices in ₹ with GST, UPI-friendly billing, and pricing in rupees. Clienter is built for exactly that — a simple CRM plus invoicing and projects, free to start and Pro at $19/month (₹199 in India).',
+      a: 'The best CRM for an Indian freelancer is one that speaks your workflow: leads and clients in one place, invoices in ₹ with GST, UPI-friendly billing, and pricing in rupees. Clienter is built for exactly that — a simple CRM plus invoicing and projects, free to start and Pro at $19/month (₹399 in India).',
     },
     {
       q: 'Do I really need a CRM as a solo freelancer?',
@@ -299,7 +299,7 @@ const CRM_FOR_FREELANCERS: SeoLandingConfig = {
   related: [
     { href: '/client-management-software', label: 'Client Management Software', desc: 'Manage every client in one profile.' },
     { href: '/project-management-crm', label: 'Project Management CRM', desc: 'Run the delivery side of client work.' },
-    { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+    { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     { href: '/features', label: 'All features', desc: 'The full toolkit in detail.' },
   ],
   ctaTitle: 'Get a CRM that actually fits a freelancer',
@@ -403,7 +403,7 @@ const PROJECT_MANAGEMENT_CRM: SeoLandingConfig = {
     },
     {
       q: 'What is the best project management software for freelancers?',
-      a: 'For client-services freelancers, the best project management software is one that also handles clients and invoices. Clienter does exactly this as a project management CRM — free to start, with Pro (up to 40 projects and 5 team members) at $19/month (₹199 in India).',
+      a: 'For client-services freelancers, the best project management software is one that also handles clients and invoices. Clienter does exactly this as a project management CRM — free to start, with Pro (up to 40 projects and 5 team members) at $19/month (₹399 in India).',
     },
     {
       q: 'How do I manage freelance projects and clients together?',
@@ -517,7 +517,7 @@ const BUSINESS_MANAGEMENT: SeoLandingConfig = {
   faqs: [
     {
       q: 'Is there free business management software?',
-      a: 'Yes. Clienter offers free business management software on its Free plan — free forever, no credit card. It covers clients, projects, the CRM pipeline, invoicing, meetings, and basic analytics, enough to run a solo freelance business. Paid plans (Pro from $19/month (₹199 in India)) lift the limits and add the client portal and team management.',
+      a: 'Yes. Clienter offers free business management software on its Free plan — free forever, no credit card. It covers clients, projects, the CRM pipeline, invoicing, meetings, and basic analytics, enough to run a solo freelance business. Paid plans (Pro from $19/month (₹399 in India)) lift the limits and add the client portal and team management.',
     },
     {
       q: 'How can freelancers track payments and expenses?',
@@ -536,7 +536,7 @@ const BUSINESS_MANAGEMENT: SeoLandingConfig = {
     { href: '/client-management-software', label: 'Client Management Software', desc: 'The client-relationship core.' },
     { href: '/project-management-crm', label: 'Project Management CRM', desc: 'The delivery side of the business.' },
     { href: '/crm-for-freelancers', label: 'CRM for Freelancers', desc: 'Win the work before it starts.' },
-    { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+    { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
   ],
   ctaTitle: 'Run your whole business in one place',
   ctaSubtitle: 'Create your free account and bring clients, projects, invoices, and your team together today.',

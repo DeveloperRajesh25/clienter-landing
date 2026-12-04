@@ -42,7 +42,7 @@ export const CLIENTER_VS_HARVEST: ComparePageConfig = {
     { feature: 'Payment & expense tracking', clienter: 'Built in + live profit dashboard', other: 'Expenses yes; payments via integrations' },
     { feature: 'Branded client portal', clienter: 'Built in (1 client on Free, all on Pro & Ultra)', other: 'Not a core feature' },
     { feature: 'Utilization / capacity reporting', clienter: 'Basic', other: 'Strong (with Forecast add-on)' },
-    { feature: 'Pricing', clienter: 'Free, or Pro ₹199/mo (launch)', other: 'Paid per seat, priced in USD' },
+    { feature: 'Pricing', clienter: 'Free, or Pro ₹399/mo flat', other: 'Paid per seat, priced in USD' },
   ],
   clienterPros: [
     'Clients, leads, projects, invoices, payments, and a portal in one tool',
@@ -72,7 +72,7 @@ export const CLIENTER_VS_HARVEST: ComparePageConfig = {
     heading: 'Pricing: pay-per-seat time tracking vs one flat plan',
     body: [
       'Harvest is priced per user and billed in US dollars, with a limited free option for a single seat and paid plans as your team grows. For a solo freelancer that can be very reasonable; for a small agency the per-seat model adds up as you add people, and you’re paying in dollars for a tool focused on one job — time.',
-      'Clienter is flat: a Free plan forever (up to 3 clients and 5 projects, with the pipeline, invoicing, and meetings included), Pro at $19/month (₹199 in India) — up to 20 clients, 40 projects, 5 team members, and the branded portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything. Five team members share the Pro plan at one price — there’s no per-seat maths.',
+      'Clienter is flat: a Free plan forever (up to 3 clients and 5 projects, with the pipeline, invoicing, and meetings included), Pro at $19/month (₹399 in India) — up to 20 clients, 40 projects, 5 team members, and the branded portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything. Five team members share the Pro plan at one price — there’s no per-seat maths.',
       'The honest summary: Harvest can be cheaper if all you need is time tracking for one person. But once you factor in the separate CRM, invoicing, and client-portal tools you’d run alongside it, Clienter’s single flat plan usually wins on total cost for a client-services business.',
     ],
   },
@@ -118,7 +118,7 @@ export const CLIENTER_VS_HARVEST: ComparePageConfig = {
     },
     {
       q: 'Which is cheaper, Clienter or Harvest?',
-      a: 'It depends on your team. Harvest is priced per seat in US dollars, so a solo user can keep costs low. Clienter’s plans are flat and priced in both USD and INR — Pro at $19/month (₹199 in India) covers up to five team members and includes projects, invoicing, and a client portal — so for a small team wanting an all-in-one setup, Clienter is usually more affordable overall.',
+      a: 'It depends on your team. Harvest is priced per seat in US dollars, so a solo user can keep costs low. Clienter’s plans are flat and priced in both USD and INR — Pro at $19/month (₹399 in India) covers up to five team members and includes projects, invoicing, and a client portal — so for a small team wanting an all-in-one setup, Clienter is usually more affordable overall.',
     },
   ],
   related: [
