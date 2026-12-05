@@ -129,7 +129,7 @@ export const DESIGN_AGENCIES: AudiencePageConfig = {
     heading: 'Studio software without per-seat pain',
     body: [
       'Start free while you see whether it fits the studio — the Free plan covers up to 3 clients and 5 projects with the full pipeline, proposals, revision tracking, invoicing, and meetings, free forever and no card required.',
-      'For a working studio, Pro at $19/month (₹199 in India) covers up to 20 clients, 40 projects, and 5 team members with the branded client portal for every account, while Ultra at $39/month (₹799 in India) removes every limit — unlimited clients, projects, and designers — for studios running many jobs at once. Every feature is included on all plans; only the usage limits scale, so adding a designer to the team never means a bigger software bill or a renegotiated contract.',
+      'For a working studio, Pro at $19/month (₹399 in India) covers up to 20 clients, 40 projects, and 5 team members with the branded client portal for every account, while Ultra at $39/month (₹799 in India) removes every limit — unlimited clients, projects, and designers — for studios running many jobs at once. Every feature is included on all plans; only the usage limits scale, so adding a designer to the team never means a bigger software bill or a renegotiated contract.',
     ],
   },
   faqHeading: 'Design agency FAQs',

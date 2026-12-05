@@ -44,7 +44,10 @@ export const PLAN_PRICES: PlanPrice[] = [
   {
     name: 'Pro',
     usd: 19,
-    inr: 199,
+    // Raised from ₹199 on 2026-12-04. USD deliberately unchanged: these are two
+    // separate price lists, not one converted into the other (see /pricing).
+    // Must match PLAN_PRICES_PAISE in the app repo (src/lib/plans.ts).
+    inr: 399,
     offerDescription:
       'Up to 20 clients, 40 projects, 5 team members and 200 active leads, the client portal for every client, auto-invoiced retainers, lead follow-up reminders and 25 AI-written quotes a month.',
   },
@@ -61,7 +64,7 @@ export const PLAN_PRICE_BY_NAME: Record<string, PlanPrice> = Object.fromEntries(
   PLAN_PRICES.map((p) => [p.name, p]),
 )
 
-/** "$19/mo ($199/mo …)" helpers — one place, so the phrasing never drifts. */
+/** "$19/mo", "₹399/mo" helpers — one place, so the phrasing never drifts. */
 export function formatUsd(plan: PlanPrice): string {
   return plan.usd === 0 ? '$0' : `$${plan.usd}`
 }

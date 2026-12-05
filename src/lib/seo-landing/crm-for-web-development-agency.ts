@@ -149,7 +149,7 @@ export const CRM_FOR_WEB_DEVELOPMENT_AGENCY: SeoLandingConfig = {
     },
     {
       q: 'How much does it cost for an agency?',
-      a: 'Free covers 3 clients and 5 projects with every feature enabled. Pro is $19/month (₹199 in India) for 20 clients, 40 projects and 5 team members, and Ultra is $39/month (₹799 in India) for unlimited clients, projects and team members. Nothing is charged per seat, so hiring a developer never changes the bill.',
+      a: 'Free covers 3 clients and 5 projects with every feature enabled. Pro is $19/month (₹399 in India) for 20 clients, 40 projects and 5 team members, and Ultra is $39/month (₹799 in India) for unlimited clients, projects and team members. Nothing is charged per seat, so hiring a developer never changes the bill.',
     },
   ],
   related: [

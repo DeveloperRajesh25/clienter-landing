@@ -42,7 +42,7 @@ export const CLIENTER_VS_TRELLO: ComparePageConfig = {
     { feature: 'Client → project → invoice link', clienter: 'Native', other: 'Not available' },
     { feature: 'Ease of use', clienter: 'Simple and focused', other: 'Extremely simple' },
     { feature: 'Extending beyond boards', clienter: 'Client features built in', other: 'Power-Ups add features' },
-    { feature: 'Pricing', clienter: 'Free, or Pro ₹199/mo (launch)', other: 'Free tier; paid plans scale per seat' },
+    { feature: 'Pricing', clienter: 'Free, or Pro ₹399/mo flat', other: 'Free tier; paid plans scale per seat' },
   ],
   clienterPros: [
     'Clients, projects, invoices, payments, and a portal in one tool',
@@ -72,7 +72,7 @@ export const CLIENTER_VS_TRELLO: ComparePageConfig = {
     heading: 'Pricing: a board plus add-ons vs one flat freelancer plan',
     body: [
       'Trello has a genuinely useful free tier, and its paid plans are priced per seat. The catch is that the moment you need more than boards — invoicing, payments, a client portal — you are adding Power-Ups and separate apps, each with its own cost and its own login, and none of them are built around Indian GST.',
-      'Clienter includes what Trello sells as Power-Ups, in one price: a Free plan forever (up to 3 clients and 5 projects, with the full pipeline, invoicing, and meetings), Pro at $19/month (₹199 in India) — up to 20 clients, 40 projects, 5 team members, and the branded portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything. One flat plan covers the whole client-services workflow.',
+      'Clienter includes what Trello sells as Power-Ups, in one price: a Free plan forever (up to 3 clients and 5 projects, with the full pipeline, invoicing, and meetings), Pro at $19/month (₹399 in India) — up to 20 clients, 40 projects, 5 team members, and the branded portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything. One flat plan covers the whole client-services workflow.',
       'The honest summary: if all you will ever need is a simple board, Trello’s free tier is lovely and costs nothing — but the client-business side (invoices, payments, a portal) lives elsewhere. Clienter bundles all of that into one low monthly price.',
     ],
   },
@@ -118,7 +118,7 @@ export const CLIENTER_VS_TRELLO: ComparePageConfig = {
     },
     {
       q: 'Which is cheaper, Clienter or Trello?',
-      a: 'Both have a free option. The difference is what you get: Trello’s free board is lovely but you add Power-Ups and separate apps (and cost) for invoicing and clients. Clienter’s paid plans start at $19/month (₹199 in India) and already include projects, GST invoicing, payments, and a portal, so for an all-in-one client setup Clienter is usually the more affordable path.',
+      a: 'Both have a free option. The difference is what you get: Trello’s free board is lovely but you add Power-Ups and separate apps (and cost) for invoicing and clients. Clienter’s paid plans start at $19/month (₹399 in India) and already include projects, GST invoicing, payments, and a portal, so for an all-in-one client setup Clienter is usually the more affordable path.',
     },
   ],
   related: [

@@ -42,7 +42,7 @@ export const CLIENTER_VS_JETPACK_CRM: ComparePageConfig = {
     { feature: 'Meetings & calendar sync', clienter: 'Built in (Google Calendar, Meet)', other: 'Not a core feature' },
     { feature: 'Maintenance & security', clienter: 'Handled for you', other: 'You manage hosting & updates' },
     { feature: 'Learning curve', clienter: 'Set up in an afternoon', other: 'Needs WordPress know-how' },
-    { feature: 'Pricing', clienter: 'Free, or Pro ₹199/mo (launch)', other: 'Free core; paid extensions/bundles' },
+    { feature: 'Pricing', clienter: 'Free, or Pro ₹399/mo flat', other: 'Free core; paid extensions/bundles' },
   ],
   clienterPros: [
     'Hosted and all-in-one — nothing to install, update, or secure',
@@ -72,7 +72,7 @@ export const CLIENTER_VS_JETPACK_CRM: ComparePageConfig = {
     heading: 'Pricing: self-hosted plugin vs hosted all-in-one',
     body: [
       'Jetpack CRM’s core plugin is free, which is a real strength — but the parts that make it a full client tool, such as invoicing, quotes, and a client portal, come as paid extensions or bundles, and you also need to pay for and maintain the WordPress hosting it runs on. The “free” headline is genuine, yet a complete setup means stacking add-ons and running your own site.',
-      'Clienter is hosted, with no hosting to buy or plugins to stitch together. There is a Free plan forever (up to 3 clients and 5 projects, with the full pipeline, invoicing, and meetings), Pro at $19/month (₹199 in India) — up to 20 clients, 40 projects, 5 team members, and the branded portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything. What you see is what you get — no extensions required.',
+      'Clienter is hosted, with no hosting to buy or plugins to stitch together. There is a Free plan forever (up to 3 clients and 5 projects, with the full pipeline, invoicing, and meetings), Pro at $19/month (₹399 in India) — up to 20 clients, 40 projects, 5 team members, and the branded portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything. What you see is what you get — no extensions required.',
       'The honest summary: if you already run WordPress and want to self-host, Jetpack CRM can be very economical. If you would rather not manage a site and want invoicing, projects, and a portal included from day one, Clienter’s all-in-one plans are simpler and predictable.',
     ],
   },
@@ -118,7 +118,7 @@ export const CLIENTER_VS_JETPACK_CRM: ComparePageConfig = {
     },
     {
       q: 'Which is cheaper, Clienter or Jetpack CRM?',
-      a: 'Jetpack CRM’s core plugin is free, but a full setup adds paid extensions plus the cost of your own WordPress hosting. Clienter has a Free plan forever, with paid plans from $19/month (₹199 in India) that already include invoicing, projects, payments, meetings, and a client portal — no add-ons or hosting to buy. For an all-in-one, hands-off setup, Clienter is usually simpler and more predictable.',
+      a: 'Jetpack CRM’s core plugin is free, but a full setup adds paid extensions plus the cost of your own WordPress hosting. Clienter has a Free plan forever, with paid plans from $19/month (₹399 in India) that already include invoicing, projects, payments, meetings, and a client portal — no add-ons or hosting to buy. For an all-in-one, hands-off setup, Clienter is usually simpler and more predictable.',
     },
   ],
   related: [

@@ -31,7 +31,7 @@ export const CRM_TERMS: GlossaryTermConfig[] = [
       { href: '/crm-for-freelancers', label: 'CRM for Freelancers', desc: 'A simple CRM sized for solo work.' },
       { href: '/features/crm-lead-pipeline', label: 'Lead Pipeline', desc: 'Track every lead on a visual board.' },
       { href: '/client-management-software', label: 'Client Management', desc: 'Every client in one profile.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'Lead pipeline', slug: 'lead-pipeline' },
@@ -95,7 +95,7 @@ export const CRM_TERMS: GlossaryTermConfig[] = [
       { href: '/features/crm-lead-pipeline', label: 'Lead Pipeline', desc: 'A visual Kanban board for deals.' },
       { href: '/crm-for-freelancers', label: 'CRM for Freelancers', desc: 'A simple CRM sized for solo work.' },
       { href: '/features/client-management', label: 'Client Management', desc: 'Turn a won lead into a client.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'CRM', slug: 'crm' },
@@ -127,7 +127,7 @@ export const CRM_TERMS: GlossaryTermConfig[] = [
       { href: '/features/crm-lead-pipeline', label: 'Lead Pipeline', desc: 'Track qualified deals on a board.' },
       { href: '/crm-for-freelancers', label: 'CRM for Freelancers', desc: 'A simple CRM sized for solo work.' },
       { href: '/features/verified-reviews', label: 'Verified Reviews', desc: 'Reviews that pull in new leads.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'Lead pipeline', slug: 'lead-pipeline' },
@@ -159,7 +159,7 @@ export const CRM_TERMS: GlossaryTermConfig[] = [
       { href: '/features/invoicing', label: 'Invoicing', desc: 'Bill retainers on a schedule.' },
       { href: '/features/project-management', label: 'Project Management', desc: 'Run retainers as ongoing work.' },
       { href: '/business-management-software', label: 'Business Software', desc: 'Run the whole business in one place.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'Retainer', slug: 'retainer' },
@@ -191,7 +191,7 @@ export const CRM_TERMS: GlossaryTermConfig[] = [
       { href: '/features/client-portal', label: 'Client Portal', desc: 'Keep delivery visible to clients.' },
       { href: '/features/verified-reviews', label: 'Verified Reviews', desc: 'Capture goodwill from happy clients.' },
       { href: '/client-management-software', label: 'Client Management', desc: 'Every client in one profile.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'MRR', slug: 'mrr' },
@@ -223,7 +223,7 @@ export const CRM_TERMS: GlossaryTermConfig[] = [
       { href: '/client-management-software', label: 'Client Management', desc: 'Every client’s history in one profile.' },
       { href: '/features/project-management', label: 'Project Management', desc: 'Deliver work that keeps clients.' },
       { href: '/business-management-software', label: 'Business Software', desc: 'Run the whole business in one place.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'Churn rate', slug: 'churn-rate' },
@@ -255,7 +255,7 @@ export const CRM_TERMS: GlossaryTermConfig[] = [
       { href: '/client-management-software', label: 'Client Management', desc: 'Spot upsell moments in one profile.' },
       { href: '/features/project-management', label: 'Project Management', desc: 'Add follow-on work in a click.' },
       { href: '/features/invoicing', label: 'Invoicing', desc: 'Bill the extra scope cleanly.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'Client lifetime value', slug: 'client-lifetime-value' },
@@ -287,7 +287,7 @@ export const CRM_TERMS: GlossaryTermConfig[] = [
       { href: '/features/verified-reviews', label: 'Verified Reviews', desc: 'Turn happy clients into proof.' },
       { href: '/client-management-software', label: 'Client Management', desc: 'Deliver the work that earns referrals.' },
       { href: '/for/indian-freelancers', label: 'For Indian Freelancers', desc: 'Built for how India freelances.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'Testimonial', slug: 'testimonial' },

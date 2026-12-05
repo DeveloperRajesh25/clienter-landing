@@ -125,14 +125,14 @@ export const WEB_DESIGN_AGENCIES: AudiencePageConfig = {
     heading: 'Pricing that scales with the studio, not per seat',
     body: [
       'Start on the Free plan while you’re small — up to 3 clients and 5 projects with the full pipeline, proposals, invoicing, and meetings, free forever. It’s enough to prove the system before you commit.',
-      'As the studio grows, Pro at $19/month (₹199 in India) covers up to 20 clients, 40 projects, and 5 team members, and opens the branded client portal to every client your agency’s clients will actually see. Ultra at $39/month (₹799 in India) lifts every limit — unlimited clients, projects, and team members — for a busy agency running many accounts at once. There’s no per-seat enterprise pricing and no annual lock-in, so adding a designer never triggers a painful upgrade.',
+      'As the studio grows, Pro at $19/month (₹399 in India) covers up to 20 clients, 40 projects, and 5 team members, and opens the branded client portal to every client your agency’s clients will actually see. Ultra at $39/month (₹799 in India) lifts every limit — unlimited clients, projects, and team members — for a busy agency running many accounts at once. There’s no per-seat enterprise pricing and no annual lock-in, so adding a designer never triggers a painful upgrade.',
     ],
   },
   faqHeading: 'Web design agency FAQs',
   faqs: [
     {
       q: 'What is the best CRM for web design agencies?',
-      a: 'The best CRM for web design agencies keeps three things moving at once — new business, delivery across a team, and the client relationship — without a stack of disconnected apps. Clienter brings your lead pipeline, project boards, role-based team access, proposals, invoicing, and a branded client portal into one workspace, free to start and ₹199/month on Pro.',
+      a: 'The best CRM for web design agencies keeps three things moving at once — new business, delivery across a team, and the client relationship — without a stack of disconnected apps. Clienter brings your lead pipeline, project boards, role-based team access, proposals, invoicing, and a branded client portal into one workspace, free to start and ₹399/month on Pro.',
     },
     {
       q: 'Does Clienter give clients a portal for our web design agency?',

@@ -31,7 +31,7 @@ export const DOCS_TERMS: GlossaryTermConfig[] = [
       { href: '/templates', label: 'Templates', desc: 'Starting points for proposals and quotes.' },
       { href: '/features/client-portal', label: 'Client Portal', desc: 'Clients review and sign in one place.' },
       { href: '/crm-for-freelancers', label: 'CRM for Freelancers', desc: 'Move a lead from enquiry to won.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'Quotation', slug: 'quotation' },
@@ -63,7 +63,7 @@ export const DOCS_TERMS: GlossaryTermConfig[] = [
       { href: '/features/invoicing', label: 'Invoicing', desc: 'Turn an accepted quote into an invoice.' },
       { href: '/templates', label: 'Templates', desc: 'Quotation and proposal starting points.' },
       { href: '/features/client-portal', label: 'Client Portal', desc: 'Clients approve quotes in one place.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'Proposal', slug: 'proposal' },
@@ -95,7 +95,7 @@ export const DOCS_TERMS: GlossaryTermConfig[] = [
       { href: '/templates', label: 'Templates', desc: 'Scope and proposal starting points.' },
       { href: '/features/client-portal', label: 'Client Portal', desc: 'Clients sign off scope in one place.' },
       { href: '/features/client-management', label: 'Client Management', desc: 'Keep project terms with the client.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'Scope of work', slug: 'scope-of-work' },
@@ -127,7 +127,7 @@ export const DOCS_TERMS: GlossaryTermConfig[] = [
       { href: '/features/client-portal', label: 'Client Portal', desc: 'Clients sign in a branded portal.' },
       { href: '/features/invoicing', label: 'Invoicing', desc: 'Signed quotes flow into invoices.' },
       { href: '/features', label: 'Features', desc: 'Everything Clienter does in one place.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'Proposal', slug: 'proposal' },
@@ -159,7 +159,7 @@ export const DOCS_TERMS: GlossaryTermConfig[] = [
       { href: '/features/client-management', label: 'Client Management', desc: 'New client details in one profile.' },
       { href: '/features/client-portal', label: 'Client Portal', desc: 'Onboard clients in a branded portal.' },
       { href: '/client-management-software', label: 'Client Management Software', desc: 'Onboarding built into the workflow.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'Onboarding', slug: 'onboarding' },
@@ -191,7 +191,7 @@ export const DOCS_TERMS: GlossaryTermConfig[] = [
       { href: '/features/crm-lead-pipeline', label: 'Lead Pipeline', desc: 'Track leads before and after a call.' },
       { href: '/crm-for-freelancers', label: 'CRM for Freelancers', desc: 'Turn enquiries into won work.' },
       { href: '/for/software-agencies', label: 'For Software Agencies', desc: 'Built for client software work.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'Lead pipeline', slug: 'lead-pipeline' },
@@ -287,7 +287,7 @@ export const DOCS_TERMS: GlossaryTermConfig[] = [
       { href: '/templates', label: 'Templates', desc: 'Proposal starting points to respond faster.' },
       { href: '/features/crm-lead-pipeline', label: 'Lead Pipeline', desc: 'Track which bids convert.' },
       { href: '/crm-for-freelancers', label: 'CRM for Freelancers', desc: 'Manage enquiries end to end.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'Proposal', slug: 'proposal' },

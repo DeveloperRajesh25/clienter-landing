@@ -42,7 +42,7 @@ export const CLIENTER_VS_REFRENS: ComparePageConfig = {
     { feature: 'Branded client portal', clienter: 'Built in (1 client on Free, all on Pro & Ultra)', other: 'Not a core feature' },
     { feature: 'Verified client reviews', clienter: 'Built in', other: 'Not a focus' },
     { feature: 'Meetings + Google Calendar/Meet', clienter: 'Built in', other: 'Not a focus' },
-    { feature: 'Pricing', clienter: 'Free, or Pro ₹199/mo (launch)', other: 'Free tier; paid plans scale up' },
+    { feature: 'Pricing', clienter: 'Free, or Pro ₹399/mo flat', other: 'Free tier; paid plans scale up' },
   ],
   clienterPros: [
     'Pipeline, projects, invoicing, payments, and a portal in one workspace',
@@ -72,7 +72,7 @@ export const CLIENTER_VS_REFRENS: ComparePageConfig = {
     heading: 'Pricing: billing tool vs all-in-one workspace',
     body: [
       'Refrens offers a free way to get started and paid plans that unlock more documents, features, and higher limits as you grow. We’re not going to quote specific Refrens numbers here because plans and limits change — check refrens.com for current pricing — but the shape is what you’d expect from a billing-first tool: you pay more as your invoicing and document needs expand.',
-      'Clienter is deliberately simple: a Free plan forever (up to 3 clients and 5 projects, with the pipeline, invoicing, and meetings included), Pro at $19/month (₹199 in India) — up to 20 clients, 40 projects, 5 team members, and the branded client portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything.',
+      'Clienter is deliberately simple: a Free plan forever (up to 3 clients and 5 projects, with the pipeline, invoicing, and meetings included), Pro at $19/month (₹399 in India) — up to 20 clients, 40 projects, 5 team members, and the branded client portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything.',
       'The key point isn’t who is cheaper on any single feature — it’s what the price includes. With Clienter, one low monthly plan covers your pipeline, projects, invoicing, payments, and client portal together, so you’re not bolting a delivery workflow on top of a billing tool.',
     ],
   },
@@ -125,7 +125,7 @@ export const CLIENTER_VS_REFRENS: ComparePageConfig = {
     { href: '/compare/clienter-vs-zoho-books', label: 'Clienter vs Zoho Books', desc: 'Another India-friendly billing comparison.' },
     { href: '/tools/invoice-generator', label: 'Free invoice generator', desc: 'Create a GST-ready invoice in minutes.' },
     { href: '/for/indian-freelancers', label: 'Clienter for Indian freelancers', desc: 'Built for how Indian freelancers actually work.' },
-    { href: '/pricing', label: 'Clienter pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+    { href: '/pricing', label: 'Clienter pricing', desc: 'Free forever, or Pro from ₹399/month.' },
   ],
   ctaTitle: 'Run clients, projects, and invoices in one place',
   ctaSubtitle: 'Start Clienter free and get more than billing — a whole client-delivery workspace.',

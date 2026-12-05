@@ -76,14 +76,14 @@ export const ZOHO_CRM_ALTERNATIVE: AlternativePageConfig = {
     heading: 'One bill, not a suite of them',
     body: [
       'Zoho is fairly priced, and it bills in local currency in many countries, which is a genuine plus. The catch for a freelancer is that Zoho CRM alone does not cover the whole job — running projects, sending invoices and offering a client portal usually means adding more Zoho products, each with its own plan, so the real monthly cost and the setup both grow with every app you bolt on.',
-      'Clienter keeps it to one plan. It’s free forever for up to 3 clients and 5 projects — full pipeline, invoicing, and meetings included. Pro is $19/month (₹199 in India) and adds the branded client portal for every client, five team members, and higher limits, while Ultra at $39/month (₹799 in India) removes limits entirely. Your data exports anytime, so there’s nothing to lose by trying it.',
+      'Clienter keeps it to one plan. It’s free forever for up to 3 clients and 5 projects — full pipeline, invoicing, and meetings included. Pro is $19/month (₹399 in India) and adds the branded client portal for every client, five team members, and higher limits, while Ultra at $39/month (₹799 in India) removes limits entirely. Your data exports anytime, so there’s nothing to lose by trying it.',
     ],
   },
   faqHeading: 'Zoho CRM alternative FAQs',
   faqs: [
     {
       q: 'What is the best Zoho CRM alternative for freelancers?',
-      a: 'The best Zoho CRM alternative for a freelancer is one that keeps a simple pipeline but folds in the delivery and billing a sales CRM leaves out. Clienter puts pipeline, projects, GST invoicing, payments, and a client portal in one rupee-priced tool, starting free and with Pro at $19/month (₹199 in India) — no suite of separate apps to stitch together.',
+      a: 'The best Zoho CRM alternative for a freelancer is one that keeps a simple pipeline but folds in the delivery and billing a sales CRM leaves out. Clienter puts pipeline, projects, GST invoicing, payments, and a client portal in one rupee-priced tool, starting free and with Pro at $19/month (₹399 in India) — no suite of separate apps to stitch together.',
     },
     {
       q: 'Is Zoho CRM good for freelancers?',
@@ -91,7 +91,7 @@ export const ZOHO_CRM_ALTERNATIVE: AlternativePageConfig = {
     },
     {
       q: 'Is Clienter cheaper than Zoho for a freelancer?',
-      a: 'Both are Indian and reasonably priced, so the fair comparison isn’t the CRM alone — it’s the full stack. Covering projects, GST invoicing, and a portal with Zoho usually means several products, each billed separately, whereas Clienter bundles all of it into one plan from ₹199/month, with a free tier to start. Compare current prices for the exact apps you’d need.',
+      a: 'Both are Indian and reasonably priced, so the fair comparison isn’t the CRM alone — it’s the full stack. Covering projects, GST invoicing, and a portal with Zoho usually means several products, each billed separately, whereas Clienter bundles all of it into one plan from ₹399/month, with a free tier to start. Compare current prices for the exact apps you’d need.',
     },
     {
       q: 'Does Clienter replace Zoho’s invoicing too?',

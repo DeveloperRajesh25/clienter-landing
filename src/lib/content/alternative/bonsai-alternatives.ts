@@ -73,7 +73,7 @@ export const BONSAI_ALTERNATIVES: AlternativePageConfig = {
       {
         icon: Wallet,
         title: 'Flat, not per seat',
-        desc: '$19 a month on Pro (₹199 in India) with five team members included. The fifth person costs nothing extra.',
+        desc: '$19 a month on Pro (₹399 in India) with five team members included. The fifth person costs nothing extra.',
       },
       {
         icon: Sparkles,
@@ -108,7 +108,7 @@ export const BONSAI_ALTERNATIVES: AlternativePageConfig = {
     items: [
       {
         name: '1. Clienter — best once there is more than one of you',
-        desc: 'Leads, AI-assisted quotes, e-signed contracts, projects with budgets, a branded client portal, invoices in ~30 currencies, team payouts and payroll. Free forever, then $19 or $39 a month flat (₹199 / ₹799 in India), five team members on Pro. Honest gaps: no time tracking, no bookkeeping or tax module, no payment processing — Clienter records what clients owe and they pay you directly. Choose it if the per-user bill is what sent you here.',
+        desc: 'Leads, AI-assisted quotes, e-signed contracts, projects with budgets, a branded client portal, invoices in ~30 currencies, team payouts and payroll. Free forever, then $19 or $39 a month flat (₹399 / ₹799 in India), five team members on Pro. Honest gaps: no time tracking, no bookkeeping or tax module, no payment processing — Clienter records what clients owe and they pay you directly. Choose it if the per-user bill is what sent you here.',
       },
       {
         name: '2. HoneyBook — best for the booking experience',
@@ -140,7 +140,7 @@ export const BONSAI_ALTERNATIVES: AlternativePageConfig = {
     ],
     calm: [
       'Clienter: billed per workspace, flat',
-      'Three people on Pro: $19/month (₹199 in India)',
+      'Three people on Pro: $19/month (₹399 in India)',
       'Free forever, no card, no countdown',
       'USD via PayPal, or INR via Razorpay in India',
       'No time tracking or bookkeeping — a real gap, stated plainly',
@@ -149,7 +149,7 @@ export const BONSAI_ALTERNATIVES: AlternativePageConfig = {
   pricing: {
     heading: 'Working out which is cheaper for you',
     body: [
-      'This is arithmetic rather than opinion, so do it with your own numbers. Bonsai’s monthly, per-user prices read on 4 October 2026 were $15 Basic, $25 Essentials, $39 Premium and $59 Elite. Clienter is $19 for Pro and $39 for Ultra, flat for the workspace, or ₹199 and ₹799 in India, with a free-forever plan underneath.',
+      'This is arithmetic rather than opinion, so do it with your own numbers. Bonsai’s monthly, per-user prices read on 4 October 2026 were $15 Basic, $25 Essentials, $39 Premium and $59 Elite. Clienter is $19 for Pro and $39 for Ultra, flat for the workspace, or ₹399 and ₹799 in India, with a free-forever plan underneath.',
       'One person who needs proposals and invoicing: Bonsai Basic $15 against Clienter Pro $19. Bonsai wins, and we would rather say so than pretend otherwise. Two people: $30 against $19. Three: $75 on Essentials against $19. Five: $125 against $19, and Clienter Pro includes exactly five team members. Beyond five, Clienter Ultra is $39 flat and unlimited.',
       'What Bonsai’s price buys that Clienter’s does not: time tracking, a bookkeeping module, tax tooling, and a much larger template library. If you bill hourly against tracked time, that is not a nice-to-have, it is the job — and Clienter does not replace it. What Clienter’s price buys that Bonsai’s does not: team assignments, payouts, payroll on Ultra, invoicing in about 30 currencies, GST-compliant invoices for India, and a free tier.',
       'Both pricing pages are linked at the foot of this page. Prices change; open the links before you pay.',

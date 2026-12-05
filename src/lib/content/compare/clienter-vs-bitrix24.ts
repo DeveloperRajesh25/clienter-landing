@@ -42,7 +42,7 @@ export const CLIENTER_VS_BITRIX24: ComparePageConfig = {
     { feature: 'Chat, telephony, extras', clienter: 'Not the focus', other: 'Yes — very broad' },
     { feature: 'Learning curve', clienter: 'Set up in an afternoon', other: 'Steep; a lot to configure' },
     { feature: 'Simplicity for solo users', clienter: 'Purpose-built and light', other: 'Can feel overwhelming' },
-    { feature: 'Pricing', clienter: 'Free, or Pro ₹199/mo (launch)', other: 'Generous free tier; paid per plan/seats' },
+    { feature: 'Pricing', clienter: 'Free, or Pro ₹399/mo flat', other: 'Generous free tier; paid per plan/seats' },
   ],
   clienterPros: [
     'A focused, purpose-built tool for client-services work',
@@ -72,7 +72,7 @@ export const CLIENTER_VS_BITRIX24: ComparePageConfig = {
     heading: 'Pricing: broad suite vs focused all-in-one',
     body: [
       'Bitrix24 is known for a generous free plan — one of its biggest draws — with paid plans that unlock more storage, users, and advanced features. It can be great value for the sheer amount it includes. The trade-off is complexity and fit: it is a broad suite priced and built for whole companies, and it is not tailored to Indian GST invoicing or USD or INR billing, so an Indian freelancer may pay for breadth they never use.',
-      'Clienter is focused. There is a Free plan forever (up to 3 clients and 5 projects, with the full pipeline, invoicing, and meetings), Pro at $19/month (₹199 in India) — up to 20 clients, 40 projects, 5 team members, and the branded portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything. Pricing is simple and built for one person or a small team, not a whole company’s departments.',
+      'Clienter is focused. There is a Free plan forever (up to 3 clients and 5 projects, with the full pipeline, invoicing, and meetings), Pro at $19/month (₹399 in India) — up to 20 clients, 40 projects, 5 team members, and the branded portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything. Pricing is simple and built for one person or a small team, not a whole company’s departments.',
       'The honest summary: Bitrix24 offers extraordinary breadth, and its free plan is hard to match on features alone. But if you only need the client-services lifecycle — done simply, in rupees, and GST-ready — Clienter gives you exactly that without the sprawl.',
     ],
   },
@@ -118,7 +118,7 @@ export const CLIENTER_VS_BITRIX24: ComparePageConfig = {
     },
     {
       q: 'Which is cheaper, Clienter or Bitrix24?',
-      a: 'Bitrix24’s free plan is famously generous, so on features per rupee it is hard to beat. But it is a broad suite that is not tailored to Indian GST invoicing or USD or INR billing. Clienter has a Free plan forever too, with paid plans from $19/month (₹199 in India) that focus entirely on the client-services lifecycle — so you pay only for what a freelancer actually uses.',
+      a: 'Bitrix24’s free plan is famously generous, so on features per rupee it is hard to beat. But it is a broad suite that is not tailored to Indian GST invoicing or USD or INR billing. Clienter has a Free plan forever too, with paid plans from $19/month (₹399 in India) that focus entirely on the client-services lifecycle — so you pay only for what a freelancer actually uses.',
     },
   ],
   related: [

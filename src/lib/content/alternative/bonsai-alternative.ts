@@ -85,18 +85,18 @@ export const BONSAI_ALTERNATIVE: AlternativePageConfig = {
     heading: 'Pricing in rupees, not dollars',
     body: [
       'This is the heart of it. Bonsai is a paid, USD-priced product; for an Indian freelancer that converts to a meaningful monthly cost with no free tier to grow into.',
-      'Clienter starts free forever (up to 3 clients and 5 projects, full pipeline, invoicing, and meetings). Pro is $19/month (₹199 in India) and adds the branded client portal for every client and higher limits, while Ultra at $39/month (₹799 in India) removes limits entirely. You can export your data anytime, so switching in — or back out — is never a trap.',
+      'Clienter starts free forever (up to 3 clients and 5 projects, full pipeline, invoicing, and meetings). Pro is $19/month (₹399 in India) and adds the branded client portal for every client and higher limits, while Ultra at $39/month (₹799 in India) removes limits entirely. You can export your data anytime, so switching in — or back out — is never a trap.',
     ],
   },
   faqHeading: 'Bonsai alternative FAQs',
   faqs: [
     {
       q: 'What is the best Bonsai alternative in India?',
-      a: 'The best Bonsai alternative depends on how many of you there are. Bonsai bills per user, so if you are one person its Basic tier at $15 a month is hard to beat on price. Once a second or third person needs access, a per-workspace price wins: Clienter includes five team members on Pro at $19 a month flat (₹199 in India), with clients, projects, invoices, payouts and a client portal in one tool and a free-forever plan under it. See our plural comparison for five other real options.',
+      a: 'The best Bonsai alternative depends on how many of you there are. Bonsai bills per user, so if you are one person its Basic tier at $15 a month is hard to beat on price. Once a second or third person needs access, a per-workspace price wins: Clienter includes five team members on Pro at $19 a month flat (₹399 in India), with clients, projects, invoices, payouts and a client portal in one tool and a free-forever plan under it. See our plural comparison for five other real options.',
     },
     {
       q: 'Is Clienter cheaper than Bonsai?',
-      a: 'For most Indian freelancers, yes — Bonsai is USD-priced with no free tier, while Clienter has a free plan forever and paid plans priced in rupees from ₹199/month. The exact difference depends on the exchange rate and the Bonsai plan you’d choose, so compare current prices on both sites.',
+      a: 'For most Indian freelancers, yes — Bonsai is USD-priced with no free tier, while Clienter has a free plan forever and paid plans priced in rupees from ₹399/month. The exact difference depends on the exchange rate and the Bonsai plan you’d choose, so compare current prices on both sites.',
     },
     {
       q: 'Does Clienter do proposals and contracts like Bonsai?',

@@ -42,7 +42,7 @@ export const CLIENTER_VS_ZOHO_CRM: ComparePageConfig = {
     { feature: 'Live profit dashboard', clienter: 'Built in', other: 'Via Zoho Analytics/Books' },
     { feature: 'Sales automation & analytics', clienter: 'Focused, growing', other: 'Extensive' },
     { feature: 'Learning curve', clienter: 'Set up in an afternoon', other: 'Steeper; more to configure' },
-    { feature: 'Pricing', clienter: 'Free, or Pro ₹199/mo (launch)', other: 'Free tier; paid scales per user' },
+    { feature: 'Pricing', clienter: 'Free, or Pro ₹399/mo flat', other: 'Free tier; paid scales per user' },
   ],
   clienterPros: [
     'Clients, projects, invoices, payments, and a portal in one tool',
@@ -72,7 +72,7 @@ export const CLIENTER_VS_ZOHO_CRM: ComparePageConfig = {
     heading: 'Pricing: a sales CRM vs an all-in-one',
     body: [
       'Zoho CRM is competitively priced for a sales CRM — it offers a free tier for very small teams and paid plans that scale up as you add users and unlock higher tiers. Because Zoho is Indian-founded, rupee pricing is available, which is a real plus. The cost to watch is the total: to match what Clienter does in one place, you would typically add other paid Zoho apps — Projects for delivery, Invoice or Books for billing — and those add up as separate line items and separate logins.',
-      'Clienter keeps it simple. There is a Free plan forever (up to 3 clients and 5 projects, with the full pipeline, invoicing, and meetings), Pro at $19/month (₹199 in India) — up to 20 clients, 40 projects, 5 team members, and the branded portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything. There is no per-seat sales-team pricing, because Clienter is not built for a sales floor.',
+      'Clienter keeps it simple. There is a Free plan forever (up to 3 clients and 5 projects, with the full pipeline, invoicing, and meetings), Pro at $19/month (₹399 in India) — up to 20 clients, 40 projects, 5 team members, and the branded portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything. There is no per-seat sales-team pricing, because Clienter is not built for a sales floor.',
       'The honest summary: Zoho CRM can be very affordable if you only need a sales CRM, but a full client-services setup usually means buying and connecting several Zoho apps. Clienter bundles the pipeline, projects, invoicing, payments, and a portal into one low monthly price.',
     ],
   },
@@ -118,14 +118,14 @@ export const CLIENTER_VS_ZOHO_CRM: ComparePageConfig = {
     },
     {
       q: 'Which is cheaper, Clienter or Zoho CRM?',
-      a: 'It depends on what you need. Zoho CRM has a free tier and can be inexpensive as a sales CRM alone, but a full client-services setup usually means adding paid Zoho apps for projects and invoicing. Clienter’s paid plans start at $19/month (₹199 in India) and already include projects, invoicing, payments, and a portal, so for an all-in-one setup Clienter is usually the more affordable path.',
+      a: 'It depends on what you need. Zoho CRM has a free tier and can be inexpensive as a sales CRM alone, but a full client-services setup usually means adding paid Zoho apps for projects and invoicing. Clienter’s paid plans start at $19/month (₹399 in India) and already include projects, invoicing, payments, and a portal, so for an all-in-one setup Clienter is usually the more affordable path.',
     },
   ],
   related: [
     { href: '/alternatives/zoho-crm-alternative-for-freelancers', label: 'Zoho CRM alternatives', desc: 'The best Zoho CRM alternatives for freelancers.' },
     { href: '/compare/clienter-vs-hubspot', label: 'Clienter vs HubSpot', desc: 'Another honest CRM comparison.' },
     { href: '/crm-for-freelancers', label: 'CRM for Freelancers', desc: 'Why a freelancer CRM beats a sales suite.' },
-    { href: '/pricing', label: 'Clienter pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+    { href: '/pricing', label: 'Clienter pricing', desc: 'Free forever, or Pro from ₹399/month.' },
   ],
   ctaTitle: 'Run your whole client business in one place',
   ctaSubtitle: 'Start Clienter free and keep clients, projects, and invoices together — no app-stitching required.',

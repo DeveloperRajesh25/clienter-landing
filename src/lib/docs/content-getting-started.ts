@@ -46,7 +46,7 @@ export const GETTING_STARTED_DOCS: Record<string, DocPage> = {
         id: 'plans-overview',
         heading: 'Choose the Right Plan',
         level: 2,
-        content: 'Clienter offers three plans to match where you are in your freelancing or agency journey. The **Free** plan (₹0) includes 3 clients, 5 projects, and 1 teammate — perfect for getting started. The **Pro** plan (₹199/mo or $19/mo) expands to 20 clients, 40 projects, and 5 teammates. The **Ultra** plan (₹799/mo or $39/mo) unlocks expanded limits across the board for growing agencies.',
+        content: 'Clienter offers three plans to match where you are in your freelancing or agency journey. The **Free** plan (₹0) includes 3 clients, 5 projects, and 1 teammate — perfect for getting started. The **Pro** plan (₹399/mo or $19/mo) expands to 20 clients, 40 projects, and 5 teammates. The **Ultra** plan (₹799/mo or $39/mo) unlocks expanded limits across the board for growing agencies.',
         callout: {
           type: 'info',
           text: 'All plans include invoicing, project tracking, and client management. You can start free and upgrade when you need more capacity.'
@@ -130,7 +130,7 @@ export const GETTING_STARTED_DOCS: Record<string, DocPage> = {
         id: 'free-plan-limits',
         heading: 'What the Free Plan Includes',
         level: 2,
-        content: 'Your new account starts on the Free plan at no cost. You get up to 3 clients, 5 projects, and 1 teammate. No credit card is required — there are no trials or hidden fees. When you need more capacity, you can upgrade to Pro (₹199/mo or $19/mo) or Ultra (₹799/mo or $39/mo) from your account settings.',
+        content: 'Your new account starts on the Free plan at no cost. You get up to 3 clients, 5 projects, and 1 teammate. No credit card is required — there are no trials or hidden fees. When you need more capacity, you can upgrade to Pro (₹399/mo or $19/mo) or Ultra (₹799/mo or $39/mo) from your account settings.',
         planBadge: 'Free'
       }
     ],
@@ -295,7 +295,7 @@ export const GETTING_STARTED_DOCS: Record<string, DocPage> = {
         id: 'client-limits',
         heading: 'Client Limits by Plan',
         level: 2,
-        content: 'The Free plan allows up to 3 clients. If you are managing more than 3 clients, upgrade to the Pro plan (₹199/mo or $19/mo) for up to 20 clients, or Ultra (₹799/mo or $39/mo) for expanded limits.',
+        content: 'The Free plan allows up to 3 clients. If you are managing more than 3 clients, upgrade to the Pro plan (₹399/mo or $19/mo) for up to 20 clients, or Ultra (₹799/mo or $39/mo) for expanded limits.',
         planBadge: 'Free',
         callout: {
           type: 'info',
@@ -387,7 +387,7 @@ export const GETTING_STARTED_DOCS: Record<string, DocPage> = {
         id: 'project-limits',
         heading: 'Project Limits by Plan',
         level: 2,
-        content: 'The Free plan allows up to 5 projects. Pro (₹199/mo or $19/mo) increases this to 40 projects, and Ultra (₹799/mo or $39/mo) expands the limit further. Completed projects can be archived to free up slots on your current plan.',
+        content: 'The Free plan allows up to 5 projects. Pro (₹399/mo or $19/mo) increases this to 40 projects, and Ultra (₹799/mo or $39/mo) expands the limit further. Completed projects can be archived to free up slots on your current plan.',
         planBadge: 'Free'
       }
     ],
@@ -545,7 +545,7 @@ export const GETTING_STARTED_DOCS: Record<string, DocPage> = {
         id: 'team-limits',
         heading: 'Team Member Limits by Plan',
         level: 2,
-        content: 'The Free plan includes 1 teammate (in addition to you, the owner). The Pro plan (₹199/mo or $19/mo) allows up to 5 teammates, and Ultra (₹799/mo or $39/mo) expands this further. If you need more seats, upgrading your plan is the fastest path.',
+        content: 'The Free plan includes 1 teammate (in addition to you, the owner). The Pro plan (₹399/mo or $19/mo) allows up to 5 teammates, and Ultra (₹799/mo or $39/mo) expands this further. If you need more seats, upgrading your plan is the fastest path.',
         planBadge: 'Free'
       },
       {

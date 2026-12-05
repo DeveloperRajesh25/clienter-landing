@@ -134,7 +134,7 @@ export const APP_DEVELOPMENT_AGENCIES: AudiencePageConfig = {
     heading: 'Flat pricing, no per-seat tax on growth',
     body: [
       'Free gives you 3 clients and 5 projects with everything switched on — pipeline, proposals, phase boards, change logs, invoicing and client portals. No card, no feature gates, free forever.',
-      'A small studio usually runs on Pro at $19/month (₹199 in India): 20 clients, 40 projects, 5 team members, branded portals. A larger shop with several long builds in flight takes Ultra at $39/month (₹799 in India) for unlimited clients, projects and team members. Seats are never billed separately, so growing the team doesn’t grow the invoice.',
+      'A small studio usually runs on Pro at $19/month (₹399 in India): 20 clients, 40 projects, 5 team members, branded portals. A larger shop with several long builds in flight takes Ultra at $39/month (₹799 in India) for unlimited clients, projects and team members. Seats are never billed separately, so growing the team doesn’t grow the invoice.',
     ],
   },
   faqHeading: 'App development agency FAQs',

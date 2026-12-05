@@ -81,7 +81,7 @@ export const HONEYBOOK_ALTERNATIVES: AlternativePageConfig = {
       {
         icon: Wallet,
         title: 'One flat price',
-        desc: '$19 a month on Pro, or ₹199 in India, including five team members. Adding the fifth person does not change the bill.',
+        desc: '$19 a month on Pro, or ₹399 in India, including five team members. Adding the fifth person does not change the bill.',
       },
       {
         icon: FolderKanban,
@@ -111,7 +111,7 @@ export const HONEYBOOK_ALTERNATIVES: AlternativePageConfig = {
     items: [
       {
         name: '1. Clienter — best if there are a few of you',
-        desc: 'Leads, AI-assisted quotes, e-signed contracts, projects, a branded portal, invoices in ~30 currencies, team payouts and payroll. Free forever, then $19 or $39 a month flat (₹199 / ₹799 in India), with five team members included on Pro. Honest limits: no payment processing — it tracks what clients owe and they pay you directly — no time tracking, and far fewer templates than HoneyBook. Choose it if you run several clients at once or have anyone working with you.',
+        desc: 'Leads, AI-assisted quotes, e-signed contracts, projects, a branded portal, invoices in ~30 currencies, team payouts and payroll. Free forever, then $19 or $39 a month flat (₹399 / ₹799 in India), with five team members included on Pro. Honest limits: no payment processing — it tracks what clients owe and they pay you directly — no time tracking, and far fewer templates than HoneyBook. Choose it if you run several clients at once or have anyone working with you.',
       },
       {
         name: '2. Dubsado — best for deep, custom workflows',
@@ -144,7 +144,7 @@ export const HONEYBOOK_ALTERNATIVES: AlternativePageConfig = {
     calm: [
       'Clienter: free forever, no card, no countdown',
       'No payment processing — you get paid directly, we track it',
-      'One flat $19 or $39 a month (₹199 / ₹799 in India)',
+      'One flat $19 or $39 a month (₹399 / ₹799 in India)',
       'Covers delivery too: boards, budgets, assignees, payouts',
       'Payroll and your own portal domain on Ultra',
     ],
@@ -153,7 +153,7 @@ export const HONEYBOOK_ALTERNATIVES: AlternativePageConfig = {
     heading: 'What each one actually costs',
     body: [
       'Read from each company’s own pricing page on 4 October 2026, monthly billing unless noted. HoneyBook: $36 Starter, $59 Essentials, $129 Premium ($29 / $49 / $109 annually); promotional rates were also showing when we read it. Bonsai, per user: $15 Basic, $25 Essentials, $39 Premium, $59 Elite ($9 / $19 / $29 / $49 annually). Plutio: $19 Core, $49 Pro, $199 Max. Moxie: tiers between roughly $12 and $40, with the monthly/annual split unclear in the page HTML. Dubsado: two plans, Starter and Premier, with prices not rendered in the HTML we read.',
-      'Clienter: free forever, then $19 a month for Pro and $39 for Ultra, billed in USD through PayPal — or ₹199 and ₹799 a month in INR through Razorpay if you are in India. Your billing region is set at first checkout. Pro includes five team members at that flat price; Ultra is unlimited.',
+      'Clienter: free forever, then $19 a month for Pro and $39 for Ultra, billed in USD through PayPal — or ₹399 and ₹799 a month in INR through Razorpay if you are in India. Your billing region is set at first checkout. Pro includes five team members at that flat price; Ultra is unlimited.',
       'The structural point worth more than any individual figure: Bonsai and Plutio bill per user or per contributor, HoneyBook and Clienter do not. If you are one person, the cheapest row here is Bonsai Basic at $15. If there are four of you who all need proposals and invoicing, the arithmetic reverses hard. Count your seats before you compare anything else.',
       'Every price above can change the day after we read it. Each company’s pricing page is linked at the foot of this page — if you are about to pay for something, open the link.',
     ],

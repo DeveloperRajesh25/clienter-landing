@@ -36,7 +36,7 @@ export const CLIENTER_VS_QUICKBOOKS: ComparePageConfig = {
     { feature: 'Tax reports / filing help', clienter: 'No', other: 'Yes' },
     { feature: 'Client portal', clienter: 'Yes (1 client on Free, all on Pro & Ultra)', other: 'No' },
     { feature: 'Available to new India users', clienter: 'Yes', other: 'Withdrawn for new users (2023)' },
-    { feature: 'Pricing', clienter: 'Free, or Pro ₹199/mo (launch)', other: 'Paid accounting tiers' },
+    { feature: 'Pricing', clienter: 'Free, or Pro ₹399/mo flat', other: 'Paid accounting tiers' },
   ],
   clienterPros: [
     'Clients, projects, invoicing, and payments in one workspace',
@@ -66,7 +66,7 @@ export const CLIENTER_VS_QUICKBOOKS: ComparePageConfig = {
     heading: 'Pricing and the India question',
     body: [
       'Because QuickBooks stopped serving new Indian customers in 2023, price is almost beside the point for someone in India starting fresh — availability is the bigger issue. Verify the current status directly with Intuit before relying on it.',
-      'Clienter is available to new Indian users today, starting free (up to 3 clients and 5 projects, full pipeline, invoicing, and meetings), with Pro at $19/month (₹199 in India) and Ultra at $39/month (₹799 in India). For full accounting, pair Clienter with a GST accounting tool like Zoho Books or your CA — Clienter handles the client, project, and invoicing side.',
+      'Clienter is available to new Indian users today, starting free (up to 3 clients and 5 projects, full pipeline, invoicing, and meetings), with Pro at $19/month (₹399 in India) and Ultra at $39/month (₹799 in India). For full accounting, pair Clienter with a GST accounting tool like Zoho Books or your CA — Clienter handles the client, project, and invoicing side.',
     ],
   },
   chooseClienter: {
@@ -111,14 +111,14 @@ export const CLIENTER_VS_QUICKBOOKS: ComparePageConfig = {
     },
     {
       q: 'Which is cheaper?',
-      a: 'Clienter has a free plan and paid plans from $19/month (₹199 in India). QuickBooks is paid accounting software (and not available to new India users). For the client-and-invoicing job most freelancers need, Clienter is the more affordable, available choice.',
+      a: 'Clienter has a free plan and paid plans from $19/month (₹399 in India). QuickBooks is paid accounting software (and not available to new India users). For the client-and-invoicing job most freelancers need, Clienter is the more affordable, available choice.',
     },
   ],
   related: [
     { href: '/alternatives/quickbooks-alternative-india', label: 'QuickBooks alternatives (India)', desc: 'The best options after QuickBooks left India.' },
     { href: '/compare/clienter-vs-zoho-books', label: 'Clienter vs Zoho Books', desc: 'Compared with an India-first accounting tool.' },
     { href: '/features/invoicing', label: 'Invoicing', desc: 'How GST invoicing works in Clienter.' },
-    { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+    { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
   ],
   ctaTitle: 'Run your clients and invoicing in one place',
   ctaSubtitle: 'Start Clienter free — available to new Indian users today.',

@@ -91,7 +91,7 @@ export const CLIENTER_VS_HONEYBOOK: ComparePageConfig = {
     },
     {
       feature: 'Entry price (list, Oct 2026)',
-      clienter: '$19/mo (₹199/mo in India), flat',
+      clienter: '$19/mo (₹399/mo in India), flat',
       other: 'Starter $36/mo, Essentials $59/mo, Premium $129/mo',
     },
   ],
@@ -124,7 +124,7 @@ export const CLIENTER_VS_HONEYBOOK: ComparePageConfig = {
     heading: 'Pricing: tiered USD subscription vs one flat price in two currencies',
     body: [
       'HoneyBook’s own pricing page, read on 4 October 2026, listed three plans billed in US dollars: Starter at $36 a month, Essentials at $59 and Premium at $129, each cheaper paid annually ($29, $49 and $109). There is a free trial but no free-forever plan. Promotional rates were also showing on that page when we read it, so treat those figures as list prices and check the page yourself — it is linked below.',
-      'Clienter is $19 a month for Pro and $39 for Ultra, billed in USD through PayPal, or ₹199 and ₹799 a month billed in INR through Razorpay if you are in India. Free is free forever and includes the whole product for up to 3 clients and 5 projects. Pro covers 20 clients, 40 projects and 5 team members at one flat price — the price does not move when you add the fifth person.',
+      'Clienter is $19 a month for Pro and $39 for Ultra, billed in USD through PayPal, or ₹399 and ₹799 a month billed in INR through Razorpay if you are in India. Free is free forever and includes the whole product for up to 3 clients and 5 projects. Pro covers 20 clients, 40 projects and 5 team members at one flat price — the price does not move when you add the fifth person.',
       'The honest summary. Cost is not the only axis here. HoneyBook’s price buys payment processing built into the proposal, which is genuinely valuable if you are in the US or Canada. If you cannot use that, you are paying US-market prices for the parts you can use. Clienter is cheaper, flat, and covers the project-and-team half that HoneyBook leaves lighter — but you collect the money yourself.',
     ],
   },
@@ -173,7 +173,7 @@ export const CLIENTER_VS_HONEYBOOK: ComparePageConfig = {
     },
     {
       q: 'Which is cheaper, Clienter or HoneyBook?',
-      a: 'Clienter, on list prices read on 4 October 2026. HoneyBook listed $36, $59 and $129 a month; Clienter is $19 and $39, or ₹199 and ₹799 in India, with a free-forever plan under both. The gap widens with team size, because Clienter’s Pro plan includes five team members at one price. Price is the easy comparison though — whether you can use HoneyBook’s payments where you are matters more than the difference.',
+      a: 'Clienter, on list prices read on 4 October 2026. HoneyBook listed $36, $59 and $129 a month; Clienter is $19 and $39, or ₹399 and ₹799 in India, with a free-forever plan under both. The gap widens with team size, because Clienter’s Pro plan includes five team members at one price. Price is the easy comparison though — whether you can use HoneyBook’s payments where you are matters more than the difference.',
     },
     {
       q: 'Is HoneyBook worth it?',

@@ -130,7 +130,7 @@ export const MARKETING_AGENCIES: AudiencePageConfig = {
     heading: 'Agency software priced without per-seat pain',
     body: [
       'Start free while you bring your accounts across — the Free plan covers up to 3 clients and 5 projects with the full CRM pipeline, proposals, invoicing, and meetings, free forever and no card required. Every feature is included on every plan; only the usage limits scale.',
-      'For a working agency, Pro at $19/month (₹199 in India) covers up to 20 clients, 40 projects, and 5 team members with the branded client portal for every account, while Ultra at $39/month (₹799 in India) lifts every limit — unlimited clients, projects, and team members — for agencies running a full book of retainers. There’s no per-seat enterprise pricing and no annual lock-in, so adding a specialist or taking on another retainer never means a renegotiated contract.',
+      'For a working agency, Pro at $19/month (₹399 in India) covers up to 20 clients, 40 projects, and 5 team members with the branded client portal for every account, while Ultra at $39/month (₹799 in India) lifts every limit — unlimited clients, projects, and team members — for agencies running a full book of retainers. There’s no per-seat enterprise pricing and no annual lock-in, so adding a specialist or taking on another retainer never means a renegotiated contract.',
     ],
   },
   faqHeading: 'Marketing agency FAQs',

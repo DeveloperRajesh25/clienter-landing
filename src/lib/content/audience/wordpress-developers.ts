@@ -134,7 +134,7 @@ export const WORDPRESS_DEVELOPERS: AudiencePageConfig = {
     heading: 'Free while you’re small, cheap when you’re not',
     body: [
       'The Free plan covers 3 clients and 5 projects with the whole product — pipeline, proposals, launch checklists, invoicing and the client portal. Nothing is paywalled behind a tier; only the usage limits move. It’s free forever, and no card is needed to start.',
-      'A working WordPress freelancer usually fits Pro at $19/month (₹199 in India): up to 20 clients, 40 projects, 5 team members, and a branded portal for every client. A studio running many builds alongside twenty care plans takes Ultra at $39/month (₹799 in India) for unlimited clients, projects and team members. Since there’s no per-seat pricing, bringing in a second developer doesn’t change the bill.',
+      'A working WordPress freelancer usually fits Pro at $19/month (₹399 in India): up to 20 clients, 40 projects, 5 team members, and a branded portal for every client. A studio running many builds alongside twenty care plans takes Ultra at $39/month (₹799 in India) for unlimited clients, projects and team members. Since there’s no per-seat pricing, bringing in a second developer doesn’t change the bill.',
     ],
   },
   faqHeading: 'WordPress developer FAQs',

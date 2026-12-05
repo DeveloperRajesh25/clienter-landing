@@ -125,14 +125,14 @@ export const FREELANCERS: AudiencePageConfig = {
     heading: 'Priced for one person, not a sales team',
     body: [
       'Clienter’s Free plan is genuinely usable for a solo freelancer just starting out — up to 3 clients and 5 projects, the full leads and CRM pipeline, invoicing, and meetings, free forever with no credit card. It’s enough to run your first clients properly instead of from a spreadsheet.',
-      'When you outgrow it, Pro is $19/month (₹199 in India) — up to 20 clients, 40 projects, and 5 team members) and opens the branded client portal to every client. Ultra at $39/month (₹799 in India) removes the limits entirely for when you’re busy enough to think about scaling into a small studio. No per-seat enterprise pricing, no annual lock-in.',
+      'When you outgrow it, Pro is $19/month (₹399 in India) — up to 20 clients, 40 projects, and 5 team members) and opens the branded client portal to every client. Ultra at $39/month (₹799 in India) removes the limits entirely for when you’re busy enough to think about scaling into a small studio. No per-seat enterprise pricing, no annual lock-in.',
     ],
   },
   faqHeading: 'Freelancer FAQs',
   faqs: [
     {
       q: 'What is the best software for freelancers in India?',
-      a: 'The best software for an Indian freelancer handles the whole business, not just one slice — clients, projects, GST invoices, and payments in rupees, at a price that fits a freelance income. Clienter combines all of that in one workspace, starting free and with Pro at $19/month (₹199 in India).',
+      a: 'The best software for an Indian freelancer handles the whole business, not just one slice — clients, projects, GST invoices, and payments in rupees, at a price that fits a freelance income. Clienter combines all of that in one workspace, starting free and with Pro at $19/month (₹399 in India).',
     },
     {
       q: 'How do I manage clients as a freelancer?',
@@ -151,7 +151,7 @@ export const FREELANCERS: AudiencePageConfig = {
     { href: '/for/indian-freelancers', label: 'For Indian Freelancers', desc: 'GST, UPI, and the Indian freelance market in detail.' },
     { href: '/crm-for-freelancers', label: 'CRM for Freelancers', desc: 'The lead-and-client CRM side, in depth.' },
     { href: '/tools/freelance-rate-calculator', label: 'Freelance Rate Calculator', desc: 'Work out what to actually charge per hour.' },
-    { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+    { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
   ],
   ctaTitle: 'Run your freelance business without the chaos',
   ctaSubtitle: 'Create your free account and stop running your client work out of four different apps.',

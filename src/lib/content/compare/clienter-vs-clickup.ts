@@ -42,7 +42,7 @@ export const CLIENTER_VS_CLICKUP: ComparePageConfig = {
     { feature: 'Client → project → invoice link', clienter: 'Native', other: 'Build it with custom fields' },
     { feature: 'Docs, whiteboards, goals', clienter: 'Focused feature set', other: 'Extensive' },
     { feature: 'Learning curve', clienter: 'Set up in an afternoon', other: 'Can feel overwhelming to configure' },
-    { feature: 'Pricing', clienter: 'Free, or Pro ₹199/mo (launch)', other: 'Free tier; paid plans scale per seat' },
+    { feature: 'Pricing', clienter: 'Free, or Pro ₹399/mo flat', other: 'Free tier; paid plans scale per seat' },
   ],
   clienterPros: [
     'Clients, projects, invoices, payments, and a portal in one tool',
@@ -72,7 +72,7 @@ export const CLIENTER_VS_CLICKUP: ComparePageConfig = {
     heading: 'Pricing: per-seat toolbox vs one flat freelancer plan',
     body: [
       'ClickUp has a well-known free tier that is genuinely capable for an individual, and its paid plans are priced per seat. That is reasonable for a team that lives inside the tool all day, but a solo freelancer can pay for a lot of breadth they never touch — and none of those seats add up to GST invoicing, payment collection, or a client portal.',
-      'Clienter is deliberately narrower and priced for it: a Free plan forever (up to 3 clients and 5 projects, with the full pipeline, invoicing, and meetings), Pro at $19/month (₹199 in India) — up to 20 clients, 40 projects, 5 team members, and the branded portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything. One flat plan covers the whole client-services workflow.',
+      'Clienter is deliberately narrower and priced for it: a Free plan forever (up to 3 clients and 5 projects, with the full pipeline, invoicing, and meetings), Pro at $19/month (₹399 in India) — up to 20 clients, 40 projects, 5 team members, and the branded portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything. One flat plan covers the whole client-services workflow.',
       'The honest summary: if you want one endlessly configurable app for all your work, ClickUp’s free tier is hard to beat on breadth — but you will still run separate tools for invoicing, payments, and a client portal. Clienter bundles that client-business stack into one low monthly price.',
     ],
   },
@@ -118,7 +118,7 @@ export const CLIENTER_VS_CLICKUP: ComparePageConfig = {
     },
     {
       q: 'Which is cheaper, Clienter or ClickUp?',
-      a: 'Both have a free option. The difference is what you get: ClickUp’s paid plans scale per seat and still don’t cover invoicing, payments, or a client portal. Clienter’s paid plans start at $19/month (₹199 in India) and already include projects, GST invoicing, payments, and a portal, so for an all-in-one client setup Clienter is usually the more affordable path.',
+      a: 'Both have a free option. The difference is what you get: ClickUp’s paid plans scale per seat and still don’t cover invoicing, payments, or a client portal. Clienter’s paid plans start at $19/month (₹399 in India) and already include projects, GST invoicing, payments, and a portal, so for an all-in-one client setup Clienter is usually the more affordable path.',
     },
   ],
   related: [

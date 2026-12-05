@@ -42,7 +42,7 @@ export const CLIENTER_VS_ZOHO_BOOKS: ComparePageConfig = {
     { feature: 'Payment & expense tracking', clienter: 'Built in + live profit dashboard', other: 'Yes, accounting-grade' },
     { feature: 'Branded client portal', clienter: 'Built in (1 client on Free, all on Pro & Ultra)', other: 'Customer portal for invoices/estimates' },
     { feature: 'Meetings + Google Calendar/Meet', clienter: 'Built in', other: 'No' },
-    { feature: 'Pricing', clienter: 'Free, or Pro ₹199/mo (launch)', other: 'Paid tiers in ₹; free plan for small businesses' },
+    { feature: 'Pricing', clienter: 'Free, or Pro ₹399/mo flat', other: 'Paid tiers in ₹; free plan for small businesses' },
   ],
   clienterPros: [
     'Runs the whole client workflow — pipeline, projects, invoicing, portal — in one place',
@@ -72,7 +72,7 @@ export const CLIENTER_VS_ZOHO_BOOKS: ComparePageConfig = {
     heading: 'Pricing: accounting suite vs all-in-one ops',
     body: [
       'Zoho Books is priced in rupees with a free plan for small businesses under a turnover threshold and paid tiers that unlock more accounting depth, users, and automation. It’s fair value for genuine accounting software, and being Indian, GST is built into its DNA rather than bolted on.',
-      'Clienter is priced for operations rather than books: Free forever (up to 3 clients and 5 projects, with the pipeline, invoicing, and meetings), Pro at $19/month (₹199 in India) — up to 20 clients, 40 projects, 5 team members, and the branded portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything.',
+      'Clienter is priced for operations rather than books: Free forever (up to 3 clients and 5 projects, with the pipeline, invoicing, and meetings), Pro at $19/month (₹399 in India) — up to 20 clients, 40 projects, 5 team members, and the branded portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything.',
       'The honest take: these aren’t really competing line items. If you need accounting, budget for Zoho Books — Clienter won’t replace it. If you need to run clients and projects and raise GST-ready invoices without a full ledger, Clienter does that from free, and the two can run side by side without overlap.',
     ],
   },
@@ -125,7 +125,7 @@ export const CLIENTER_VS_ZOHO_BOOKS: ComparePageConfig = {
     { href: '/compare/clienter-vs-quickbooks', label: 'Clienter vs QuickBooks', desc: 'Another accounting tool, compared.' },
     { href: '/features/invoicing', label: 'GST invoicing', desc: 'How Clienter’s GST-ready invoicing works.' },
     { href: '/alternatives/quickbooks-alternative-india', label: 'QuickBooks alternative (India)', desc: 'Options after QuickBooks left India.' },
-    { href: '/pricing', label: 'Clienter pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+    { href: '/pricing', label: 'Clienter pricing', desc: 'Free forever, or Pro from ₹399/month.' },
   ],
   ctaTitle: 'Run your client work in one place',
   ctaSubtitle: 'Start Clienter free and let it handle clients, projects, and GST-ready invoicing.',

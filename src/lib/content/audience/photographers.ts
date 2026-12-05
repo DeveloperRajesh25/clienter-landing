@@ -125,14 +125,14 @@ export const PHOTOGRAPHERS: AudiencePageConfig = {
     heading: 'Priced for a studio of one (or a small team)',
     body: [
       'Clienter’s Free plan is genuinely usable for a photographer starting out — up to 3 clients and 5 projects, the full enquiry pipeline, invoicing, and meetings, free forever with no credit card. It’s enough to run your first season’s bookings properly instead of from a diary.',
-      'When the calendar fills up, Pro is $19/month (₹199 in India) — up to 20 clients, 40 projects, and 5 team members for your second shooter, editor, and coordinator — and it unlocks the branded client portal. Ultra at $39/month (₹799 in India) removes the limits entirely for a busy studio. No per-seat enterprise pricing, no annual lock-in.',
+      'When the calendar fills up, Pro is $19/month (₹399 in India) — up to 20 clients, 40 projects, and 5 team members for your second shooter, editor, and coordinator — and it unlocks the branded client portal. Ultra at $39/month (₹799 in India) removes the limits entirely for a busy studio. No per-seat enterprise pricing, no annual lock-in.',
     ],
   },
   faqHeading: 'Photographer FAQs',
   faqs: [
     {
       q: 'What is the best client management software for photographers?',
-      a: 'The best photography client management software handles the whole booking lifecycle — enquiries, dates, booking advances, deliverables, and balance payments — in one place, at a price a studio can afford. Clienter does all of that, starting free and with Pro at $19/month (₹199 in India).',
+      a: 'The best photography client management software handles the whole booking lifecycle — enquiries, dates, booking advances, deliverables, and balance payments — in one place, at a price a studio can afford. Clienter does all of that, starting free and with Pro at $19/month (₹399 in India).',
     },
     {
       q: 'Can I take booking advances and balance payments separately?',
@@ -151,7 +151,7 @@ export const PHOTOGRAPHERS: AudiencePageConfig = {
     { href: '/features/crm-lead-pipeline', label: 'Lead & CRM Pipeline', desc: 'Turn shoot enquiries into booked dates without losing any.' },
     { href: '/features/invoicing', label: 'Invoicing', desc: 'Booking advances and balance invoices, GST-ready.' },
     { href: '/features/client-portal', label: 'Client Portal', desc: 'A branded space where clients track their booking and delivery.' },
-    { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+    { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
   ],
   ctaTitle: 'Run your photography business without the chaos',
   ctaSubtitle: 'Create your free account and bring your bookings, shoots, and payments into one place today.',

@@ -31,7 +31,7 @@ export const FINANCE_TERMS: GlossaryTermConfig[] = [
       { href: '/features/invoicing', label: 'Invoicing', desc: 'Raise GST-compliant invoices fast.' },
       { href: '/invoice', label: 'Free Invoice Tool', desc: 'Create an invoice online.' },
       { href: '/crm-for-freelancers', label: 'CRM for Freelancers', desc: 'Clients and billing together.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'Proforma invoice', slug: 'proforma-invoice' },
@@ -63,7 +63,7 @@ export const FINANCE_TERMS: GlossaryTermConfig[] = [
       { href: '/features/invoicing', label: 'Invoicing', desc: 'Quotes and invoices in one place.' },
       { href: '/invoice', label: 'Free Invoice Tool', desc: 'Create an invoice online.' },
       { href: '/features/client-management', label: 'Client Management', desc: 'Every client and quote in one profile.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'Invoice', slug: 'invoice' },
@@ -95,7 +95,7 @@ export const FINANCE_TERMS: GlossaryTermConfig[] = [
       { href: '/features/invoicing', label: 'Invoicing', desc: 'Reference POs on your invoices.' },
       { href: '/features/project-management', label: 'Project Management', desc: 'Tie a PO to the work.' },
       { href: '/features/client-management', label: 'Client Management', desc: 'Keep client records straight.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'Invoice', slug: 'invoice' },
@@ -127,7 +127,7 @@ export const FINANCE_TERMS: GlossaryTermConfig[] = [
       { href: '/features/invoicing', label: 'Invoicing', desc: 'GST-compliant invoices by default.' },
       { href: '/invoice', label: 'Free Invoice Tool', desc: 'Add GST to an invoice.' },
       { href: '/for/indian-freelancers', label: 'For Indian Freelancers', desc: 'Built for India’s freelancers.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'Invoice', slug: 'invoice' },
@@ -159,7 +159,7 @@ export const FINANCE_TERMS: GlossaryTermConfig[] = [
       { href: '/features/invoicing', label: 'Invoicing', desc: 'See invoiced vs received.' },
       { href: '/for/indian-freelancers', label: 'For Indian Freelancers', desc: 'Built for India’s freelancers.' },
       { href: '/features/client-management', label: 'Client Management', desc: 'Track payments per client.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'GST', slug: 'gst' },
@@ -191,7 +191,7 @@ export const FINANCE_TERMS: GlossaryTermConfig[] = [
       { href: '/features/invoicing', label: 'Invoicing', desc: 'Set terms and due dates.' },
       { href: '/invoice', label: 'Free Invoice Tool', desc: 'Add payment terms to an invoice.' },
       { href: '/crm-for-freelancers', label: 'CRM for Freelancers', desc: 'Chase payments alongside clients.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'Invoice', slug: 'invoice' },
@@ -223,7 +223,7 @@ export const FINANCE_TERMS: GlossaryTermConfig[] = [
       { href: '/features/invoicing', label: 'Invoicing', desc: 'See pending and overdue.' },
       { href: '/features/client-management', label: 'Client Management', desc: 'Who owes what, per client.' },
       { href: '/business-management-software', label: 'Business Management', desc: 'Run the money side.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'Invoice', slug: 'invoice' },
@@ -255,7 +255,7 @@ export const FINANCE_TERMS: GlossaryTermConfig[] = [
       { href: '/features', label: 'Features', desc: 'See income, expenses, and profit.' },
       { href: '/business-management-software', label: 'Business Management', desc: 'Run the whole business.' },
       { href: '/crm-for-freelancers', label: 'CRM for Freelancers', desc: 'From lead to profit.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'Billable hours', slug: 'billable-hours' },
@@ -287,7 +287,7 @@ export const FINANCE_TERMS: GlossaryTermConfig[] = [
       { href: '/features/invoicing', label: 'Invoicing', desc: 'Spot overdue invoices.' },
       { href: '/crm-for-freelancers', label: 'CRM for Freelancers', desc: 'Chase within the client record.' },
       { href: '/features/client-management', label: 'Client Management', desc: 'Track payment status.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'Accounts receivable', slug: 'accounts-receivable' },
@@ -319,7 +319,7 @@ export const FINANCE_TERMS: GlossaryTermConfig[] = [
       { href: '/features/project-management', label: 'Project Management', desc: 'Split work into stages.' },
       { href: '/features/invoicing', label: 'Invoicing', desc: 'Bill at each milestone.' },
       { href: '/crm-for-freelancers', label: 'CRM for Freelancers', desc: 'Projects and billing together.' },
-      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹199/month.' },
+      { href: '/pricing', label: 'Pricing', desc: 'Free forever, or Pro from ₹399/month.' },
     ],
     relatedTerms: [
       { term: 'Fixed bid', slug: 'fixed-bid' },

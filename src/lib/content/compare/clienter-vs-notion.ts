@@ -42,7 +42,7 @@ export const CLIENTER_VS_NOTION: ComparePageConfig = {
     { feature: 'Client → project → invoice link', clienter: 'Native', other: 'You design the relations yourself' },
     { feature: 'Docs & knowledge base', clienter: 'Focused notes', other: 'Best-in-class' },
     { feature: 'Setup effort', clienter: 'Ready out of the box', other: 'You build the system first' },
-    { feature: 'Pricing', clienter: 'Free, or Pro ₹199/mo (launch)', other: 'Free tier; paid plans scale per seat' },
+    { feature: 'Pricing', clienter: 'Free, or Pro ₹399/mo flat', other: 'Free tier; paid plans scale per seat' },
   ],
   clienterPros: [
     'Clients, projects, invoices, payments, and a portal in one tool',
@@ -72,7 +72,7 @@ export const CLIENTER_VS_NOTION: ComparePageConfig = {
     heading: 'Pricing: a blank canvas vs one ready freelancer plan',
     body: [
       'Notion has a capable free tier and paid plans priced per seat. On paper it looks inexpensive, but the real cost of using it as a client system is the time you spend designing and maintaining databases — and it still won’t raise a GST invoice or collect a payment, so those live in separate tools anyway.',
-      'Clienter costs money so your weekends do not: a Free plan forever (up to 3 clients and 5 projects, with the full pipeline, invoicing, and meetings), Pro at $19/month (₹199 in India) — up to 20 clients, 40 projects, 5 team members, and the branded portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything. One flat plan covers the whole client-services workflow, no assembly required.',
+      'Clienter costs money so your weekends do not: a Free plan forever (up to 3 clients and 5 projects, with the full pipeline, invoicing, and meetings), Pro at $19/month (₹399 in India) — up to 20 clients, 40 projects, 5 team members, and the branded portal for every client), and Ultra at $39/month (₹799 in India) for unlimited everything. One flat plan covers the whole client-services workflow, no assembly required.',
       'The honest summary: if you love building your own workspace and mostly need docs and databases, Notion’s free tier is fantastic value — but the client-business side (real invoices, payments, a portal) is still on you to build or buy. Clienter bundles all of that into one low monthly price.',
     ],
   },
@@ -118,7 +118,7 @@ export const CLIENTER_VS_NOTION: ComparePageConfig = {
     },
     {
       q: 'Which is cheaper, Clienter or Notion?',
-      a: 'Both have a free option and Notion’s paid plans scale per seat. Notion can look cheaper until you count the tools it doesn’t replace — real invoicing, payments, and a portal — plus the time to build and maintain your setup. Clienter’s paid plans start at $19/month (₹199 in India) and already include all of that, so for an all-in-one client setup it’s usually the more affordable path.',
+      a: 'Both have a free option and Notion’s paid plans scale per seat. Notion can look cheaper until you count the tools it doesn’t replace — real invoicing, payments, and a portal — plus the time to build and maintain your setup. Clienter’s paid plans start at $19/month (₹399 in India) and already include all of that, so for an all-in-one client setup it’s usually the more affordable path.',
     },
   ],
   related: [
