@@ -471,3 +471,350 @@
     transition: none;
   }
 }
+
+/* ════════════════════════════════════════════════════════════════════
+   The "lp" landing system
+   ────────────────────────────────────────────────────────────────────
+   One calm, flat, high-radius language for the homepage. Three rules:
+
+   1. Structure is BLOCKS, not dividers. Every major section is a single
+      rounded-[40px] block inset from the viewport edge. No wave SVGs, no
+      full-bleed bands butting against each other.
+   2. A card's only edge is a 14%-brand hairline plus a 1px white inset
+      along its top. No gray borders, no hard drop shadows.
+   3. The page carries exactly one saturated colour. Everything else is
+      warm near-white, warm near-black, and one warm gray for copy.
+   ════════════════════════════════════════════════════════════════════ */
+
+@layer utilities {
+  /* The hero / CTA ground. Deep at the crown where the copy sits (white on
+     #8F3410 is 7.9:1) and opening up toward the foot, where the product
+     screenshot lands — so the frame emerges from the colour instead of being
+     pasted on it. The corner bloom keeps the flat fill from looking printed. */
+  .lp-ground {
+    background:
+      radial-gradient(42% 46% at 0% 96%, rgba(255, 214, 170, 0.42), transparent 70%),
+      radial-gradient(38% 40% at 100% 4%, rgba(255, 180, 120, 0.28), transparent 70%),
+      linear-gradient(180deg, #8f3410 0%, #a93d0a 38%, #c2410c 62%, #e4722c 84%, #f79b55 100%);
+  }
+
+  /* The CTA ground — same family, but it holds one even tone because the
+     whole block is type, with no screenshot to blend into at the foot. */
+  .lp-ground-flat {
+    background:
+      radial-gradient(50% 60% at 12% 100%, rgba(255, 196, 140, 0.34), transparent 72%),
+      radial-gradient(44% 56% at 92% 0%, rgba(255, 170, 110, 0.26), transparent 70%),
+      linear-gradient(165deg, #a63a0b 0%, #b1400a 48%, #8f3410 100%);
+  }
+
+  /* The card. A hairline, a barely-there diagonal warm wash, a white inset
+     along the top edge and one wide pool of brand-tinted shadow underneath.
+     `isolation` keeps the inner dot/spot layers from escaping the card. */
+  .lp-card {
+    isolation: isolate;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid theme('colors.lp.line');
+    border-radius: theme('borderRadius.lp-card');
+    background:
+      radial-gradient(120% 90% at 0% 0%, rgba(249, 115, 22, 0.1) 0%, transparent 55%),
+      linear-gradient(160deg, #ffffff 0%, #fffaf5 55%, #fff1e6 100%);
+    box-shadow: theme('boxShadow.lp-card');
+  }
+
+  /* An inner panel — a mini product surface sitting inside a card. */
+  .lp-panel {
+    border: 1px solid theme('colors.lp.line');
+    border-radius: theme('borderRadius.lp-tile');
+    background: linear-gradient(180deg, #ffffff, rgba(255, 255, 255, 0.86));
+    box-shadow: theme('boxShadow.lp-panel');
+  }
+
+  /* A fine dot field, masked to one corner so it reads as a printing texture
+     catching the light rather than as wallpaper. Decorative; always aria-hidden. */
+  .lp-dots {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.6;
+    background-image: radial-gradient(rgba(194, 65, 12, 0.2) 1px, transparent 1.2px);
+    background-size: 7px 7px;
+    -webkit-mask-image: radial-gradient(60% 60% at 85% 18%, black 0%, transparent 70%);
+    mask-image: radial-gradient(60% 60% at 85% 18%, black 0%, transparent 70%);
+  }
+
+  /* Dot field for saturated blocks — the same texture, inverted. */
+  .lp-dots-on-brand {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1.2px);
+    background-size: 8px 8px;
+    -webkit-mask-image: radial-gradient(70% 60% at 50% 0%, black 0%, transparent 75%);
+    mask-image: radial-gradient(70% 60% at 50% 0%, black 0%, transparent 75%);
+  }
+
+  /* A soft warm pool that follows the cursor across a card. The card writes
+     --lp-x/--lp-y; nothing re-renders in React. Pure decoration — it only
+     ever fades a radial gradient in and out. */
+  .lp-spot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 520px;
+    height: 520px;
+    margin: -260px 0 0 -260px;
+    border-radius: 9999px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.14), transparent 62%);
+    transform: translate3d(var(--lp-x, 0px), var(--lp-y, 0px), 0);
+  }
+  .lp-card:hover .lp-spot {
+    opacity: 1;
+  }
+
+  /* The editorial accent word. Instrument Serif italic set optically larger
+     than the sans around it (1.14em), because a serif at the same nominal
+     size reads smaller. One word per headline — never a whole phrase. */
+  .lp-accent {
+    font-family: var(--font-serif-display), Georgia, ui-serif, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.14em;
+    letter-spacing: -0.01em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lp-spot {
+      display: none;
+    }
+  }
+
+  /* ── Hero cursor field ─────────────────────────────────────────
+     Two cursor-linked layers that live inside the orange hero ground.
+     `HeroStage` writes --mx/--my (px, relative to the layer) and toggles
+     data-on; nothing re-renders in React. A soft warm light pools under the
+     cursor, and a field of fine dots lights up around it — a quiet, modern
+     "the surface is alive" cue, not a blob or a rainbow. */
+  .hero-fx {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .hero-fx__glow {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    background: radial-gradient(
+      380px circle at var(--mx, 50%) var(--my, 18%), rgba(255, 239, 216, 0.2) 0%, rgba(255, 239, 216, 0.13) 25%, rgba(255, 239, 216, 0.06) 50%, rgba(255, 239, 216, 0.02) 75%, rgba(255, 239, 216, 0) 100%
+    );
+  }
+  .hero-fx__dots {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    background-image: radial-gradient(rgba(255, 248, 238, 0.65) 1px, transparent 1.4px);
+    background-size: 24px 24px;
+    -webkit-mask-image: radial-gradient(
+      170px circle at var(--mx, 50%) var(--my, 18%),
+      black 0%,
+      transparent 68%
+    );
+    mask-image: radial-gradient(
+      170px circle at var(--mx, 50%) var(--my, 18%),
+      black 0%,
+      transparent 68%
+    );
+  }
+  .hero-fx[data-on='true'] .hero-fx__glow,
+  .hero-fx[data-on='true'] .hero-fx__dots {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-fx {
+      display: none;
+    }
+  }
+
+  /* ── Stack → Clienter diagram (the #problem section) ───────────────
+     One live hub-and-spoke figure. The stage writes --px/--py (parallax, px); nothing re-renders in React. Every line,
+     pulse and glow is orange — the logos are the only other colour. */
+  .sc-stage {
+    isolation: isolate;
+  }
+  /* the layer that holds nodes AND lines, so they parallax together and the
+     path endpoints never detach from the tiles */
+  .sc-layer {
+    transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* connectors */
+  .sc-wire {
+    fill: none;
+    stroke: url(#sc-line);
+    stroke-width: 1.6;
+    transition: stroke-width 0.3s ease, opacity 0.3s ease;
+  }
+  .sc-pulse {
+    fill: none;
+    stroke: #f97316;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-dasharray: 5 150;
+    opacity: 0.55;
+    animation: sc-flow 2.6s linear infinite;
+  }
+  .sc-pulse--out {
+    animation-duration: 2.2s;
+  }
+  /* the per-path stagger is set inline (animation-delay) in StackConverge */
+
+  @keyframes sc-flow {
+    from { stroke-dashoffset: 155; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  /* hover states: the hovered relationship brightens, the rest recedes */
+  .sc-path--on .sc-wire { stroke-width: 2.6; }
+  .sc-path--on .sc-pulse { opacity: 1; stroke-width: 3.2; }
+  .sc-path--dim { opacity: 0.25; }
+
+  /* tool tiles */
+  .sc-tool {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    height: 68px;
+    width: 68px;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    border-radius: 18px;
+    border: 1px solid theme('colors.lp.line');
+    background: #fff;
+    box-shadow: theme('boxShadow.lp-pill');
+    transition: box-shadow 0.3s ease, opacity 0.3s ease, scale 0.3s ease;
+    cursor: default;
+  }
+  .sc-tool-img {
+    height: 38px;
+    width: 38px;
+    object-fit: contain;
+  }
+  .sc-tool--on {
+    box-shadow: theme('boxShadow.lp-raise');
+    scale: 1.08;
+  }
+  .sc-tool--dim {
+    opacity: 0.45;
+  }
+
+  /* the hub */
+  .sc-hub {
+    position: absolute;
+    z-index: 3;
+    transform: translate(-50%, -50%);
+    width: 150px;
+    height: 150px;
+  }
+  .sc-hub-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    border: 1px solid theme('colors.lp.lineStrong');
+    opacity: 0.5;
+    animation: sc-breathe 3.4s ease-in-out infinite;
+  }
+  .sc-hub-ring--2 {
+    inset: -18px;
+    opacity: 0.3;
+    animation-delay: 1.2s;
+  }
+  .sc-hub-core {
+    position: absolute;
+    inset: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border-radius: 9999px;
+    background: linear-gradient(160deg, #ffffff 0%, #fff4ea 100%);
+    border: 1px solid theme('colors.lp.line');
+    box-shadow:
+      0 2px 4px rgba(67, 36, 16, 0.05),
+      0 24px 50px -18px rgba(194, 65, 12, 0.5);
+  }
+  .sc-hub-name {
+    font-family: var(--font-display, inherit);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+    color: theme('colors.lp.heading');
+  }
+  @keyframes sc-breathe {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.06); opacity: 0.18; }
+  }
+
+  /* module chips */
+  .sc-mod {
+    position: absolute;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    border-radius: 9999px;
+    border: 1px solid theme('colors.lp.line');
+    background: #fff;
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    color: theme('colors.lp.ink');
+    box-shadow: theme('boxShadow.lp-pill');
+    transition: box-shadow 0.3s ease, opacity 0.3s ease, scale 0.3s ease;
+    cursor: default;
+  }
+  .sc-mod-dot {
+    height: 7px;
+    width: 7px;
+    border-radius: 9999px;
+    background: theme('colors.lp.brandLit');
+    transition: scale 0.3s ease;
+  }
+  .sc-mod--on {
+    box-shadow: theme('boxShadow.lp-raise');
+    scale: 1.05;
+  }
+  .sc-mod--on .sc-mod-dot {
+    scale: 1.6;
+  }
+  .sc-mod--dim {
+    opacity: 0.45;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sc-pulse {
+      display: none;
+    }
+    .sc-layer {
+      transform: none;
+    }
+    .sc-hub-ring {
+      animation: none;
+    }
+  }
+}

@@ -61,13 +61,24 @@ const NAV_ICONS: Record<string, ComponentType<{ className?: string }>> = {
 }
 
 /**
- * Global site header: a floating glass pill. Fully
- * transparent at the top, it condenses into a blurred white capsule with a
- * hairline border once the page scrolls.
+ * Global site header: three floating islands — brand, navigation, account —
+ * rather than one wide capsule.
+ *
+ * Splitting the bar in three lets the page canvas show through between the
+ * pills, which is the same idea as the inset section blocks below it:
+ * structure made of shapes sitting on a canvas, never of full-width bands
+ * meeting at seams. All three islands are permanent, so the header never
+ * materialises on scroll and nothing shifts under the cursor.
+ *
+ * `onBrand` is for a page whose first section is a saturated colour block
+ * (the homepage hero). While that page is still at the top the islands turn
+ * to translucent white so they read as glass lying on the colour; the moment
+ * it scrolls they resolve to solid white. Every other page leaves the prop
+ * off and gets the solid treatment the whole way down.
  */
 const APP_BANNER_DISMISSED_KEY = 'clienter-app-banner-dismissed'
 
-export function SiteHeader() {
+export function SiteHeader({ onBrand = false }: { onBrand?: boolean } = {}) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [openGroup, setOpenGroup] = useState<string | null>(null)
@@ -92,20 +103,56 @@ export function SiteHeader() {
   }
 
   const condensed = scrolled || menuOpen
+  // Glass-on-colour only while the hero block is still behind the header.
+  const overBrand = onBrand && !condensed
+
+  // One shared recipe for all three islands, so they stay a set. Off the
+  // brand hero the islands read as frosted glass — translucent white with a
+  // strong blur and a touch of saturation — rather than a solid white bar, so
+  // the page keeps showing faintly through them as it scrolls underneath.
+  const island = `rounded-full border backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow,color] duration-300 ${
+    overBrand
+      ? 'border-white/25 bg-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]'
+      : 'border-white/60 bg-white/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_8px_24px_-10px_rgba(67,36,16,0.18)]'
+  }`
+  const navItem = `rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
+    overBrand ? 'text-white/85 hover:bg-white/15 hover:text-white' : 'text-lp-copy hover:bg-lp-tint hover:text-lp-heading'
+  }`
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4 sm:pt-4">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 px-4 sm:px-6 ${
+        // On the brand hero the islands float a little lower, so a band of the
+        // orange block shows above them — the way NextKin's nav sits inset
+        // inside its coloured hero rather than pinned to the very top edge.
+        onBrand ? 'pt-8 sm:pt-11' : 'pt-4 sm:pt-5'
+      }`}
+    >
       {showAppBanner && (
         <Link
           href="/download"
-          className="group relative mx-auto mb-2 flex h-9 max-w-5xl items-center justify-center gap-2 rounded-full border border-stone-200/80 bg-white/90 px-4 text-center text-xs font-medium text-gray-700 shadow-[0_4px_16px_-4px_rgba(28,25,23,0.15)] backdrop-blur-xl transition-colors duration-200 hover:bg-white sm:h-10 sm:text-sm"
+          className={`group relative mx-auto mb-2.5 flex h-9 max-w-3xl items-center justify-center gap-2 rounded-full border px-4 text-center text-xs font-medium backdrop-blur-xl backdrop-saturate-150 transition-colors duration-200 sm:h-10 sm:text-sm ${
+            overBrand
+              ? 'border-white/25 bg-white/15 text-white hover:bg-white/25'
+              : 'border-white/60 bg-white/55 text-lp-copy shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_8px_24px_-10px_rgba(67,36,16,0.18)] hover:bg-white/70'
+          }`}
         >
-          <Smartphone className="hidden h-3.5 w-3.5 shrink-0 text-orange-500 sm:block" />
+          <Smartphone
+            className={`hidden h-3.5 w-3.5 shrink-0 sm:block ${overBrand ? 'text-white' : 'text-lp-brandLit'}`}
+          />
           <span className="truncate">
-            <span className="font-semibold text-gray-900">The Clienter mobile app is here.</span>{' '}
-            <span className="font-semibold text-orange-600">Download it now</span>
+            <span className={overBrand ? 'font-semibold text-white' : 'font-semibold text-lp-heading'}>
+              The Clienter mobile app is here.
+            </span>{' '}
+            <span className={overBrand ? 'font-semibold text-white' : 'font-semibold text-lp-brand'}>
+              Download it now
+            </span>
           </span>
-          <ArrowRight className="h-3.5 w-3.5 shrink-0 -translate-x-0.5 text-orange-500 transition-transform duration-200 group-hover:translate-x-0" />
+          <ArrowRight
+            className={`h-3.5 w-3.5 shrink-0 -translate-x-0.5 transition-transform duration-200 group-hover:translate-x-0 ${
+              overBrand ? 'text-white' : 'text-lp-brandLit'
+            }`}
+          />
           <button
             type="button"
             onClick={(e) => {
@@ -114,34 +161,39 @@ export function SiteHeader() {
               dismissAppBanner()
             }}
             aria-label="Dismiss"
-            className="absolute right-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-gray-400 transition-colors hover:bg-stone-100 hover:text-gray-600"
+            className={`absolute right-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-full transition-colors ${
+              overBrand
+                ? 'text-white/70 hover:bg-white/20 hover:text-white'
+                : 'text-lp-muted hover:bg-lp-tint hover:text-lp-heading'
+            }`}
           >
             <X className="h-3.5 w-3.5" />
           </button>
         </Link>
       )}
-      <nav
-        className={`mx-auto flex h-14 max-w-5xl items-center justify-between rounded-2xl border pl-4 pr-3 transition-all duration-300 ${
-          condensed
-            ? 'border-stone-200/80 bg-white/80 shadow-[0_8px_30px_-12px_rgba(28,25,23,0.18)] backdrop-blur-xl'
-            : 'border-transparent bg-transparent'
-        }`}
-      >
-        <Link href="/" className="group flex items-center gap-2.5">
+      <nav className="mx-auto flex max-w-[1340px] items-center justify-between gap-3">
+        <Link
+          href="/"
+          className={`group flex h-[52px] flex-none items-center gap-2.5 pl-2.5 pr-5 ${island}`}
+        >
           <Image
             src="/logo.png"
             alt="Clienter logo"
             width={34}
             height={34}
             priority
-            className="h-8 w-8 rounded-lg ring-1 ring-black/5 transition-transform duration-200 group-hover:scale-105"
+            className="h-8 w-8 rounded-[10px] ring-1 ring-black/5 transition-transform duration-200 group-hover:scale-105"
           />
-          <span className="font-display text-lg font-bold tracking-tight text-gray-900">
+          <span
+            className={`font-display text-lg font-semibold tracking-[-0.02em] transition-colors duration-300 ${
+              overBrand ? 'text-white' : 'text-lp-heading'
+            }`}
+          >
             Clienter
           </span>
         </Link>
 
-        <div className="hidden items-center gap-7 md:flex">
+        <div className={`hidden h-[52px] items-center gap-0.5 px-2 lg:flex ${island}`}>
           {NAV_LINKS.map((l) =>
             l.children ? (
               (() => {
@@ -153,13 +205,17 @@ export function SiteHeader() {
                 // stays short instead of a tall two-column list.
                 const xwide = l.children.length > 8
                 return (
-                  <div key={l.label} className="group relative py-2">
-                    <button className="flex items-center gap-1 text-sm font-medium text-gray-600 transition-colors hover:text-gray-900">
+                  <div key={l.label} className="group relative">
+                    <button className={`flex items-center gap-1 ${navItem}`}>
                       {l.label}
-                      <ChevronDown className="h-3.5 w-3.5 text-gray-400 transition-transform duration-200 group-hover:rotate-180" />
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180 ${
+                          overBrand ? 'text-white/60' : 'text-lp-muted'
+                        }`}
+                      />
                     </button>
                     <div
-                      className={`invisible absolute top-full -mt-1 translate-y-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 ${
+                      className={`invisible absolute top-full mt-2 translate-y-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 ${
                         xwide
                           ? 'left-1/2 w-[min(60rem,calc(100vw-2rem))] -translate-x-1/2 group-hover:translate-x-[-50%]'
                           : wide
@@ -216,27 +272,23 @@ export function SiteHeader() {
                 )
               })()
             ) : (
-              <Link
-                key={l.href}
-                href={l.href}
-                className="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900"
-              >
+              <Link key={l.href} href={l.href} className={navItem}>
                 {l.label}
               </Link>
             )
           )}
         </div>
 
-        <div className="hidden items-center gap-1.5 md:flex">
+        <div className={`hidden h-[52px] flex-none items-center gap-1 pl-2 pr-2 lg:flex ${island}`}>
           <a
             href={`${APP_URL}/login`}
-            className="px-3 py-2 text-sm font-semibold text-gray-700 transition-colors hover:text-gray-900"
+            className={`${navItem} font-semibold`}
           >
             Sign in
           </a>
           <SpotlightButton
             href={signupUrl('nav', 'header')}
-            className="px-4 py-2 text-sm font-semibold"
+            className="px-4 py-2.5 text-sm font-semibold"
             dropClassName="h-8 w-8"
           >
             {PRIMARY_CTA}
@@ -250,7 +302,9 @@ export function SiteHeader() {
             setMenuOpen((o) => !o)
             setOpenGroup(null)
           }}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-gray-700 transition-colors hover:bg-stone-100 md:hidden"
+          className={`inline-flex h-[52px] w-[52px] flex-none items-center justify-center lg:hidden ${island} ${
+            overBrand ? 'text-white' : 'text-lp-heading'
+          }`}
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
         >
@@ -260,7 +314,7 @@ export function SiteHeader() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="animate-fade-in mx-auto mt-2 max-w-5xl rounded-2xl border border-stone-200 bg-white/95 p-3 shadow-[0_16px_48px_-12px_rgba(28,25,23,0.25)] backdrop-blur-xl md:hidden">
+        <div className="animate-fade-in mx-auto mt-2.5 max-w-[1340px] rounded-lp-card border border-[rgba(194,65,12,0.12)] bg-white/95 p-3 shadow-lp-card backdrop-blur-xl lg:hidden">
           <div className="flex flex-col">
             {NAV_LINKS.map((l) =>
               l.children ? (

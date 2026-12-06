@@ -92,7 +92,7 @@ export const MEETING = {
 
 export const MESSAGES = [
   { from: 'client', body: 'Hi Rajesh, loving the first drafts! Quick change on the hero?', time: '10:42 am' },
-  { from: 'owner', body: 'On it — sending an updated version today.', time: '10:44 am' },
+  { from: 'owner', body: 'On it, sending an updated version today.', time: '10:44 am' },
 ] as const
 
 export const REVIEW = {
@@ -179,7 +179,7 @@ export const ACTS: Act[] = [
   {
     n: 'II',
     title: 'The client',
-    line: 'One click turns the won lead into a client — with a front door of her own.',
+    line: 'One click turns the won lead into a client, with a front door of her own.',
     weight: 1.15,
   },
   {
@@ -224,7 +224,7 @@ export const SCENES: Scene[] = [
     nav: '/leads',
     chrome: 'owner',
     title: 'Won, with everything attached',
-    line: 'Her details, her stage, her whole activity log — sitting in one drawer, ready to become a client.',
+    line: 'Her details, her stage, her whole activity log, sitting in one drawer, ready to become a client.',
     tip: 'Nothing to retype. Convert straight from the lead.',
     cursor: { x: 1266, y: 68 },
     weight: 0.9,
@@ -239,7 +239,7 @@ export const SCENES: Scene[] = [
     nav: '/clients',
     chrome: 'owner',
     title: 'Stranger becomes client',
-    line: 'The form arrives prefilled from the lead. Set the currency and save — the lead is marked won on the way through.',
+    line: 'The form arrives prefilled from the lead. Set the currency and save, and the lead is marked won on the way through.',
     tip: 'Prefilled from the lead. Just pick a currency.',
     cursor: { x: 1094, y: 648 },
     weight: 0.85,
@@ -276,7 +276,7 @@ export const SCENES: Scene[] = [
     chrome: 'owner',
     title: 'The work begins',
     line: 'One-off or monthly retainer, a budget, a deadline. The shape of the job, set once.',
-    tip: 'One-off or retainer — Clienter bills each differently.',
+    tip: 'One-off or retainer: Clienter bills each differently.',
     cursor: { x: 1142, y: 668 },
     weight: 0.9,
   },
@@ -298,7 +298,7 @@ export const SCENES: Scene[] = [
     chrome: 'owner',
     title: 'The advance lands',
     line: 'Record ₹40,000. A GST invoice numbers itself, the PDF is ready, and the balance updates on its own.',
-    tip: 'Record the payment — the GST invoice writes itself.',
+    tip: 'Record the payment: the GST invoice writes itself.',
     cursor: { x: 884, y: 630 },
     weight: 1.15,
     hero: true,
@@ -369,7 +369,7 @@ export const SCENES: Scene[] = [
     nav: '/portal',
     chrome: 'portal',
     title: 'Everything, and only hers',
-    line: 'What is running, what is owed, what needs her. One client, one portal — she never sees another.',
+    line: 'What is running, what is owed, what needs her. One client, one portal, she never sees another.',
     weight: 0.92,
   },
   {
@@ -379,7 +379,7 @@ export const SCENES: Scene[] = [
     nav: '/portal/projects',
     chrome: 'portal',
     title: 'The work, from her chair',
-    line: 'Timeline, budget, the files you shared and the invoice you sent — no email thread required.',
+    line: 'Timeline, budget, the files you shared and the invoice you sent, no email thread required.',
     weight: 0.82,
   },
   {

@@ -5,6 +5,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -137,7 +138,7 @@ const MONTH_CARDS: {
     hint: 'Sum of new project budgets this month',
     icon: TrendingUp,
     accent: 'stone',
-    tip: 'Booked revenue — the total budget of every project you started this month.',
+    tip: 'Booked revenue: the total budget of every project you started this month.',
   },
   {
     label: 'Received',
@@ -154,7 +155,7 @@ const MONTH_CARDS: {
     icon: TrendingDown,
     accent: 'red',
     valueClass: 'text-red-600',
-    tip: 'Everything going out — team payouts, subscriptions and tools — in one place.',
+    tip: 'Everything going out: team payouts, subscriptions and tools, in one place.',
   },
   {
     label: 'Money in account',
@@ -266,8 +267,94 @@ export function DashboardShowcase() {
   return (
     <div ref={rootRef} className="relative">
       <TipProvider rootRef={rootRef}>
-        <ShowcaseFrame />
+        <TiltStage>
+          <ShowcaseFrame />
+        </TiltStage>
       </TipProvider>
+    </div>
+  )
+}
+
+/**
+ * The scroll-linked 3D tilt. At rest (the dashboard sitting low in the hero)
+ * the frame is laid back into the page on its X axis; as it scrolls up past
+ * ~40% of the viewport it rises to face the viewer dead-on. The entrance *is*
+ * this motion, so the frame no longer needs a separate reveal.
+ *
+ * `perspective` lives on the outer wrapper and the `rotateX` on the inner one,
+ * so the vanishing point is shared and stable. A rAF-gated scroll listener
+ * writes the transform directly — no React re-render while scrolling — and
+ * `prefers-reduced-motion` pins it flat.
+ */
+function TiltStage({ children }: { children: ReactNode }) {
+  const outerRef = useRef<HTMLDivElement>(null)
+  const innerRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const outer = outerRef.current
+    const inner = innerRef.current
+    if (!outer || !inner) return
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      inner.style.transform = 'none'
+      return
+    }
+
+    const MAX_DEG = 26 // laid-back angle at rest
+    let raf = 0
+    let active = false
+
+    const update = () => {
+      raf = 0
+      const r = outer.getBoundingClientRect()
+      const vh = window.innerHeight || 1
+      // 1 while the frame is still low in the viewport, 0 once its top edge has
+      // risen to 38% of the viewport height — flat and facing the viewer.
+      const start = vh * 0.9
+      const end = vh * 0.38
+      const t = Math.min(Math.max((r.top - end) / (start - end), 0), 1)
+      const deg = t * MAX_DEG
+      const scale = 0.96 + (1 - t) * 0.04
+      inner.style.transform = `rotateX(${deg.toFixed(2)}deg) scale(${scale.toFixed(3)})`
+      inner.style.opacity = (0.85 + (1 - t) * 0.15).toFixed(3)
+    }
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !active) {
+          active = true
+          window.addEventListener('scroll', onScroll, { passive: true })
+          onScroll()
+        } else if (!entry.isIntersecting && active) {
+          active = false
+          window.removeEventListener('scroll', onScroll)
+        }
+      },
+      { rootMargin: '20% 0px' }
+    )
+    observer.observe(outer)
+    update()
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', onScroll)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [])
+
+  return (
+    <div ref={outerRef} style={{ perspective: '2000px', perspectiveOrigin: '50% 0%' }}>
+      <div
+        ref={innerRef}
+        className="will-change-transform"
+        style={{ transformOrigin: 'center top' }}
+      >
+        {children}
+      </div>
     </div>
   )
 }
@@ -309,29 +396,22 @@ function TipProvider({
 }
 
 function ShowcaseFrame() {
-  const tip = useTip()
-  const [scrolled, setScrolled] = useState(false)
-
   return (
     <div className="relative overflow-hidden rounded-2xl border border-stone-200/80 bg-canvas shadow-lift-4 ring-1 ring-black/[0.03]">
       <BrowserChrome />
 
-      <div className="flex h-[600px] bg-stone-50 sm:h-[680px] lg:h-[720px]">
+      {/* One screen, not a scroller: the pane clips its content so the dashboard
+          reads as a single, settled view of the product — the lower sections are
+          there in the DOM for context but fall below the fold of the frame. */}
+      <div className="flex h-[560px] bg-stone-50 sm:h-[620px] lg:h-[660px]">
         <ShowcaseSidebar />
 
-        <div
-          data-lenis-prevent
-          onScroll={() => {
-            if (!scrolled) setScrolled(true)
-            tip?.hide()
-          }}
-          className="relative flex-1 overflow-y-auto overscroll-contain [scrollbar-width:thin] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-stone-300/80 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar]:w-1.5"
-        >
+        <div className="relative flex-1 overflow-hidden">
           <DashboardContent />
         </div>
       </div>
 
-      <BottomFade show={!scrolled} />
+      <BottomFade />
 
       <div className="pointer-events-none absolute bottom-4 right-4 z-20 hidden items-center gap-1.5 rounded-full bg-orange-500 px-3.5 py-2 text-xs font-semibold text-white shadow-ember sm:inline-flex">
         <HelpCircle className="h-3.5 w-3.5" />
@@ -395,7 +475,7 @@ function ShowcaseSidebar() {
       </div>
 
       {/* Nav groups */}
-      <nav className="min-h-0 flex-1 overflow-y-auto px-3 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <nav className="min-h-0 flex-1 overflow-hidden px-3 pt-1">
         <div className="flex flex-col pb-2">
           {NAV_GROUPS.map((group, gi) => (
             <div key={gi} className={gi > 0 ? 'mt-2.5' : ''}>
@@ -653,7 +733,7 @@ function TodayAttention() {
             tip?.showAt(e.clientX, e.clientY, {
               variant: 'explain',
               title: 'Needs attention',
-              text: 'Clienter surfaces what is slipping — overdue invoices, stalled projects, cold leads — so nothing falls through the cracks.',
+              text: 'Clienter surfaces what is slipping: overdue invoices, stalled projects, cold leads, so nothing falls through the cracks.',
             })
           }
           onMouseLeave={() => tip?.hide()}
@@ -700,7 +780,7 @@ function WhatsNext() {
         tip?.showAt(e.clientX, e.clientY, {
           variant: 'explain',
           title: "What's next",
-          text: 'A single prioritised to-do list across every project — Clienter always tells you the next move.',
+          text: 'A single prioritised to-do list across every project. Clienter always tells you the next move.',
         })
       }
       onMouseLeave={() => tip?.hide()}
@@ -754,7 +834,7 @@ function BusinessPulse() {
         tip?.showAt(e.clientX, e.clientY, {
           variant: 'explain',
           title: 'Business pulse',
-          text: 'Your all-time money picture at a glance — collected vs pending, expenses, cash in hand and recurring revenue.',
+          text: 'Your all-time money picture at a glance: collected vs pending, expenses, cash in hand and recurring revenue.',
         })
       }
       onMouseLeave={() => tip?.hide()}
@@ -889,7 +969,7 @@ function LeadFollowUps() {
         tip?.showAt(e.clientX, e.clientY, {
           variant: 'explain',
           title: 'Lead follow-ups',
-          text: 'A built-in CRM that chases itself — Clienter ranks every overdue lead so you always know who to call next.',
+          text: 'A built-in CRM that chases itself: Clienter ranks every overdue lead so you always know who to call next.',
         })
       }
       onMouseLeave={() => tip?.hide()}
@@ -953,7 +1033,7 @@ function ClientPortal() {
         tip?.showAt(e.clientX, e.clientY, {
           variant: 'explain',
           title: 'Client portal',
-          text: 'Your clients get their own portal — messages, approvals, change requests, referrals and reviews, all in one place.',
+          text: 'Your clients get their own portal: messages, approvals, change requests, referrals and reviews, all in one place.',
         })
       }
       onMouseLeave={() => tip?.hide()}
@@ -1042,7 +1122,7 @@ function RevenueTrend() {
         tip?.showAt(e.clientX, e.clientY, {
           variant: 'explain',
           title: 'Revenue trend',
-          text: 'Track new revenue, collections and expenses over time — spot seasonal patterns at a glance.',
+          text: 'Track new revenue, collections and expenses over time, spot seasonal patterns at a glance.',
         })
       }
       onMouseLeave={() => tip?.hide()}
@@ -1070,7 +1150,7 @@ function RevenueTrend() {
           </div>
           <button className="flex items-center gap-1.5 rounded-lg border border-stone-200/70 bg-white px-2.5 py-1 text-[12px] font-medium text-stone-600 shadow-sm">
             <Calendar className="h-3 w-3 text-stone-400" />
-            June 2026 – November 2026
+            June 2026 to November 2026
             <ChevronDown className="h-3 w-3 text-stone-400" />
           </button>
         </div>
@@ -1128,13 +1208,13 @@ function FloatingTip({ tip, visible }: { tip: TipState | null; visible: boolean 
         style={{ transform, opacity: visible ? 1 : 0 }}
       >
         {tip.variant === 'explain' ? (
-          <div className="relative w-max max-w-[240px] rounded-xl bg-espresso px-3.5 py-2.5 text-left shadow-lift-3 ring-1 ring-white/10">
+          <div className="relative w-max max-w-[240px] rounded-xl border border-stone-200/80 bg-white px-3.5 py-2.5 text-left shadow-lift-3">
             <div className="flex items-center gap-1.5">
-              <MousePointer2 className="h-3 w-3 flex-none text-orange-400" />
-              <p className="text-[12px] font-bold text-espresso-text">{tip.title}</p>
+              <MousePointer2 className="h-3 w-3 flex-none text-orange-500" />
+              <p className="text-[12px] font-bold text-ink">{tip.title}</p>
             </div>
-            <p className="mt-1 text-[11.5px] leading-relaxed text-espresso-muted">{tip.text}</p>
-            <TipArrow isTop={isTop} tone="dark" />
+            <p className="mt-1 text-[11.5px] leading-relaxed text-ink-muted">{tip.text}</p>
+            <TipArrow isTop={isTop} tone="light" />
           </div>
         ) : (
           <div className="relative w-max rounded-xl border border-stone-200/80 bg-white px-3 py-2 shadow-lift-3">
@@ -1171,17 +1251,10 @@ function TipArrow({ isTop, tone }: { isTop: boolean; tone: 'dark' | 'light' }) {
 
 // ── Scroll affordance ────────────────────────────────────────────────────────
 
-function BottomFade({ show }: { show: boolean }) {
+/** A soft fade along the bottom edge, so the clipped single screen dissolves
+ *  into the frame instead of ending on a hard-cut row. */
+function BottomFade() {
   return (
-    <div
-      className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 flex h-24 items-end justify-center bg-gradient-to-t from-stone-50 via-stone-50/70 to-transparent transition-opacity duration-500 ${
-        show ? 'opacity-100' : 'opacity-0'
-      }`}
-    >
-      <span className="mb-4 inline-flex animate-float items-center gap-1.5 rounded-full border border-stone-200/80 bg-white/90 px-3 py-1.5 text-[11px] font-semibold text-stone-500 shadow-soft-md backdrop-blur">
-        <span className="h-1.5 w-1.5 rounded-full bg-orange-500" />
-        Scroll to explore the live dashboard
-      </span>
-    </div>
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20 bg-gradient-to-t from-stone-50 via-stone-50/70 to-transparent" />
   )
 }

@@ -23,7 +23,7 @@ export const APP_URL = 'https://app.clienter.co.in'
 export const SITE_NAME = 'Clienter'
 export const SITE_TAGLINE = 'The all-in-one workspace for agencies and freelancers'
 export const SITE_DESCRIPTION =
-  'Clienter is the all-in-one client management software for agencies and freelancers worldwide — leads, quotes, e-signed contracts, projects, a client portal, invoices and payment tracking in one login. Start free.'
+  'Clienter is the all-in-one client management software for agencies and freelancers worldwide: leads, quotes, e-signed contracts, projects, a client portal, invoices and payment tracking in one login. Start free.'
 
 /** Founder — shown on About / founder note and used in author structured data. */
 export const FOUNDER = {

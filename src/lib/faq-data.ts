@@ -18,7 +18,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: 'Do I need a credit card to start?',
-    a: 'No. The Free plan is genuinely free forever — no card required. You only upgrade when your client and project count outgrows it.',
+    a: 'No. The Free plan is genuinely free forever, no card required. You only upgrade when your client and project count outgrows it.',
   },
   {
     q: 'How much does Clienter cost?',
@@ -30,15 +30,15 @@ export const FAQS: Faq[] = [
   },
   {
     q: 'Can I add my team?',
-    a: 'Yes — even the Free plan includes one teammate. On Pro you can add up to 5 developers or designers, assign them to projects, and track their payments. Ultra removes the limit entirely (and adds team payroll) so you can run a full agency.',
+    a: 'Yes, even the Free plan includes one teammate. On Pro you can add up to 5 developers or designers, assign them to projects, and track their payments. Ultra removes the limit entirely (and adds team payroll) so you can run a full agency.',
   },
   {
     q: 'How do verified client reviews work?',
-    a: 'When you mark a project as completed, your client is automatically invited to leave a 1–5 star review inside the portal they already use. Because every review is tied to a real client on a real completed project — and you cannot edit or delete them — they are genuinely verified. You get a public review page at your own agency slug and a copy-paste embeddable badge for your website, free on every plan.',
+    a: 'When you mark a project as completed, your client is automatically invited to leave a 1-5 star review inside the portal they already use. Because every review is tied to a real client on a real completed project, and you cannot edit or delete them, so they are genuinely verified. You get a public review page at your own agency slug and a copy-paste embeddable badge for your website, free on every plan.',
   },
   {
     q: 'Does Clienter collect payments from my clients?',
-    a: 'No. Your clients pay you directly — bank transfer, UPI, card, however you already work. Clienter issues the invoice, sends the reminders, lets you record the payment and review proof of payment, and keeps the running total of what each client owes. The money never passes through Clienter, so there is no payment fee and no settlement wait.',
+    a: 'No. Your clients pay you directly: bank transfer, UPI, card, however you already work. Clienter issues the invoice, sends the reminders, lets you record the payment and review proof of payment, and keeps the running total of what each client owes. The money never passes through Clienter, so there is no payment fee and no settlement wait.',
   },
   {
     q: 'Is my data secure?',
@@ -46,7 +46,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: 'What happens to my data if I cancel?',
-    a: 'You keep full access to export your clients, projects, and invoices. We never hold your data hostage — if you downgrade or cancel, your information stays yours.',
+    a: 'You keep full access to export your clients, projects, and invoices. We never hold your data hostage; if you downgrade or cancel, your information stays yours.',
   },
   {
     q: 'Can I use Clienter on my phone?',
@@ -54,7 +54,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: 'Do you offer refunds?',
-    a: 'Plans are billed monthly rather than annually, so the most you are ever exposed to is one month. Cancelling stops future charges and you keep access to the end of the period you have paid for. We do not refund a charge already taken — the Free plan is there so you can try the whole product first. See our Refund & Cancellation Policy for details.',
+    a: 'Plans are billed monthly rather than annually, so the most you are ever exposed to is one month. Cancelling stops future charges and you keep access to the end of the period you have paid for. We do not refund a charge already taken; the Free plan is there so you can try the whole product first. See our Refund & Cancellation Policy for details.',
   },
 ]
 

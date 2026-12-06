@@ -6,7 +6,7 @@ import { ArrowRight, MoveRight } from 'lucide-react'
 import { useRef } from 'react'
 import { signupUrl, PRIMARY_CTA } from '@/lib/cta'
 import { Reveal } from '@/components/landing/Reveal'
-import { SectionLabel } from '@/components/landing/SectionLabel'
+import { Eyebrow, Title, Accent, Lede } from '@/components/landing/lp'
 import { ACTS, CLIENT, SCENES, SLOTS, TOTAL_WEIGHT, VH_PER_WEIGHT, slotRange } from './data'
 import { CROP_DEFAULT, Frame } from './Frame'
 import { ActDivider } from './ActCard'
@@ -103,27 +103,53 @@ export function ClientJourney() {
           Almost no bottom padding: the pinned window centres itself in its own
           screen-height sticky box, which already puts ~120px of air under this
           copy. Adding more on top of that reads as a hole in the page. */}
-      <div className="mx-auto max-w-6xl px-4 pb-1 pt-20 sm:px-6 sm:pt-28 lg:px-8">
-        <div className="max-w-3xl">
-          <Reveal>
-            <SectionLabel icon={MoveRight}>One client, end to end</SectionLabel>
-          </Reveal>
-          <Reveal variant="mask" delay={90}>
-            <h2 className="mt-6 font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-display-sm lg:text-display">
-              Meet{' '}
-              <span className="text-gradient-brand font-serif-display text-[1.12em] font-normal italic">
-                {CLIENT.name}
-              </span>
-              .
-            </h2>
-          </Reveal>
-          <Reveal delay={180}>
-            <p className="mt-5 max-w-measure text-lg leading-relaxed text-gray-600">
+      <div className="mx-auto max-w-[1400px] px-5 pb-1 pt-20 sm:px-7 sm:pt-28">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <div className="lg:col-span-7">
+            <Reveal>
+              <Eyebrow icon={MoveRight}>One client, end to end</Eyebrow>
+            </Reveal>
+            <Reveal variant="mask" delay={90}>
+              <Title size="lg" className="mt-6">
+                Meet <Accent>{CLIENT.name}</Accent>.
+              </Title>
+            </Reveal>
+          </div>
+          <Reveal delay={180} className="lg:col-span-5">
+            <Lede className="lg:ml-auto lg:text-right">
               A cold Instagram message on {CLIENT.created}. A five-star review and a referral before
-              the month is out. Five acts, every one a real screen — one client, start to finish.
-            </p>
+              the month is out. Five acts, every one a real screen: one client, start to finish.
+            </Lede>
           </Reveal>
         </div>
+
+        {/* ── The five acts, as a numbered index ───────────────────────
+            A contents page for the long scroll that follows. The story below
+            is ten chapters deep and pins the viewport while it plays, so
+            without this a visitor has no idea how much of it there is or
+            where it is going. Titles and lines are the acts' own copy, so
+            this cannot drift out of step with what it indexes. */}
+        <ol className="mt-14 grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:mt-16 lg:grid-cols-5 lg:gap-x-4">
+          {ACTS.map((act, i) => (
+            <Reveal as="li" key={act.title} delay={i * 80} className="relative">
+              <div className="flex items-center gap-3">
+                <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-lp-brand text-[13px] font-semibold text-white">
+                  {i + 1}
+                </span>
+                {/* The connecting rule, drawn between the numerals rather than
+                    behind them — it stops at the last one instead of running
+                    off the edge of the grid. */}
+                {i < ACTS.length - 1 && (
+                  <span aria-hidden className="hidden h-px flex-1 bg-lp-lineStrong/40 lg:block" />
+                )}
+              </div>
+              <h3 className="mt-4 font-display text-[17px] font-semibold tracking-[-0.015em] text-lp-heading">
+                {act.title}
+              </h3>
+              <p className="mt-2 max-w-[34ch] text-[14px] leading-[1.6] text-lp-copy">{act.line}</p>
+            </Reveal>
+          ))}
+        </ol>
       </div>
 
       {/* ── The journey · desktop ──────────────────────────────────────── */}
@@ -216,38 +242,35 @@ export function ClientJourney() {
       )}
 
       {/* ── The resolution beat ────────────────────────────────────────── */}
-      <div className="mx-auto max-w-6xl px-4 pb-20 pt-16 sm:px-6 sm:pb-28 sm:pt-24 lg:px-8">
-        <div className="relative">
-          <div className="rule-warm" />
-          <div className="grid items-end gap-8 pt-12 sm:grid-cols-12 sm:gap-12">
+      <div className="mx-auto max-w-[1400px] px-5 pb-16 pt-16 sm:px-7 sm:pb-24 sm:pt-24">
+        <div className="rounded-lp-card border border-[rgba(194,65,12,0.12)] bg-lp-tint px-7 py-10 sm:px-12 sm:py-12">
+          <div className="grid items-end gap-8 sm:grid-cols-12 sm:gap-12">
             <Reveal className="sm:col-span-7">
               {/* 8 July to the end of the month — the span the opening beat
                   promises, counted out. Not a rounded-up "one month". */}
-              <p className="font-serif-display text-2xl italic leading-snug text-orange-700/80 sm:text-3xl">
+              <p className="font-serif-display text-2xl italic leading-snug text-lp-brand sm:text-3xl">
                 Twenty-three days. One client. Not one spreadsheet.
               </p>
-              <h3 className="mt-5 font-display text-2xl font-extrabold tracking-tight text-gray-900 sm:text-[2rem]">
+              <h3 className="mt-5 font-display text-2xl font-semibold tracking-[-0.025em] text-lp-heading sm:text-[2rem]">
                 And that was one client. Run your whole business this way.
               </h3>
             </Reveal>
 
             <Reveal delay={120} className="sm:col-span-5 sm:justify-self-end">
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href={signupUrl('home', 'home-journey')}
-                  className="focus-ember group inline-flex items-center gap-2 rounded-full bg-orange-600 px-6 py-3.5 text-sm font-bold text-white shadow-ember transition-all duration-300 hover:bg-orange-700 hover:shadow-ember-lg"
+                  className="focus-ember press group inline-flex items-center gap-2 rounded-full bg-lp-heading px-6 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-lp-ink"
                 >
                   {PRIMARY_CTA}
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   href="/features"
-                  className="focus-ember group inline-flex items-center gap-2 rounded-full text-sm font-bold uppercase tracking-[0.14em] text-orange-600 transition-colors hover:text-orange-700"
+                  className="focus-ember press group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-lp-heading shadow-lp-pill ring-1 ring-inset ring-[rgba(194,65,12,0.12)] transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   Explore all features
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full border border-orange-200 transition-all duration-300 group-hover:border-orange-400 group-hover:bg-orange-50">
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
-                  </span>
+                  <ArrowRight className="h-3.5 w-3.5 text-lp-brand transition-transform duration-300 group-hover:translate-x-0.5" />
                 </Link>
               </div>
             </Reveal>
@@ -316,8 +339,8 @@ function Rail({
             intro ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0'
           }`}
         >
-          <span className="inline-flex items-center gap-2 rounded-full bg-orange-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-orange-700 ring-1 ring-orange-200/70">
-            <span className="h-1.5 w-1.5 rounded-full bg-orange-500 shadow-[0_0_10px_2px_rgba(234,88,12,0.55)]" />
+          <span className="inline-flex items-center gap-2 rounded-full bg-lp-tint px-3 py-1 text-[12px] font-semibold text-lp-brand ring-1 ring-inset ring-[rgba(194,65,12,0.12)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-lp-brandLit" />
             New chapter
           </span>
           <h3 className="mt-3 font-serif-display text-2xl font-normal italic leading-tight text-gray-900">

@@ -15,7 +15,7 @@ export function ActDivider({ act, className = '' }: { act: number; className?: s
   const { n, title, line } = ACTS[act]
   return (
     <div className={`rounded-2xl bg-espresso px-5 py-7 text-center ${className}`}>
-      <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-orange-400">Act {n}</p>
+      <p className="text-[13px] font-semibold text-orange-300">Act {n}</p>
       <h3 className="mt-2.5 font-serif-display text-3xl font-normal italic leading-tight text-espresso-text">
         {title}
       </h3>

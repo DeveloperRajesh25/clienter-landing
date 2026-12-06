@@ -95,8 +95,8 @@ export function PriceNote({
   return (
     <span className={className}>
       {region === 'india'
-        ? 'Billed in INR via Razorpay — UPI, cards, net banking'
-        : 'Billed in USD via PayPal — outside India'}
+        ? 'Billed in INR via Razorpay: UPI, cards, net banking'
+        : 'Billed in USD via PayPal, outside India'}
     </span>
   )
 }

@@ -10,8 +10,9 @@ import { Marquee } from '@/components/landing/Marquee'
  * not the homepage.
  *
  * Two looks, one story: the default light card is used on the pricing and SEO
- * landing pages; `variant="editorial"` is the landing page's treatment — no
- * card, just a slim right-to-left marquee strip.
+ * landing pages; `variant="editorial"` is the homepage's treatment — the same
+ * ticker, but inside the tinted inset block every other section on that page
+ * is built from, so it isn't the only full-bleed rule left on the page.
  */
 const GUARANTEES: { icon: LucideIcon; label: string }[] = [
   { icon: ShieldCheck, label: 'Row-level security' },
@@ -25,10 +26,10 @@ const GUARANTEES: { icon: LucideIcon; label: string }[] = [
 
 function Tick({ icon: Icon, label }: { icon: LucideIcon; label: string }) {
   return (
-    <span className="mx-4 inline-flex items-center gap-2 whitespace-nowrap text-sm font-medium text-gray-500">
-      <Icon className="h-3.5 w-3.5 text-orange-500" />
+    <span className="mx-4 inline-flex items-center gap-2 whitespace-nowrap text-sm font-medium text-lp-copy">
+      <Icon className="h-3.5 w-3.5 text-lp-brandLit" />
       {label}
-      <span aria-hidden className="ml-4 h-1 w-1 rounded-full bg-orange-200" />
+      <span aria-hidden className="ml-4 h-1 w-1 rounded-full bg-lp-brandLit/40" />
     </span>
   )
 }
@@ -42,12 +43,18 @@ export function DataSecurity({
 }) {
   if (variant === 'editorial') {
     return (
-      <section className={`border-y border-line/70 py-4 ${className}`}>
-        <Marquee speed={38}>
-          {GUARANTEES.map((g) => (
-            <Tick key={g.label} icon={g.icon} label={g.label} />
-          ))}
-        </Marquee>
+      <section className={`px-3 sm:px-5 ${className}`}>
+        <div className="mx-auto w-full max-w-[1400px] overflow-clip rounded-[1.75rem] border border-[rgba(194,65,12,0.12)] bg-lp-tint py-4 sm:rounded-lp">
+          {/* The fade goes on a wrapper inside the block: on the block itself it
+              would also dissolve its own border and tint at the left and right. */}
+          <div className="mask-fade-edges">
+            <Marquee speed={38}>
+              {GUARANTEES.map((g) => (
+                <Tick key={g.label} icon={g.icon} label={g.label} />
+              ))}
+            </Marquee>
+          </div>
+        </div>
       </section>
     )
   }
@@ -70,7 +77,7 @@ export function DataSecurity({
                 Your data is <span className="text-gradient-brand">100% private</span>.
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-gray-500">
-                Row-level isolation, encrypted tokens, and zero data-sharing — even we can’t read
+                Row-level isolation, encrypted tokens, and zero data-sharing, even we can’t read
                 it.{' '}
                 <Link
                   href="/security"

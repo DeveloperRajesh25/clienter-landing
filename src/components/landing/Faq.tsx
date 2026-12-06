@@ -7,12 +7,15 @@ import { HOME_FAQS, type Faq as FaqItem } from '@/lib/faq-data'
 /**
  * Accordion FAQ.
  *
- * Three looks, all sharing one behaviour:
+ * Four looks, all sharing one behaviour:
  * - default  — the boxed light card used across the marketing pages.
  * - `dark`   — glass-on-black for dark surfaces.
- * - `variant="editorial"` — the landing page treatment: no outer box, just
- *   hairline rules and generous type, so the questions sit directly on the
- *   page like a printed index.
+ * - `editorial` — hairline rules and generous type, no outer box.
+ * - `cards` — the homepage treatment: each question is its own rounded
+ *   card, and the open one lifts onto a warm tint. It sits beside a
+ *   half-width section head rather than under a centred one, so the rows
+ *   are short and a stack of separate cards reads better than one long
+ *   ruled index would.
  */
 export function Faq({
   items = HOME_FAQS,
@@ -21,10 +24,66 @@ export function Faq({
 }: {
   items?: FaqItem[]
   dark?: boolean
-  variant?: 'default' | 'editorial'
+  variant?: 'default' | 'editorial' | 'cards'
 }) {
   const [open, setOpen] = useState<number | null>(0)
   const editorial = variant === 'editorial'
+  const cards = variant === 'cards'
+
+  if (cards) {
+    return (
+      <div className="flex flex-col gap-3">
+        {items.map((item, i) => {
+          const isOpen = open === i
+          return (
+            <div
+              key={item.q}
+              className={`overflow-hidden rounded-lp-tile border transition-colors duration-300 ${
+                isOpen
+                  ? 'border-[rgba(194,65,12,0.18)] bg-white shadow-lp-panel'
+                  : 'border-[rgba(194,65,12,0.10)] bg-white/70 hover:bg-white'
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => setOpen(isOpen ? null : i)}
+                aria-expanded={isOpen}
+                className="focus-ember flex w-full items-center justify-between gap-5 px-5 py-5 text-left sm:px-6"
+              >
+                <span
+                  className={`font-display text-[16px] font-semibold tracking-[-0.012em] sm:text-[17px] ${
+                    isOpen ? 'text-lp-brand' : 'text-lp-heading'
+                  }`}
+                >
+                  {item.q}
+                </span>
+                <span
+                  className={`flex h-8 w-8 flex-none items-center justify-center rounded-full transition-all duration-300 ${
+                    isOpen
+                      ? 'rotate-45 bg-lp-brandLit text-white'
+                      : 'bg-lp-tint text-lp-brand'
+                  }`}
+                >
+                  <Plus className="h-4 w-4" />
+                </span>
+              </button>
+              <div
+                className={`grid transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <p className="px-5 pb-6 pr-10 text-[15px] leading-[1.7] text-lp-copy sm:px-6">
+                    {item.a}
+                  </p>
+                </div>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+    )
+  }
 
   return (
     <div

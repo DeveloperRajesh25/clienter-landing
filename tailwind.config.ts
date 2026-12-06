@@ -69,6 +69,31 @@ const config: Config = {
           text: '#EFE4D8', // warm bone body text on dark
           muted: '#A08A76', // secondary text on dark
         },
+        // ── The "lp" landing system ─────────────────────────────────
+        // One flat, calm, high-radius system for the homepage: a brand-tinted
+        // near-white page, blocks of saturated brand inset from the viewport
+        // edge, and cards whose only edge is a 12%-brand hairline. Ink is a
+        // warm near-black; body copy is a warm gray, never a cold stone.
+        //
+        // The hero/CTA stops are deliberately DEEPER than orange-500: white
+        // body copy on orange-500 is 2.80:1 and fails WCAG AA. Everything from
+        // `brand` to `brandDeep` clears 4.5:1 for normal-size white text.
+        lp: {
+          page: '#FDFAF6', // the canvas — warm near-white, barely there
+          tint: '#FFF2E7', // palest brand wash — the alternating light block
+          tint2: '#FFE8D7', // one step warmer, for nested tiles
+          brand: '#C2410C', // the saturated block colour (white = 5.18:1)
+          brandDeep: '#8F3410', // top of the hero gradient (white = 7.88:1)
+          brandLit: '#F97316', // the lit accent — icons, dots, rules on light
+          line: 'rgba(194,65,12,0.14)', // the only card edge there is
+          lineStrong: 'rgba(194,65,12,0.32)',
+          tile: '#F3EAE2', // hairline inside light tiles
+          heading: '#1A1210', // display type — warm near-black
+          ink: '#241A15',
+          copy: '#6E6058', // body copy — warm gray
+          muted: '#9A8C82', // captions, meta
+        },
+
         // Supporting warm tone — the bridge between orange and the neutrals.
         terracotta: {
           300: '#EFA184',
@@ -78,6 +103,15 @@ const config: Config = {
         },
       },
       fontSize: {
+        // ── lp display scale ──────────────────────────────────────
+        // Measured off the reference this page is art-directed against:
+        // weight 600 (never 800), with tracking that tightens as the size
+        // grows. The weight is the whole trick — heavy display type is what
+        // made the old page read as shouty rather than designed.
+        'lp-xl': ['4.75rem', { lineHeight: '1.07', letterSpacing: '-0.032em' }],
+        'lp-lg': ['3.5rem', { lineHeight: '1.1', letterSpacing: '-0.028em' }],
+        'lp-md': ['2.75rem', { lineHeight: '1.12', letterSpacing: '-0.026em' }],
+        'lp-sm': ['2.125rem', { lineHeight: '1.16', letterSpacing: '-0.022em' }],
         // Editorial display scale — deliberate hierarchy with optical tracking
         // that tightens as size grows. Used for section headlines below the
         // hero (the hero keeps its own bespoke sizing).
@@ -90,7 +124,24 @@ const config: Config = {
         // A comfortable ~62-character measure for editorial body copy.
         measure: '34rem',
       },
+      borderRadius: {
+        // The structural signature: every major section is one block with a
+        // 40px radius, inset from the viewport edge rather than bleeding to it.
+        lp: '2.5rem',
+        'lp-card': '1.75rem',
+        'lp-tile': '1.25rem',
+      },
       boxShadow: {
+        // ── lp elevation ──────────────────────────────────────────
+        // Cards are defined by a hairline and one very soft, very wide
+        // brand-tinted pool of shadow — plus a 1px white inset along the
+        // top edge, which is what makes a flat card read as lit.
+        'lp-card':
+          'inset 0 1px 0 rgba(255,255,255,0.9), 0 1px 2px rgba(67,36,16,0.04), 0 24px 48px -28px rgba(194,65,12,0.28)',
+        'lp-panel':
+          'inset 0 1px 0 rgba(255,255,255,0.9), 0 14px 30px -18px rgba(194,65,12,0.30)',
+        'lp-pill': '0 1px 2px rgba(67,36,16,0.05), 0 8px 24px -10px rgba(67,36,16,0.14)',
+        'lp-raise': '0 2px 4px rgba(67,36,16,0.04), 0 34px 70px -24px rgba(194,65,12,0.38)',
         // Soft, warm, barely-there shadows — premium, never harsh.
         soft: '0 1px 2px 0 rgba(28,25,23,0.04), 0 1px 3px 0 rgba(28,25,23,0.05)',
         'soft-md': '0 2px 8px -2px rgba(28,25,23,0.06), 0 6px 20px -4px rgba(28,25,23,0.06)',
