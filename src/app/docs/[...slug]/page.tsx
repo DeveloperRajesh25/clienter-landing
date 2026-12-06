@@ -73,7 +73,7 @@ export default function DocsArticlePage({ params }: { params: { slug: string[] }
             <article className="min-w-0 flex-1 pb-20">
               <Breadcrumbs items={page.breadcrumbs} />
 
-              <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+              <h1 className="mt-4 font-display text-3xl font-semibold tracking-[-0.022em] text-lp-heading sm:text-4xl">
                 {page.title}
                 {page.planBadge && (
                   <span className="ml-3 align-middle">
@@ -90,8 +90,8 @@ export default function DocsArticlePage({ params }: { params: { slug: string[] }
                       <Tag
                         className={
                           section.level === 2
-                            ? 'font-display text-2xl font-bold tracking-tight text-gray-900'
-                            : 'font-display text-lg font-bold text-gray-900'
+                            ? 'font-display text-2xl font-semibold tracking-[-0.02em] text-lp-heading'
+                            : 'font-display text-lg font-semibold text-lp-heading'
                         }
                       >
                         {section.heading}
@@ -101,7 +101,7 @@ export default function DocsArticlePage({ params }: { params: { slug: string[] }
                           </span>
                         )}
                       </Tag>
-                      <div className="mt-3 text-gray-600 leading-relaxed whitespace-pre-line">
+                      <div className="mt-3 text-lp-copy leading-relaxed whitespace-pre-line">
                         {section.content}
                       </div>
                       {section.callout && (
@@ -115,7 +115,7 @@ export default function DocsArticlePage({ params }: { params: { slug: string[] }
 
               {page.faqs && page.faqs.length > 0 && (
                 <div className="mt-12">
-                  <h2 className="font-display text-2xl font-bold text-gray-900">
+                  <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-lp-heading">
                     Frequently Asked Questions
                   </h2>
                   <FAQAccordion items={page.faqs} />

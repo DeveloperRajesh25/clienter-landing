@@ -3,6 +3,7 @@ import { ArrowUpRight, Wrench } from 'lucide-react'
 import { PageShell } from '@/components/marketing/PageShell'
 import { PageHero } from '@/components/marketing/PageHero'
 import { CtaSection } from '@/components/marketing/CtaSection'
+import { Band, Title, Card } from '@/components/landing/lp'
 import { Faq } from '@/components/landing/Faq'
 import { Reveal } from '@/components/landing/Reveal'
 import { JsonLd } from '@/components/marketing/JsonLd'
@@ -45,23 +46,21 @@ export function ToolPage({ config }: { config: ToolConfig }) {
       />
 
       {/* The tool itself */}
-      <section className="pt-4">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <Band tone="page" className="pt-4">
+        <div className="mx-auto max-w-5xl">
           <ToolInteractive slug={slug} kind={kind} />
         </div>
-      </section>
+      </Band>
 
       {/* Supporting SEO content */}
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <Band tone="page" className="py-16 sm:py-24">
+        <div className="mx-auto max-w-3xl">
           {sections.map((s, i) => (
             <Reveal key={s.heading} className={i > 0 ? 'mt-12' : ''}>
-              <h2 className="font-display text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">
-                {s.heading}
-              </h2>
+              <Title size="sm">{s.heading}</Title>
               <div className="mt-4 space-y-4">
                 {s.body.map((p, j) => (
-                  <p key={j} className="text-lg leading-relaxed text-gray-600">
+                  <p key={j} className="text-[17px] leading-[1.7] text-lp-copy sm:text-[19px]">
                     {p}
                   </p>
                 ))}
@@ -69,35 +68,30 @@ export function ToolPage({ config }: { config: ToolConfig }) {
             </Reveal>
           ))}
         </div>
-      </section>
+      </Band>
 
       {/* Related */}
       {related.length > 0 && (
-        <section className="pb-16 sm:pb-24">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <Reveal className="mx-auto max-w-2xl text-center">
-              <h2 className="font-display text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">
-                More free tools & guides
-              </h2>
-            </Reveal>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {related.map(({ href, label, desc }, i) => (
-                <Reveal key={href} delay={i * 70}>
-                  <Link
-                    href={href}
-                    className="group flex h-full flex-col rounded-2xl border border-stone-200/70 bg-white/60 p-5 shadow-soft backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-soft-lg"
-                  >
+        <Band tone="page" className="pb-16 sm:pb-24">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <Title size="sm">More free tools & guides</Title>
+          </Reveal>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {related.map(({ href, label, desc }, i) => (
+              <Reveal key={href} delay={i * 70}>
+                <Link href={href} className="group block h-full">
+                  <Card className="h-full p-5" dots={false}>
                     <span className="flex items-center justify-between">
-                      <span className="font-display text-base font-bold text-gray-900">{label}</span>
-                      <ArrowUpRight className="h-4 w-4 text-gray-300 transition-colors group-hover:text-orange-500" />
+                      <span className="font-display text-base font-semibold text-lp-heading">{label}</span>
+                      <ArrowUpRight className="h-4 w-4 text-lp-muted/60 transition-colors group-hover:text-lp-brand" />
                     </span>
-                    <span className="mt-2 text-sm leading-relaxed text-gray-500">{desc}</span>
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
+                    <span className="mt-2 text-sm leading-[1.6] text-lp-copy">{desc}</span>
+                  </Card>
+                </Link>
+              </Reveal>
+            ))}
           </div>
-        </section>
+        </Band>
       )}
 
       {/* One qualifying question, then an honest recommendation. Placed above the
@@ -106,16 +100,16 @@ export function ToolPage({ config }: { config: ToolConfig }) {
       <ToolQualifier campaign={path} />
 
       {/* FAQ */}
-      <section className="mx-auto max-w-3xl px-4 pb-16 sm:px-6 sm:pb-24 lg:px-8">
+      <Band tone="page" className="mx-auto max-w-3xl pb-16 sm:pb-24">
         <Reveal>
-          <h2 className="text-center font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+          <Title size="md" className="text-center">
             {faqHeading}
-          </h2>
+          </Title>
         </Reveal>
         <div className="mt-10">
-          <Faq items={faqs} />
+          <Faq items={faqs} variant="cards" />
         </div>
-      </section>
+      </Band>
 
       <CtaSection title={ctaTitle} subtitle={ctaSubtitle} medium="tool" campaign={path} />
     </PageShell>

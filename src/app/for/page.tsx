@@ -4,6 +4,7 @@ import { ArrowUpRight, Users } from 'lucide-react'
 import { PageShell } from '@/components/marketing/PageShell'
 import { PageHero } from '@/components/marketing/PageHero'
 import { CtaSection } from '@/components/marketing/CtaSection'
+import { Band, Card } from '@/components/landing/lp'
 import { Reveal } from '@/components/landing/Reveal'
 import { JsonLd } from '@/components/marketing/JsonLd'
 import { breadcrumbSchema, itemListSchema } from '@/lib/structured-data'
@@ -49,26 +50,25 @@ export default function ForHubPage() {
         ]}
       />
 
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <Band tone="page" className="py-16 sm:py-24">
+        <div className="mx-auto max-w-6xl">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {AUDIENCE_PAGES.map((p, i) => (
               <Reveal key={p.slug} delay={(i % 3) * 60}>
-                <Link
-                  href={p.path}
-                  className="group flex h-full flex-col rounded-2xl border border-stone-200/70 bg-white/60 p-5 shadow-soft backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-soft-lg"
-                >
-                  <span className="flex items-center justify-between">
-                    <span className="font-display text-base font-bold text-gray-900">{p.audience}</span>
-                    <ArrowUpRight className="h-4 w-4 text-gray-300 transition-colors group-hover:text-orange-500" />
-                  </span>
-                  <span className="mt-2 text-sm leading-relaxed text-gray-500">{p.subheading.split('.')[0]}.</span>
+                <Link href={p.path} className="group block h-full">
+                  <Card className="h-full p-5" dots={false}>
+                    <span className="flex items-center justify-between">
+                      <span className="font-display text-base font-semibold text-lp-heading">{p.audience}</span>
+                      <ArrowUpRight className="h-4 w-4 text-lp-muted/60 transition-colors group-hover:text-lp-brand" />
+                    </span>
+                    <span className="mt-2 text-sm leading-[1.6] text-lp-copy">{p.subheading.split('.')[0]}.</span>
+                  </Card>
                 </Link>
               </Reveal>
             ))}
           </div>
         </div>
-      </section>
+      </Band>
 
       <CtaSection
         title="Whatever you do, do it without the chaos"

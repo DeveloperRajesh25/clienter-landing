@@ -19,6 +19,7 @@ import {
 import { PageShell } from '@/components/marketing/PageShell'
 import { PageHero } from '@/components/marketing/PageHero'
 import { CtaSection } from '@/components/marketing/CtaSection'
+import { Band, Title, Accent } from '@/components/landing/lp'
 import { Reveal } from '@/components/landing/Reveal'
 import { Marquee } from '@/components/landing/Marquee'
 import { CountUp } from '@/components/landing/CountUp'
@@ -113,8 +114,8 @@ const SOCIAL_LINKS = [
 /** Sliding pill for the "who it's for" marquee. */
 function AudienceChip({ label }: { label: string }) {
   return (
-    <span className="mx-1.5 inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-stone-200/80 bg-white px-5 py-2.5 text-sm font-semibold text-gray-600 shadow-soft">
-      <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-br from-orange-500 to-amber-500" />
+    <span className="mx-1.5 inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-lp-line bg-white px-5 py-2.5 text-sm font-semibold text-lp-copy shadow-lp-pill">
+      <span className="h-1.5 w-1.5 rounded-full bg-lp-brandLit" />
       {label}
     </span>
   )
@@ -152,113 +153,101 @@ export default function AboutPage() {
       />
 
       {/* ───────── Story (editorial lead + prose) ───────── */}
-      <section className="relative py-16 sm:py-24">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <Band tone="page" className="py-16 sm:py-24">
+        <div className="mx-auto max-w-4xl">
           <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-500">
-              Why Clienter exists
-            </p>
-            <h2 className="mt-5 font-display text-3xl font-extrabold leading-[1.15] tracking-tight text-gray-900 sm:text-[2.6rem]">
+            <p className="text-[13px] font-semibold text-lp-brand">Why Clienter exists</p>
+            <Title size="md" className="mt-5">
               Freelancing is hard enough. Running it across ten tabs shouldn’t make it feel like{' '}
-              <span className="text-gradient-brand font-serif-display text-[1.1em] font-normal italic">
-                ten businesses at once
-              </span>
-              .
-            </h2>
+              <Accent>ten businesses at once</Accent>.
+            </Title>
           </Reveal>
 
           <div className="mt-10 grid gap-x-12 gap-y-6 sm:grid-cols-2">
-            <Reveal className="space-y-5 text-lg leading-relaxed text-gray-600">
+            <Reveal className="space-y-5 text-[17px] leading-[1.7] text-lp-copy sm:text-[18px]">
               <p>
                 If you freelance, you know the feeling. Client details live in WhatsApp. Project
                 notes are in a notebook. Invoices are a Word template you copy every month. Payments
-                are tracked in your head. Nothing talks to anything else — and something always
+                are tracked in your head. Nothing talks to anything else, and something always
                 slips.
               </p>
               <p>
                 Clienter exists to end that. It brings your{' '}
-                <strong className="font-semibold text-gray-900">
+                <strong className="font-semibold text-lp-heading">
                   clients, projects, invoices, payments, meetings, and team
                 </strong>{' '}
-                into one beautiful, fast workspace — designed for how Indian freelancers and small
+                into one beautiful, fast workspace, designed for how Indian freelancers and small
                 agencies actually work, right down to ₹ invoicing and GST.
               </p>
             </Reveal>
-            <Reveal delay={120} className="space-y-5 text-lg leading-relaxed text-gray-600">
+            <Reveal delay={120} className="space-y-5 text-[17px] leading-[1.7] text-lp-copy sm:text-[18px]">
               <p>
                 The goal isn’t more features. It’s less chaos: a calmer way to run a serious
                 business, so you can spend your energy on the work and the clients, not the admin.
               </p>
-              <p className="border-l-2 border-orange-200 pl-5 text-[17px] font-medium text-gray-800">
+              <p className="border-l-2 border-lp-lineStrong pl-5 text-[17px] font-medium text-lp-ink">
                 One workspace. Every part of your business. Built so the tool gets out of your way
                 and lets you do the work.
               </p>
             </Reveal>
           </div>
         </div>
-      </section>
+      </Band>
 
       {/* ───────── Journey timeline (vertical rail) ───────── */}
-      <section className="relative py-16 sm:py-24">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <Band tone="tint" className="py-16 sm:py-24">
+        <div className="mx-auto max-w-3xl px-6 sm:px-10">
           <Reveal className="text-center">
-            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-500">
-              The journey
-            </span>
-            <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+            <span className="text-[13px] font-semibold text-lp-brand">The journey</span>
+            <Title size="md" className="mt-4">
               From a frustration to a product
-            </h2>
+            </Title>
           </Reveal>
 
           <ol className="relative mt-14 space-y-10">
             {/* Vertical connector line running through the number nodes */}
             <span
               aria-hidden
-              className="absolute left-6 top-3 bottom-3 w-px bg-gradient-to-b from-orange-200 via-orange-200 to-transparent sm:left-7"
+              className="absolute left-6 top-3 bottom-3 w-px bg-gradient-to-b from-lp-lineStrong via-lp-line to-transparent sm:left-7"
             />
             {MILESTONES.map((m, i) => {
               const Icon = m.icon
               return (
                 <Reveal key={m.phase} as="li" delay={i * 100} className="relative flex gap-5 sm:gap-7">
-                  <div className="relative z-10 flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-gradient-to-b from-orange-500 to-orange-600 text-white shadow-lg shadow-orange-500/30 sm:h-14 sm:w-14">
+                  <div className="relative z-10 flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-lp-brandLit text-white shadow-[0_12px_28px_-12px_rgba(249,115,22,0.8)] sm:h-14 sm:w-14">
                     <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
                   </div>
                   <div className="pt-1">
-                    <span className="text-xs font-bold uppercase tracking-[0.16em] text-orange-500">
-                      {m.phase}
-                    </span>
-                    <h3 className="mt-1.5 font-display text-xl font-bold text-gray-900">
+                    <span className="text-[13px] font-semibold text-lp-brand">{m.phase}</span>
+                    <h3 className="mt-1.5 font-display text-xl font-semibold text-lp-heading">
                       {m.title}
                     </h3>
-                    <p className="mt-2 leading-relaxed text-gray-600">{m.desc}</p>
+                    <p className="mt-2 leading-[1.6] text-lp-copy">{m.desc}</p>
                   </div>
                 </Reveal>
               )
             })}
           </ol>
         </div>
-      </section>
+      </Band>
 
       {/* ───────── Founder pull-quote (editorial) ───────── */}
-      <section className="relative py-16 sm:py-24">
-        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+      <Band tone="page" className="py-16 sm:py-24">
+        <div className="mx-auto max-w-3xl text-center">
           <Reveal>
             <span
               aria-hidden
-              className="block select-none font-serif-display text-[5.5rem] leading-[0.7] text-orange-200"
+              className="block select-none font-serif-display text-[5.5rem] leading-[0.7] text-lp-brandLit/30"
             >
               &rdquo;
             </span>
-            <span className="mt-4 block text-xs font-semibold uppercase tracking-[0.18em] text-orange-500">
+            <span className="mt-4 block text-[13px] font-semibold text-lp-brand">
               A note from the founder
             </span>
-            <blockquote className="mt-6 font-display text-2xl font-bold leading-[1.35] tracking-tight text-gray-900 sm:text-[2rem]">
-              I’m building Clienter in the open for the same people I make content for — freelancers
-              and agency owners who want to grow without{' '}
-              <span className="text-gradient-brand font-serif-display text-[1.1em] font-normal italic">
-                drowning in tools
-              </span>
-              . This is the app I wished I had.
+            <blockquote className="mt-6 font-display text-2xl font-semibold leading-[1.35] tracking-[-0.02em] text-lp-heading sm:text-[2rem]">
+              I’m building Clienter in the open for the same people I make content for, freelancers
+              and agency owners who want to grow without <Accent>drowning in tools</Accent>. This is
+              the app I wished I had.
             </blockquote>
 
             <div className="mt-10 flex flex-col items-center gap-4">
@@ -267,11 +256,11 @@ export default function AboutPage() {
                 alt={FOUNDER.name}
                 width={144}
                 height={144}
-                className="h-20 w-20 rounded-full object-cover shadow-lg shadow-orange-500/25 ring-2 ring-orange-200"
+                className="h-20 w-20 rounded-full object-cover shadow-[0_14px_30px_-14px_rgba(194,65,12,0.4)] ring-1 ring-lp-line"
               />
               <div>
-                <p className="font-display text-lg font-bold text-gray-900">{FOUNDER.name}</p>
-                <p className="text-sm text-gray-500">{FOUNDER.role}</p>
+                <p className="font-display text-lg font-semibold text-lp-heading">{FOUNDER.name}</p>
+                <p className="text-sm text-lp-muted">{FOUNDER.role}</p>
               </div>
               <div className="flex items-center gap-2">
                 {SOCIAL_LINKS.map(({ href, label, Icon }) => (
@@ -281,7 +270,7 @@ export default function AboutPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${FOUNDER.name} on ${label}`}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-stone-200 text-gray-500 transition-colors hover:border-orange-200 hover:bg-orange-50 hover:text-orange-600"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-lp-line text-lp-muted transition-colors hover:bg-lp-tint hover:text-lp-brand"
                   >
                     <Icon className="h-4 w-4" />
                   </a>
@@ -290,36 +279,34 @@ export default function AboutPage() {
             </div>
           </Reveal>
         </div>
-      </section>
+      </Band>
 
       {/* ───────── Honest stat band ───────── */}
-      <section className="relative border-y border-stone-200/70 bg-white/60 backdrop-blur-sm">
+      <Band tone="tint" className="py-4">
         <div className="mx-auto grid max-w-5xl grid-cols-2 lg:grid-cols-4">
           {STATS.map((s, i) => (
             <Reveal
               key={s.label}
               delay={i * 80}
-              className="relative border-stone-200/70 px-4 py-9 text-center sm:py-11 [&:nth-child(n+3)]:border-t lg:border-l lg:first:border-l-0 lg:[&:nth-child(n+3)]:border-t-0"
+              className="relative border-lp-line px-4 py-9 text-center sm:py-11 [&:nth-child(n+3)]:border-t lg:border-l lg:first:border-l-0 lg:[&:nth-child(n+3)]:border-t-0"
             >
-              <div className="text-gradient-brand font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
+              <div className="font-display text-4xl font-semibold tracking-[-0.02em] text-lp-brand sm:text-5xl">
                 <CountUp to={s.to} prefix={s.prefix} suffix={s.suffix} />
               </div>
-              <div className="mt-2 text-sm text-gray-500">{s.label}</div>
+              <div className="mt-2 text-sm text-lp-muted">{s.label}</div>
             </Reveal>
           ))}
         </div>
-      </section>
+      </Band>
 
       {/* ───────── Values (numbered editorial rows) ───────── */}
-      <section className="relative py-16 sm:py-24">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <Band tone="page" className="py-16 sm:py-24">
+        <div className="mx-auto max-w-4xl">
           <Reveal className="max-w-2xl">
-            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-500">
-              What we believe
-            </span>
-            <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+            <span className="text-[13px] font-semibold text-lp-brand">What we believe</span>
+            <Title size="md" className="mt-4">
               Three principles behind every decision
-            </h2>
+            </Title>
           </Reveal>
 
           <div className="mt-12">
@@ -329,39 +316,33 @@ export default function AboutPage() {
                 <Reveal
                   key={v.title}
                   delay={i * 100}
-                  className="grid grid-cols-[auto,1fr] items-start gap-x-5 gap-y-2 border-t border-stone-200/70 py-8 sm:grid-cols-[6rem,auto,1fr] sm:gap-x-8 sm:py-10"
+                  className="grid grid-cols-[auto,1fr] items-start gap-x-5 gap-y-2 border-t border-lp-line py-8 sm:grid-cols-[6rem,auto,1fr] sm:gap-x-8 sm:py-10"
                 >
-                  <span className="font-serif-display text-4xl italic text-orange-200 sm:text-5xl">
+                  <span className="font-serif-display text-4xl italic text-lp-brandLit/35 sm:text-5xl">
                     0{i + 1}
                   </span>
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 text-white shadow-lg shadow-orange-500/20 sm:mt-1">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-lp-brandLit text-white shadow-[0_10px_24px_-12px_rgba(249,115,22,0.7)] sm:mt-1">
                     <Icon className="h-5 w-5" />
                   </div>
                   <div className="col-span-2 sm:col-span-1">
-                    <h3 className="font-display text-xl font-bold text-gray-900">{v.title}</h3>
-                    <p className="mt-2 max-w-xl leading-relaxed text-gray-600">{v.desc}</p>
+                    <h3 className="font-display text-xl font-semibold text-lp-heading">{v.title}</h3>
+                    <p className="mt-2 max-w-xl leading-[1.6] text-lp-copy">{v.desc}</p>
                   </div>
                 </Reveal>
               )
             })}
           </div>
         </div>
-      </section>
+      </Band>
 
       {/* ───────── Who it's for (sliding pills) ───────── */}
-      <section className="relative py-16 sm:py-24">
-        <div className="mx-auto max-w-2xl px-4 text-center sm:px-6 lg:px-8">
+      <Band tone="tint" className="py-16 sm:py-24">
+        <div className="mx-auto max-w-2xl px-6 text-center sm:px-10">
           <Reveal>
-            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-500">
-              Who it’s for
-            </span>
-            <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-              Built for people who run{' '}
-              <span className="text-gradient-brand font-serif-display text-[1.1em] font-normal italic">
-                the whole thing
-              </span>{' '}
-              themselves
-            </h2>
+            <span className="text-[13px] font-semibold text-lp-brand">Who it’s for</span>
+            <Title size="md" className="mt-4">
+              Built for people who run <Accent>the whole thing</Accent> themselves
+            </Title>
           </Reveal>
         </div>
 
@@ -381,13 +362,13 @@ export default function AboutPage() {
         <div className="mt-14 text-center">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-1.5 font-semibold text-orange-600 transition-colors hover:text-orange-700"
+            className="inline-flex items-center gap-1.5 font-semibold text-lp-brand transition-colors hover:text-lp-brandDeep"
           >
             Have a question or idea? Get in touch
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-      </section>
+      </Band>
 
       <CtaSection />
     </PageShell>

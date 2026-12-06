@@ -4,6 +4,7 @@ import { ArrowRight, Newspaper } from 'lucide-react'
 import { PageShell } from '@/components/marketing/PageShell'
 import { PageHero } from '@/components/marketing/PageHero'
 import { CtaSection } from '@/components/marketing/CtaSection'
+import { Band, Card } from '@/components/landing/lp'
 import { Reveal } from '@/components/landing/Reveal'
 import { JsonLd } from '@/components/marketing/JsonLd'
 import { BlogList } from '@/components/marketing/BlogList'
@@ -63,28 +64,27 @@ export default function BlogIndexPage() {
 
       {/* Featured */}
       {featured && (
-        <section className="pt-4">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <Band tone="page" className="pt-4">
+          <div className="mx-auto max-w-5xl">
             <Reveal>
-              <Link
-                href={`/blog/${featured.slug}`}
-                className="group block overflow-hidden rounded-3xl border border-stone-200/70 bg-gradient-to-br from-orange-50/70 to-amber-50/40 p-8 shadow-soft-lg transition-all hover:-translate-y-0.5 sm:p-12"
-              >
-                <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-orange-500">
-                  Featured · {featured.category}
-                </span>
-                <h2 className="mt-3 max-w-2xl font-display text-2xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-3xl">
-                  {featured.title}
-                </h2>
-                <p className="mt-3 max-w-2xl text-lg leading-relaxed text-gray-600">{featured.description}</p>
-                <span className="mt-5 inline-flex items-center gap-1.5 font-semibold text-orange-600">
-                  Read the guide
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </span>
+              <Link href={`/blog/${featured.slug}`} className="group block">
+                <Card className="p-8 sm:p-12" dots={false}>
+                  <span className="text-[13px] font-semibold text-lp-brand">
+                    Featured · {featured.category}
+                  </span>
+                  <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold leading-tight tracking-[-0.022em] text-lp-heading sm:text-3xl">
+                    {featured.title}
+                  </h2>
+                  <p className="mt-3 max-w-2xl text-lg leading-relaxed text-lp-copy">{featured.description}</p>
+                  <span className="mt-5 inline-flex items-center gap-1.5 font-semibold text-lp-brand">
+                    Read the guide
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </Card>
               </Link>
             </Reveal>
           </div>
-        </section>
+        </Band>
       )}
 
       {/* All posts + search/filter */}

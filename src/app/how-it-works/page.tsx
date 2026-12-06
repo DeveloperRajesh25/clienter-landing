@@ -18,6 +18,7 @@ import {
 import { PageShell } from '@/components/marketing/PageShell'
 import { PageHero } from '@/components/marketing/PageHero'
 import { CtaSection } from '@/components/marketing/CtaSection'
+import { Band, Title, Accent } from '@/components/landing/lp'
 import { Reveal } from '@/components/landing/Reveal'
 import { CountUp } from '@/components/landing/CountUp'
 import { JsonLd } from '@/components/marketing/JsonLd'
@@ -48,14 +49,14 @@ function ClientsVisual() {
       {rows.map((c) => (
         <div
           key={c.name}
-          className="flex items-center gap-3 rounded-xl border border-stone-200/80 bg-stone-50/70 px-3.5 py-2.5"
+          className="flex items-center gap-3 rounded-xl border border-lp-line bg-lp-tint px-3.5 py-2.5"
         >
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-orange-100 text-xs font-bold text-orange-600">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-lp-tint2 text-xs font-bold text-lp-brand">
             {c.name[0]}
           </div>
           <div className="flex-1">
-            <div className="text-sm font-semibold text-gray-800">{c.name}</div>
-            <div className="mt-1.5 h-1.5 w-24 rounded bg-stone-200" />
+            <div className="text-sm font-semibold text-lp-ink">{c.name}</div>
+            <div className="mt-1.5 h-1.5 w-24 rounded bg-lp-line" />
           </div>
           <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${c.tint}`}>
             {c.tag}
@@ -68,11 +69,11 @@ function ClientsVisual() {
 
 function KanbanVisual() {
   const cols = [
-    { title: 'To do', dot: 'bg-stone-400', bar: 'bg-stone-300', cards: [[70, 30], [55, 20]] },
+    { title: 'To do', dot: 'bg-lp-muted', bar: 'bg-lp-line', cards: [[70, 30], [55, 20]] },
     {
       title: 'Doing',
-      dot: 'bg-orange-500',
-      bar: 'bg-gradient-to-r from-orange-500 to-amber-400',
+      dot: 'bg-lp-brandLit',
+      bar: 'bg-lp-brandLit',
       cards: [[65, 60], [50, 45]],
     },
     { title: 'Done', dot: 'bg-emerald-500', bar: 'bg-emerald-400', cards: [[60, 100]] },
@@ -80,17 +81,17 @@ function KanbanVisual() {
   return (
     <div className="grid grid-cols-3 gap-2.5">
       {cols.map((col) => (
-        <div key={col.title} className="rounded-xl border border-stone-200/80 bg-stone-50/70 p-2.5">
+        <div key={col.title} className="rounded-xl border border-lp-line bg-lp-tint p-2.5">
           <div className="flex items-center gap-1.5 px-1 pb-2">
             <span className={`h-1.5 w-1.5 rounded-full ${col.dot}`} />
-            <span className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+            <span className="text-[10px] font-semibold text-lp-muted">
               {col.title}
             </span>
           </div>
           <div className="space-y-2">
             {col.cards.map(([title, progress], i) => (
-              <div key={i} className="rounded-lg border border-stone-200/80 bg-white p-2">
-                <div className="h-1.5 rounded bg-stone-200" style={{ width: `${title}%` }} />
+              <div key={i} className="rounded-lg border border-lp-line bg-white p-2">
+                <div className="h-1.5 rounded bg-lp-line" style={{ width: `${title}%` }} />
                 <div className={`mt-2 h-1 rounded ${col.bar}`} style={{ width: `${progress}%` }} />
               </div>
             ))}
@@ -103,21 +104,21 @@ function KanbanVisual() {
 
 function InvoiceVisual() {
   return (
-    <div className="rounded-xl border border-stone-200/80 bg-stone-50/70 p-4">
+    <div className="rounded-xl border border-lp-line bg-lp-tint p-4">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-bold tracking-wide text-gray-600">INV-2026-042</span>
+        <span className="text-xs font-bold tracking-wide text-lp-copy">INV-2026-042</span>
         <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-600">
           PAID
         </span>
       </div>
       <div className="mt-3.5 space-y-2">
-        <div className="h-1.5 w-3/4 rounded bg-stone-200" />
-        <div className="h-1.5 w-1/2 rounded bg-stone-200" />
-        <div className="h-1.5 w-2/3 rounded bg-stone-200" />
+        <div className="h-1.5 w-3/4 rounded bg-lp-line" />
+        <div className="h-1.5 w-1/2 rounded bg-lp-line" />
+        <div className="h-1.5 w-2/3 rounded bg-lp-line" />
       </div>
-      <div className="mt-4 flex items-center justify-between border-t border-dashed border-stone-300 pt-3">
-        <span className="text-[11px] text-gray-400">Total · GST 18%</span>
-        <span className="font-display text-lg font-bold text-gray-900">₹45,000</span>
+      <div className="mt-4 flex items-center justify-between border-t border-dashed border-lp-lineStrong pt-3">
+        <span className="text-[11px] text-lp-muted">Total · GST 18%</span>
+        <span className="font-display text-lg font-semibold text-lp-heading">₹45,000</span>
       </div>
     </div>
   )
@@ -126,11 +127,11 @@ function InvoiceVisual() {
 function RevenueVisual() {
   const bars = [42, 58, 50, 72, 66, 92]
   return (
-    <div className="rounded-xl border border-stone-200/80 bg-stone-50/70 p-4">
+    <div className="rounded-xl border border-lp-line bg-lp-tint p-4">
       <div className="flex items-center justify-between">
         <div>
-          <div className="text-[11px] font-medium text-gray-400">This month</div>
-          <div className="font-display text-lg font-bold text-gray-900">₹1,84,000</div>
+          <div className="text-[11px] font-medium text-lp-muted">This month</div>
+          <div className="font-display text-lg font-semibold text-lp-heading">₹1,84,000</div>
         </div>
         <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-600">
           <TrendingUpMini /> +38%
@@ -142,8 +143,8 @@ function RevenueVisual() {
             key={i}
             className={`flex-1 rounded-t ${
               i === bars.length - 1
-                ? 'bg-gradient-to-t from-orange-500 to-amber-400'
-                : 'bg-stone-200'
+                ? 'bg-lp-brandLit'
+                : 'bg-lp-line'
             }`}
             style={{ height: `${h}%` }}
           />
@@ -252,37 +253,33 @@ function StepRow({ step, index, flip }: { step: Step; index: number; flip: boole
       <Reveal className={flip ? 'lg:order-2' : ''}>
         <div className="flex items-center gap-4">
           {/* Big step number anchors the sequence */}
-          <span className="font-display text-6xl font-extrabold leading-none text-transparent [-webkit-text-stroke:1.5px_theme(colors.orange.300)] sm:text-7xl">
+          <span className="font-display text-6xl font-semibold leading-none text-transparent [-webkit-text-stroke:1.5px_theme(colors.lp.lineStrong)] sm:text-7xl">
             {step.n}
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-orange-600">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-lp-tint px-3 py-1 text-[13px] font-semibold text-lp-brand">
             <Icon className="h-3.5 w-3.5" /> Step {step.n}
           </span>
         </div>
-        <h2 className="mt-5 font-display text-2xl font-extrabold tracking-tight text-gray-900 sm:text-[2rem] sm:leading-[1.15]">
+        <h2 className="mt-5 font-display text-2xl font-semibold tracking-tight text-lp-heading sm:text-[2rem] sm:leading-[1.15]">
           {step.title}
         </h2>
-        <p className="mt-4 text-[15px] leading-relaxed text-gray-600 sm:text-base">{step.desc}</p>
+        <p className="mt-4 text-[15px] leading-relaxed text-lp-copy sm:text-base">{step.desc}</p>
         {/* detail rendered as a highlighted stat/eyebrow chip */}
-        <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-orange-50 to-amber-50 px-4 py-2 text-sm font-semibold text-orange-700 ring-1 ring-inset ring-orange-100">
-          <Zap className="h-4 w-4 text-orange-500" />
+        <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-lp-tint px-4 py-2 text-sm font-semibold text-lp-brand ring-1 ring-inset ring-lp-line">
+          <Zap className="h-4 w-4 text-lp-brandLit" />
           {step.detail}
         </div>
       </Reveal>
 
       <Reveal delay={120} className={flip ? 'lg:order-1' : ''}>
         <div className="relative">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -inset-6 -z-10 rounded-[2.5rem] bg-[radial-gradient(ellipse_60%_60%_at_50%_40%,rgba(249,115,22,0.14),transparent_70%)] blur-2xl"
-          />
           {/* Faux product window so each visual reads as a real screen */}
-          <div className="overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-soft-lg">
-            <div className="flex items-center gap-1.5 border-b border-stone-100 px-4 py-3">
-              <span className="h-2.5 w-2.5 rounded-full bg-orange-400" />
-              <span className="h-2.5 w-2.5 rounded-full bg-stone-200" />
-              <span className="h-2.5 w-2.5 rounded-full bg-stone-200" />
-              <span className="ml-2 text-[11px] font-medium text-gray-400">
+          <div className="overflow-hidden rounded-lp-card border border-lp-line bg-white shadow-lp-card">
+            <div className="flex items-center gap-1.5 border-b border-lp-line px-4 py-3">
+              <span className="h-2.5 w-2.5 rounded-full bg-lp-brandLit" />
+              <span className="h-2.5 w-2.5 rounded-full bg-lp-line" />
+              <span className="h-2.5 w-2.5 rounded-full bg-lp-line" />
+              <span className="ml-2 text-[11px] font-medium text-lp-muted">
                 {['Clients', 'Projects', 'Invoices', 'Analytics'][index]}
               </span>
             </div>
@@ -316,47 +313,35 @@ export default function HowItWorksPage() {
       />
 
       {/* ───────── Stat band (CountUp + dividers) ───────── */}
-      <section className="relative py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="overflow-hidden rounded-3xl border border-stone-200/70 bg-white/60 shadow-soft-lg backdrop-blur-sm">
-            <div className="grid grid-cols-2 lg:grid-cols-4">
-              {STATS.map((s, i) => (
-                <Reveal
-                  key={s.label}
-                  delay={i * 80}
-                  className="group relative border-stone-200/70 px-4 py-9 text-center sm:py-11 [&:nth-child(n+3)]:border-t lg:border-l lg:first:border-l-0 lg:[&:nth-child(n+3)]:border-t-0"
-                >
-                  <span
-                    aria-hidden
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-b from-orange-50/0 to-orange-50/70 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                  />
-                  <div className="relative">
-                    <div className="text-gradient-brand font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
-                      <CountUp to={s.to} prefix={s.prefix} suffix={s.suffix} />
-                    </div>
-                    <div className="mt-2 text-sm text-gray-500">{s.label}</div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
+      <Band tone="tint" className="py-4">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 lg:grid-cols-4">
+          {STATS.map((s, i) => (
+            <Reveal
+              key={s.label}
+              delay={i * 80}
+              className="relative border-lp-line px-4 py-9 text-center sm:py-11 [&:nth-child(n+3)]:border-t lg:border-l lg:first:border-l-0 lg:[&:nth-child(n+3)]:border-t-0"
+            >
+              <div className="font-display text-4xl font-semibold tracking-[-0.02em] text-lp-brand sm:text-5xl">
+                <CountUp to={s.to} prefix={s.prefix} suffix={s.suffix} />
+              </div>
+              <div className="mt-2 text-sm text-lp-muted">{s.label}</div>
+            </Reveal>
+          ))}
         </div>
-      </section>
+      </Band>
 
       {/* ───────── The four steps (alternating split rows on a progress rail) ───────── */}
-      <section className="relative py-16 sm:py-24">
+      <Band tone="page" className="py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-orange-600">
+            <span className="inline-flex items-center justify-center gap-1.5 text-[13px] font-semibold text-lp-brand">
               <MousePointerClick className="h-3.5 w-3.5" /> The whole flow
             </span>
-            <h2 className="mt-5 font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-5xl">
+            <Title size="lg" className="mt-5">
               Four steps, start to{' '}
-              <span className="text-gradient-brand font-serif-display text-[1.1em] font-normal italic">
-                paid
-              </span>
-            </h2>
-            <p className="mt-4 text-lg text-gray-600">
+              <Accent>paid</Accent>
+            </Title>
+            <p className="mt-4 text-lg text-lp-copy">
               No manuals, no setup calls. Each step takes minutes — and everything you add flows
               straight into the next.
             </p>
@@ -366,7 +351,7 @@ export default function HowItWorksPage() {
           <div className="relative mt-16 sm:mt-20">
             <div
               aria-hidden
-              className="absolute left-1/2 top-8 hidden w-px -translate-x-1/2 bg-gradient-to-b from-orange-200 via-orange-200 to-transparent lg:block"
+              className="absolute left-1/2 top-8 hidden w-px -translate-x-1/2 bg-gradient-to-b from-lp-lineStrong via-lp-line to-transparent lg:block"
               style={{ bottom: '4rem' }}
             />
             <div className="space-y-16 sm:space-y-24">
@@ -376,19 +361,19 @@ export default function HowItWorksPage() {
             </div>
           </div>
         </div>
-      </section>
+      </Band>
 
       {/* ───────── First 5 minutes (onboarding mini-timeline) ───────── */}
-      <section className="relative py-16 sm:py-24">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <Band tone="tint" className="py-16 sm:py-24">
+        <div className="mx-auto max-w-5xl px-6 sm:px-10 lg:px-16">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-orange-600">
+            <span className="inline-flex items-center justify-center gap-1.5 text-[13px] font-semibold text-lp-brand">
               <Clock className="h-3.5 w-3.5" /> Your first five minutes
             </span>
-            <h2 className="mt-5 font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-5xl">
+            <Title size="lg" className="mt-5">
               What you can do right after you sign up
-            </h2>
-            <p className="mt-4 text-lg text-gray-600">
+            </Title>
+            <p className="mt-4 text-lg text-lp-copy">
               A quick head start — knock these out in one sitting and your workspace is already
               working for you.
             </p>
@@ -398,7 +383,7 @@ export default function HowItWorksPage() {
             {/* vertical connector aligned to the number nodes */}
             <div
               aria-hidden
-              className="absolute bottom-8 left-6 top-8 w-px bg-gradient-to-b from-orange-200 via-orange-200 to-transparent sm:left-7"
+              className="absolute bottom-8 left-6 top-8 w-px bg-gradient-to-b from-lp-lineStrong via-lp-line to-transparent sm:left-7"
             />
             <ol className="space-y-4">
               {FIRST_FIVE.map((item, i) => {
@@ -406,18 +391,18 @@ export default function HowItWorksPage() {
                 return (
                   <Reveal key={item.title} delay={i * 90} as="li">
                     <div className="relative flex items-center gap-4 sm:gap-6">
-                      <div className="relative z-10 flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-white text-orange-600 shadow-soft ring-1 ring-stone-200 sm:h-14 sm:w-14">
+                      <div className="relative z-10 flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-white text-lp-brand shadow-lp-pill ring-1 ring-lp-line sm:h-14 sm:w-14">
                         <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
                       </div>
-                      <div className="flex flex-1 items-center justify-between gap-4 rounded-2xl border border-stone-200/70 bg-white/70 px-5 py-4 shadow-soft backdrop-blur-sm sm:px-6">
+                      <div className="flex flex-1 items-center justify-between gap-4 rounded-2xl border border-lp-line bg-white px-5 py-4 shadow-lp-card sm:px-6">
                         <div>
-                          <h3 className="font-display text-base font-bold text-gray-900 sm:text-lg">
+                          <h3 className="font-display text-base font-semibold text-lp-heading sm:text-lg">
                             {item.title}
                           </h3>
-                          <p className="mt-1 text-sm leading-relaxed text-gray-600">{item.desc}</p>
+                          <p className="mt-1 text-sm leading-relaxed text-lp-copy">{item.desc}</p>
                         </div>
-                        <span className="hidden flex-none items-center gap-1.5 rounded-full bg-stone-50 px-3 py-1.5 font-display text-sm font-bold text-gray-500 ring-1 ring-inset ring-stone-200 sm:inline-flex">
-                          <Clock className="h-3.5 w-3.5 text-orange-400" />
+                        <span className="hidden flex-none items-center gap-1.5 rounded-full bg-lp-tint px-3 py-1.5 font-display text-sm font-bold text-lp-muted ring-1 ring-inset ring-lp-line sm:inline-flex">
+                          <Clock className="h-3.5 w-3.5 text-lp-brandLit" />
                           {item.time}
                         </span>
                       </div>
@@ -430,12 +415,12 @@ export default function HowItWorksPage() {
 
           {/* Closing "done" marker + demo link */}
           <Reveal className="mt-10 flex flex-col items-center gap-6 text-center">
-            <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-100">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-lp-brand ring-1 ring-inset ring-lp-line">
               <Check className="h-4 w-4" /> You’re fully set up — in about five minutes
             </span>
             <Link
               href="/demo"
-              className="press group inline-flex items-center justify-center gap-2 rounded-full bg-gray-900 px-7 py-3.5 text-base font-semibold text-white shadow-lg transition-all hover:bg-gray-800"
+              className="press group inline-flex items-center justify-center gap-2 rounded-full bg-lp-brand px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_14px_34px_-16px_rgba(194,65,12,0.7)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-lp-brandDeep"
             >
               <Rocket className="h-4 w-4" />
               See it in action
@@ -443,7 +428,7 @@ export default function HowItWorksPage() {
             </Link>
           </Reveal>
         </div>
-      </section>
+      </Band>
 
       <CtaSection />
     </PageShell>

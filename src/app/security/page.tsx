@@ -21,6 +21,7 @@ import {
 import { PageShell } from '@/components/marketing/PageShell'
 import { PageHero } from '@/components/marketing/PageHero'
 import { CtaSection } from '@/components/marketing/CtaSection'
+import { Band, Title, Accent, Card } from '@/components/landing/lp'
 import { Reveal } from '@/components/landing/Reveal'
 import { CountUp } from '@/components/landing/CountUp'
 import { Faq } from '@/components/landing/Faq'
@@ -171,13 +172,13 @@ const SECURITY_FAQS = [
 /** One practice rendered as a light icon row with a top hairline divider — no card chrome. */
 function PracticeRow({ icon: Icon, title, desc }: Practice) {
   return (
-    <div className="group flex gap-4 border-t border-stone-200/70 py-5 first:border-t-0 first:pt-0">
-      <span className="mt-0.5 flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-orange-50 text-orange-600 ring-1 ring-inset ring-orange-100 transition-colors group-hover:bg-orange-100">
+    <div className="group flex gap-4 border-t border-lp-line py-5 first:border-t-0 first:pt-0">
+      <span className="mt-0.5 flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-lp-tint text-lp-brand">
         <Icon className="h-5 w-5" />
       </span>
       <div>
-        <h3 className="font-display text-base font-bold text-gray-900">{title}</h3>
-        <p className="mt-1 text-[15px] leading-relaxed text-gray-600">{desc}</p>
+        <h3 className="font-display text-base font-semibold text-lp-heading">{title}</h3>
+        <p className="mt-1 text-[15px] leading-relaxed text-lp-copy">{desc}</p>
       </div>
     </div>
   )
@@ -190,26 +191,26 @@ function ThemeBlock({ theme, flip = false }: { theme: Theme; flip?: boolean }) {
     <div className="grid items-start gap-8 lg:grid-cols-5 lg:gap-14">
       <Reveal className={`lg:col-span-2 ${flip ? 'lg:order-2' : ''}`}>
         <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 text-white shadow-lg shadow-orange-500/25">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-lp-brandLit text-white">
             <Icon className="h-5 w-5" />
           </span>
-          <span className="font-display text-sm font-bold text-stone-300">{theme.n}</span>
+          <span className="font-display text-sm font-semibold text-lp-muted">{theme.n}</span>
         </div>
-        <span className="mt-5 block text-xs font-bold uppercase tracking-[0.16em] text-orange-500">
+        <span className="mt-5 block text-[13px] font-semibold text-lp-brand">
           {theme.eyebrow}
         </span>
-        <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-gray-900 sm:text-[1.7rem]">
+        <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-lp-heading sm:text-[1.7rem]">
           {theme.title}
         </h2>
-        <p className="mt-3 text-[15px] leading-relaxed text-gray-600">{theme.desc}</p>
+        <p className="mt-3 text-[15px] leading-relaxed text-lp-copy">{theme.desc}</p>
       </Reveal>
 
       <Reveal delay={120} className={`lg:col-span-3 ${flip ? 'lg:order-1' : ''}`}>
-        <div className="rounded-3xl border border-stone-200/70 bg-white/70 p-6 shadow-soft backdrop-blur-sm sm:p-8">
+        <Card className="p-6 sm:p-8">
           {theme.items.map((it) => (
             <PracticeRow key={it.title} {...it} />
           ))}
-        </div>
+        </Card>
       </Reveal>
     </div>
   )
@@ -237,38 +238,35 @@ export default function SecurityPage() {
       />
 
       {/* ───────── Guarantee stat band ───────── */}
-      <section className="relative mt-16 border-y border-stone-200/70 bg-white/60 backdrop-blur-sm sm:mt-20">
+      <Band tone="tint" className="mt-16 py-4 sm:mt-20">
         <div className="mx-auto grid max-w-6xl grid-cols-2 lg:grid-cols-4">
           {GUARANTEES.map((g, i) => (
             <Reveal
               key={g.label}
               delay={i * 80}
-              className="relative border-stone-200/70 px-4 py-9 text-center sm:py-11 [&:nth-child(n+3)]:border-t lg:border-l lg:first:border-l-0 lg:[&:nth-child(n+3)]:border-t-0"
+              className="relative border-lp-line px-4 py-9 text-center sm:py-11 [&:nth-child(n+3)]:border-t lg:border-l lg:first:border-l-0 lg:[&:nth-child(n+3)]:border-t-0"
             >
-              <div className="text-gradient-brand font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
+              <div className="font-display text-4xl font-semibold tracking-[-0.02em] text-lp-brand sm:text-5xl">
                 <CountUp to={g.to} suffix={g.suffix} />
               </div>
-              <div className="mx-auto mt-2 max-w-[15rem] text-sm text-gray-500">{g.label}</div>
+              <div className="mx-auto mt-2 max-w-[15rem] text-sm text-lp-muted">{g.label}</div>
             </Reveal>
           ))}
         </div>
-      </section>
+      </Band>
 
       {/* ───────── Defense in depth (layered visual) ───────── */}
-      <section className="relative py-16 sm:py-24">
+      <Band tone="page" className="py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <Reveal>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-orange-600">
+              <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-lp-brand">
                 <Layers className="h-3.5 w-3.5" /> Defense in depth
               </span>
-              <h2 className="mt-5 font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-                How your data is{' '}
-                <span className="text-gradient-brand font-serif-display text-[1.1em] font-normal italic">
-                  protected
-                </span>
-              </h2>
-              <p className="mt-4 text-[15px] leading-relaxed text-gray-600 sm:text-base">
+              <Title as="h2" size="md" className="mt-5">
+                How your data is <Accent>protected</Accent>
+              </Title>
+              <p className="mt-4 text-[15px] leading-relaxed text-lp-copy sm:text-base">
                 No single lock keeps data safe. We wrap yours in layers — each one an independent
                 barrier between the outside world and your clients, projects, and invoices.
               </p>
@@ -279,21 +277,21 @@ export default function SecurityPage() {
                   return (
                     <li
                       key={layer.title}
-                      className="flex gap-4 border-t border-stone-200/70 py-4 first:border-t-0"
+                      className="flex gap-4 border-t border-lp-line py-4 first:border-t-0"
                     >
-                      <span className="mt-0.5 flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-orange-50 text-orange-600 ring-1 ring-inset ring-orange-100">
+                      <span className="mt-0.5 flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-lp-tint text-lp-brand">
                         <Icon className="h-4 w-4" />
                       </span>
                       <div>
                         <div className="flex items-baseline gap-2">
-                          <span className="font-display text-[11px] font-bold text-stone-300">
+                          <span className="font-display text-[11px] font-semibold text-lp-muted">
                             L{i + 1}
                           </span>
-                          <h3 className="font-display text-[15px] font-bold text-gray-900">
+                          <h3 className="font-display text-[15px] font-semibold text-lp-heading">
                             {layer.title}
                           </h3>
                         </div>
-                        <p className="mt-0.5 text-sm leading-relaxed text-gray-600">{layer.desc}</p>
+                        <p className="mt-0.5 text-sm leading-relaxed text-lp-copy">{layer.desc}</p>
                       </div>
                     </li>
                   )
@@ -304,35 +302,31 @@ export default function SecurityPage() {
             {/* Concentric layers wrapping "your data" — built from nested divs. */}
             <Reveal delay={140}>
               <div className="relative mx-auto max-w-md">
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute -inset-6 -z-10 rounded-[3rem] bg-[radial-gradient(ellipse_60%_60%_at_50%_45%,rgba(249,115,22,0.14),transparent_70%)] blur-2xl"
-                />
                 {/* L1 — infrastructure */}
-                <div className="rounded-[2.25rem] border border-stone-200 bg-white/80 p-5 shadow-soft-lg backdrop-blur-sm">
+                <div className="rounded-[2.25rem] border border-lp-line bg-white p-5 shadow-lp-card">
                   <LayerTag icon={Globe} tone="stone">
                     Managed infrastructure
                   </LayerTag>
                   {/* L2 — encryption */}
-                  <div className="mt-3 rounded-[1.9rem] border border-orange-100 bg-orange-50/40 p-5">
+                  <div className="mt-3 rounded-[1.9rem] border border-lp-line bg-lp-tint p-5">
                     <LayerTag icon={Lock} tone="soft">
                       Encryption in transit
                     </LayerTag>
                     {/* L3 — auth */}
-                    <div className="mt-3 rounded-[1.5rem] border border-orange-200/70 bg-orange-50/70 p-5">
+                    <div className="mt-3 rounded-[1.5rem] border border-lp-line bg-lp-tint2 p-5">
                       <LayerTag icon={Fingerprint} tone="mid">
                         Secure authentication
                       </LayerTag>
                       {/* L4 — isolation */}
-                      <div className="mt-3 rounded-[1.15rem] border border-orange-300/60 bg-orange-100/50 p-5">
+                      <div className="mt-3 rounded-[1.15rem] border border-lp-lineStrong bg-lp-tint2 p-5">
                         <LayerTag icon={Database} tone="strong">
                           Row-level isolation
                         </LayerTag>
                         {/* Center — your data */}
-                        <div className="mt-3 flex flex-col items-center gap-2 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 px-4 py-7 text-center text-white shadow-lg shadow-orange-500/30">
+                        <div className="mt-3 flex flex-col items-center gap-2 rounded-2xl bg-lp-brand px-4 py-7 text-center text-white shadow-[0_14px_34px_-16px_rgba(194,65,12,0.7)]">
                           <ShieldCheck className="h-7 w-7" />
-                          <span className="font-display text-lg font-bold">Your data</span>
-                          <span className="text-xs font-medium text-orange-50">
+                          <span className="font-display text-lg font-semibold">Your data</span>
+                          <span className="text-xs font-medium text-white">
                             Clients · Projects · Invoices
                           </span>
                         </div>
@@ -344,19 +338,19 @@ export default function SecurityPage() {
             </Reveal>
           </div>
         </div>
-      </section>
+      </Band>
 
       {/* ───────── Practices, grouped into themes ───────── */}
-      <section className="relative py-16 sm:py-24">
+      <Band tone="tint" className="py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-orange-600">
+            <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-lp-brand">
               <ShieldCheck className="h-3.5 w-3.5" /> Our practices
             </span>
-            <h2 className="mt-5 font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+            <Title as="h2" size="md" className="mt-5">
               Every safeguard, in plain English
-            </h2>
-            <p className="mt-4 text-lg text-gray-600">
+            </Title>
+            <p className="mt-4 text-lg text-lp-copy">
               Grouped by what they protect — so you can see exactly what stands between your data and
               everyone else.
             </p>
@@ -370,26 +364,26 @@ export default function SecurityPage() {
             <div className="grid items-center gap-8 lg:grid-cols-5 lg:gap-14">
               <Reveal className="lg:col-span-2">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 text-white shadow-lg shadow-orange-500/25">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-lp-brandLit text-white">
                     <CreditCard className="h-5 w-5" />
                   </span>
-                  <span className="font-display text-sm font-bold text-stone-300">03</span>
+                  <span className="font-display text-sm font-semibold text-lp-muted">03</span>
                 </div>
-                <span className="mt-5 block text-xs font-bold uppercase tracking-[0.16em] text-orange-500">
+                <span className="mt-5 block text-[13px] font-semibold text-lp-brand">
                   Payments
                 </span>
-                <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-gray-900 sm:text-[1.7rem]">
+                <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-lp-heading sm:text-[1.7rem]">
                   Card details never touch our servers
                 </h2>
-                <p className="mt-3 text-[15px] leading-relaxed text-gray-600">
+                <p className="mt-3 text-[15px] leading-relaxed text-lp-copy">
                   Payments are processed by Razorpay in India and PayPal elsewhere. We never see or
                   store your full card details — sensitive information stays with the processor.
                 </p>
                 <ul className="mt-6 space-y-3">
                   {['PCI-DSS compliant processing', 'Full card numbers never stored by us', 'Handled entirely by Razorpay or PayPal'].map(
                     (p) => (
-                      <li key={p} className="flex items-center gap-3 text-[15px] text-gray-700">
-                        <span className="flex h-5 w-5 flex-none items-center justify-center rounded-full bg-orange-100 text-orange-600">
+                      <li key={p} className="flex items-center gap-3 text-[15px] text-lp-ink">
+                        <span className="flex h-5 w-5 flex-none items-center justify-center rounded-full bg-lp-tint text-lp-brand">
                           <Check className="h-3 w-3" />
                         </span>
                         {p}
@@ -400,42 +394,36 @@ export default function SecurityPage() {
               </Reveal>
 
               <Reveal delay={120} className="lg:col-span-3">
-                <div className="relative">
-                  <div
-                    aria-hidden
-                    className="pointer-events-none absolute -inset-6 -z-10 rounded-[2.5rem] bg-[radial-gradient(ellipse_60%_60%_at_50%_40%,rgba(249,115,22,0.12),transparent_70%)] blur-2xl"
-                  />
-                  <div className="overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-soft-lg">
-                    <div className="flex items-center gap-1.5 border-b border-stone-100 px-4 py-3">
-                      <span className="h-2.5 w-2.5 rounded-full bg-orange-400" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-stone-200" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-stone-200" />
-                      <span className="ml-2 inline-flex items-center gap-1.5 text-[11px] font-semibold text-gray-400">
-                        <Lock className="h-3 w-3 text-emerald-500" /> secure checkout
-                      </span>
-                    </div>
-                    <div className="px-5 pb-6 pt-5 sm:px-6">
-                      <div className="rounded-xl border border-stone-200/80 bg-stone-50/70 p-4">
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold tracking-wide text-gray-600">
-                            Card details
-                          </span>
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-600">
-                            <ShieldCheck className="h-3 w-3" /> PCI-DSS
-                          </span>
-                        </div>
-                        <div className="mt-3.5 flex items-center gap-2 font-display text-lg font-bold tracking-[0.2em] text-gray-400">
-                          <span>••••</span>
-                          <span>••••</span>
-                          <span>••••</span>
-                          <span className="text-gray-600">4242</span>
-                        </div>
-                        <div className="mt-4 flex items-center justify-between border-t border-dashed border-stone-300 pt-3 text-[11px] text-gray-400">
-                          <span>Processed by Razorpay / PayPal</span>
-                          <span className="inline-flex items-center gap-1 font-semibold text-gray-500">
-                            <EyeOff className="h-3 w-3" /> Never stored by Clienter
-                          </span>
-                        </div>
+                <div className="overflow-hidden rounded-lp-card border border-lp-line bg-white shadow-lp-card">
+                  <div className="flex items-center gap-1.5 border-b border-lp-line px-4 py-3">
+                    <span className="h-2.5 w-2.5 rounded-full bg-lp-brandLit" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-lp-line" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-lp-line" />
+                    <span className="ml-2 inline-flex items-center gap-1.5 text-[11px] font-semibold text-lp-muted">
+                      <Lock className="h-3 w-3 text-lp-brand" /> secure checkout
+                    </span>
+                  </div>
+                  <div className="px-5 pb-6 pt-5 sm:px-6">
+                    <div className="rounded-xl border border-lp-line bg-lp-tint p-4">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-semibold tracking-wide text-lp-copy">
+                          Card details
+                        </span>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-lp-tint px-2.5 py-1 text-[11px] font-semibold text-lp-brand">
+                          <ShieldCheck className="h-3 w-3" /> PCI-DSS
+                        </span>
+                      </div>
+                      <div className="mt-3.5 flex items-center gap-2 font-display text-lg font-semibold tracking-[0.2em] text-lp-muted">
+                        <span>••••</span>
+                        <span>••••</span>
+                        <span>••••</span>
+                        <span className="text-lp-ink">4242</span>
+                      </div>
+                      <div className="mt-4 flex items-center justify-between border-t border-dashed border-lp-line pt-3 text-[11px] text-lp-muted">
+                        <span>Processed by Razorpay / PayPal</span>
+                        <span className="inline-flex items-center gap-1 font-semibold text-lp-copy">
+                          <EyeOff className="h-3 w-3" /> Never stored by Clienter
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -446,50 +434,46 @@ export default function SecurityPage() {
             <ThemeBlock theme={THEMES[2]} />
           </div>
         </div>
-      </section>
+      </Band>
 
       {/* ───────── Security FAQ ───────── */}
-      <section className="relative py-16 sm:py-24">
+      <Band tone="page" className="py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+            <Title as="h2" size="md">
               Security questions, answered
-            </h2>
-            <p className="mt-4 text-lg text-gray-600">
+            </Title>
+            <p className="mt-4 text-lg text-lp-copy">
               The things people ask most about how we handle their data.
             </p>
           </Reveal>
           <Reveal className="mt-12">
-            <Faq items={SECURITY_FAQS} />
+            <Faq items={SECURITY_FAQS} variant="cards" />
           </Reveal>
         </div>
-      </section>
+      </Band>
 
       {/* ───────── Responsible disclosure ───────── */}
-      <section className="relative py-16 sm:py-24">
+      <Band tone="tint" className="py-16 sm:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="relative overflow-hidden rounded-3xl border border-stone-200/70 bg-white/70 shadow-soft-lg backdrop-blur-sm">
-              <div
-                aria-hidden
-                className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-orange-200/25 blur-3xl"
-              />
-              <div className="relative grid gap-8 p-8 sm:p-10 lg:grid-cols-3 lg:gap-12">
+            <Card className="p-8 sm:p-10">
+              <div className="grid gap-8 lg:grid-cols-3 lg:gap-12">
                 <div>
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 text-white shadow-lg shadow-orange-500/25">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-lp-brandLit text-white">
                     <Bug className="h-6 w-6" />
                   </span>
-                  <h2 className="mt-5 font-display text-xl font-extrabold tracking-tight text-gray-900">
+                  <h2 className="mt-5 font-display text-xl font-semibold tracking-tight text-lp-heading">
                     Responsible disclosure
                   </h2>
-                  <p className="mt-2 text-[15px] leading-relaxed text-gray-600">
+                  <p className="mt-2 text-[15px] leading-relaxed text-lp-copy">
                     Found a security issue, or have a question about how we handle data? We take it
                     seriously.
                   </p>
                 </div>
 
-                <div className="lg:col-span-2 lg:border-l lg:border-stone-200/70 lg:pl-12">
-                  <p className="text-[15px] leading-relaxed text-gray-600">
+                <div className="lg:col-span-2 lg:border-l lg:border-lp-line lg:pl-12">
+                  <p className="text-[15px] leading-relaxed text-lp-copy">
                     Please report it privately before disclosing publicly, and give us a reasonable
                     chance to fix it. For data and privacy concerns you can also reach our Grievance
                     Officer.
@@ -497,50 +481,50 @@ export default function SecurityPage() {
                   <div className="mt-6 grid gap-3 sm:grid-cols-2">
                     <a
                       href={`mailto:${CONTACT.support}`}
-                      className="group flex items-center gap-3 rounded-2xl border border-stone-200/80 bg-white px-4 py-3.5 transition-colors hover:border-orange-200 hover:bg-orange-50/50"
+                      className="group flex items-center gap-3 rounded-lp-tile border border-lp-line bg-white px-4 py-3.5 transition-colors hover:bg-lp-tint"
                     >
-                      <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-orange-50 text-orange-600 ring-1 ring-inset ring-orange-100">
+                      <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-lp-tint text-lp-brand">
                         <Mail className="h-4 w-4" />
                       </span>
                       <span className="min-w-0">
-                        <span className="block text-xs font-semibold uppercase tracking-wide text-gray-400">
+                        <span className="block text-xs font-semibold text-lp-muted">
                           Security reports
                         </span>
-                        <span className="block truncate font-medium text-gray-900 group-hover:text-orange-700">
+                        <span className="block truncate font-medium text-lp-heading group-hover:text-lp-brand">
                           {CONTACT.support}
                         </span>
                       </span>
                     </a>
                     <a
                       href={`mailto:${LEGAL.grievanceOfficer.email}`}
-                      className="group flex items-center gap-3 rounded-2xl border border-stone-200/80 bg-white px-4 py-3.5 transition-colors hover:border-orange-200 hover:bg-orange-50/50"
+                      className="group flex items-center gap-3 rounded-lp-tile border border-lp-line bg-white px-4 py-3.5 transition-colors hover:bg-lp-tint"
                     >
-                      <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-orange-50 text-orange-600 ring-1 ring-inset ring-orange-100">
+                      <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-lp-tint text-lp-brand">
                         <ShieldCheck className="h-4 w-4" />
                       </span>
                       <span className="min-w-0">
-                        <span className="block text-xs font-semibold uppercase tracking-wide text-gray-400">
+                        <span className="block text-xs font-semibold text-lp-muted">
                           {LEGAL.grievanceOfficer.title}
                         </span>
-                        <span className="block truncate font-medium text-gray-900 group-hover:text-orange-700">
+                        <span className="block truncate font-medium text-lp-heading group-hover:text-lp-brand">
                           {LEGAL.grievanceOfficer.email}
                         </span>
                       </span>
                     </a>
                   </div>
-                  <p className="mt-6 text-sm text-gray-500">
+                  <p className="mt-6 text-sm text-lp-muted">
                     Read our{' '}
-                    <Link href="/privacy" className="font-medium text-orange-600 hover:text-orange-700">
+                    <Link href="/privacy" className="font-medium text-lp-brand hover:text-lp-brandDeep">
                       Privacy Policy
                     </Link>{' '}
                     and{' '}
-                    <Link href="/cookies" className="font-medium text-orange-600 hover:text-orange-700">
+                    <Link href="/cookies" className="font-medium text-lp-brand hover:text-lp-brandDeep">
                       Cookie Policy
                     </Link>
                     , or see how it all fits together in{' '}
                     <Link
                       href="/how-it-works"
-                      className="inline-flex items-center gap-1 font-medium text-orange-600 hover:text-orange-700"
+                      className="inline-flex items-center gap-1 font-medium text-lp-brand hover:text-lp-brandDeep"
                     >
                       how Clienter works <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
@@ -548,10 +532,10 @@ export default function SecurityPage() {
                   </p>
                 </div>
               </div>
-            </div>
+            </Card>
           </Reveal>
         </div>
-      </section>
+      </Band>
 
       <CtaSection />
     </PageShell>
@@ -569,14 +553,14 @@ function LayerTag({
   children: React.ReactNode
 }) {
   const tones: Record<typeof tone, string> = {
-    stone: 'bg-white text-gray-500 ring-stone-200',
-    soft: 'bg-white text-orange-500 ring-orange-100',
-    mid: 'bg-white text-orange-600 ring-orange-200',
-    strong: 'bg-white text-orange-700 ring-orange-300',
+    stone: 'bg-white text-lp-muted ring-[rgba(194,65,12,0.14)]',
+    soft: 'bg-white text-lp-brandLit ring-[rgba(194,65,12,0.14)]',
+    mid: 'bg-white text-lp-brand ring-[rgba(194,65,12,0.14)]',
+    strong: 'bg-white text-lp-brand ring-[rgba(194,65,12,0.32)]',
   }
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide ring-1 ring-inset ${tones[tone]}`}
+      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset ${tones[tone]}`}
     >
       <Icon className="h-3 w-3" />
       {children}

@@ -353,7 +353,7 @@ export default function LandingPage() {
             A centered head over a full-width accordion made the section read
             as a footnote; this gives it a column of its own. */}
         <Band tone="tint" id="faq">
-          <div className="grid gap-10 px-6 py-16 sm:px-12 sm:py-24 lg:grid-cols-12 lg:gap-14">
+          <div className="grid gap-10 px-6 sm:px-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5">
               <Reveal>
                 <Eyebrow icon={HelpCircle}>FAQ</Eyebrow>
@@ -388,7 +388,7 @@ export default function LandingPage() {
         {/* ───────── Final CTA ─────────
             The page closes on the colour it opened with, so the two ends
             bookend everything between them. */}
-        <Band tone="brandFlat" className="py-4 sm:py-6">
+        <Band tone="brandFlat" className="py-4 sm:py-6" bare>
           <span aria-hidden className="lp-dots-on-brand" />
           <div className="relative z-[2] flex flex-col items-center px-6 py-20 text-center sm:px-12 sm:py-28">
             <Reveal>

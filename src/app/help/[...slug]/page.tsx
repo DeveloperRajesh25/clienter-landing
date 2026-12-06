@@ -60,19 +60,19 @@ export default function HelpArticlePage({ params }: { params: { slug: string[] }
           <Breadcrumbs items={article.breadcrumbs} />
 
           <article className="mt-6">
-            <h1 className="font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+            <h1 className="font-display text-3xl font-semibold tracking-[-0.022em] text-lp-heading sm:text-4xl">
               {article.title}
             </h1>
 
-            <div className="mt-6 rounded-xl border border-green-200 bg-green-50 p-5">
-              <p className="text-sm font-medium text-green-800 leading-relaxed">
+            <div className="mt-6 rounded-xl border border-lp-line bg-lp-tint p-5">
+              <p className="text-sm font-medium text-lp-ink leading-relaxed">
                 {article.answer}
               </p>
             </div>
 
             {article.steps && article.steps.length > 0 && (
               <div className="mt-8">
-                <h2 className="font-display text-xl font-bold text-gray-900">Step-by-step</h2>
+                <h2 className="font-display text-xl font-semibold text-lp-heading">Step-by-step</h2>
                 <StepList steps={article.steps} />
               </div>
             )}
@@ -84,13 +84,13 @@ export default function HelpArticlePage({ params }: { params: { slug: string[] }
                   <Tag
                     className={
                       section.level === 2
-                        ? 'font-display text-xl font-bold text-gray-900'
-                        : 'font-display text-lg font-bold text-gray-900'
+                        ? 'font-display text-xl font-semibold text-lp-heading'
+                        : 'font-display text-lg font-semibold text-lp-heading'
                     }
                   >
                     {section.heading}
                   </Tag>
-                  <div className="mt-3 text-gray-600 leading-relaxed whitespace-pre-line">
+                  <div className="mt-3 text-lp-copy leading-relaxed whitespace-pre-line">
                     {section.content}
                   </div>
                   {section.callout && (
@@ -125,10 +125,10 @@ export default function HelpArticlePage({ params }: { params: { slug: string[] }
 
             <ArticleFeedback />
 
-            <div className="mt-8 rounded-xl border border-gray-200 bg-gray-50 p-6 text-center">
-              <p className="text-sm text-gray-600">
+            <div className="mt-8 rounded-xl border border-lp-line bg-lp-tint p-6 text-center">
+              <p className="text-sm text-lp-copy">
                 Still need help? Contact us at{' '}
-                <a href="mailto:support@clienter.co.in" className="font-medium text-orange-600 underline underline-offset-2">
+                <a href="mailto:support@clienter.co.in" className="font-medium text-lp-brand underline underline-offset-2 hover:text-lp-brandDeep">
                   support@clienter.co.in
                 </a>{' '}
                 or use the <strong>Help</strong> button in the app.

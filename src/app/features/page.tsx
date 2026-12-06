@@ -24,6 +24,7 @@ import {
 import { PageShell } from '@/components/marketing/PageShell'
 import { PageHero } from '@/components/marketing/PageHero'
 import { CtaSection } from '@/components/marketing/CtaSection'
+import { Band, Title, Accent } from '@/components/landing/lp'
 import { Reveal } from '@/components/landing/Reveal'
 import { Marquee } from '@/components/landing/Marquee'
 import { CountUp } from '@/components/landing/CountUp'
@@ -235,16 +236,12 @@ const slug = (title: string) => title.toLowerCase().replace(/[^a-z]+/g, '-')
 function ProductWindow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="relative">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -inset-6 -z-10 rounded-[2.5rem] bg-[radial-gradient(ellipse_60%_60%_at_50%_40%,rgba(249,115,22,0.14),transparent_70%)] blur-2xl"
-      />
-      <div className="overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-soft-lg">
-        <div className="flex items-center gap-1.5 border-b border-stone-100 px-4 py-3">
-          <span className="h-2.5 w-2.5 rounded-full bg-orange-400" />
-          <span className="h-2.5 w-2.5 rounded-full bg-stone-200" />
-          <span className="h-2.5 w-2.5 rounded-full bg-stone-200" />
-          <span className="ml-2 text-[11px] font-semibold uppercase tracking-wide text-gray-400">
+      <div className="overflow-hidden rounded-lp-card border border-lp-line bg-white shadow-lp-card">
+        <div className="flex items-center gap-1.5 border-b border-lp-line px-4 py-3">
+          <span className="h-2.5 w-2.5 rounded-full bg-lp-brandLit" />
+          <span className="h-2.5 w-2.5 rounded-full bg-lp-line" />
+          <span className="h-2.5 w-2.5 rounded-full bg-lp-line" />
+          <span className="ml-2 text-[11px] font-semibold text-lp-muted">
             {label}
           </span>
         </div>
@@ -257,7 +254,7 @@ function ProductWindow({ label, children }: { label: string; children: React.Rea
 const PIPELINE = [
   {
     title: 'New',
-    dot: 'bg-stone-400',
+    dot: 'bg-lp-muted',
     leads: [
       { n: 'Rohan D.', v: '₹40k' },
       { n: 'Meera S.', v: '₹25k' },
@@ -265,7 +262,7 @@ const PIPELINE = [
   },
   {
     title: 'In talks',
-    dot: 'bg-orange-500',
+    dot: 'bg-lp-brandLit',
     leads: [{ n: 'Kiran V.', v: '₹80k' }],
   },
   {
@@ -279,22 +276,22 @@ function PipelineVisual() {
   return (
     <div className="grid grid-cols-3 gap-2.5">
       {PIPELINE.map((col) => (
-        <div key={col.title} className="rounded-xl border border-stone-200/80 bg-stone-50/70 p-2.5">
+        <div key={col.title} className="rounded-xl border border-lp-line bg-lp-tint p-2.5">
           <div className="flex items-center gap-1.5 px-1 pb-2">
             <span className={`h-1.5 w-1.5 rounded-full ${col.dot}`} />
-            <span className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+            <span className="text-[10px] font-semibold text-lp-muted">
               {col.title}
             </span>
           </div>
           <div className="space-y-2">
             {col.leads.map((lead) => (
-              <div key={lead.n} className="rounded-lg border border-stone-200/80 bg-white p-2">
+              <div key={lead.n} className="rounded-lg border border-lp-line bg-white p-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-gray-700">{lead.n}</span>
-                  <span className="text-[11px] font-bold text-orange-600">{lead.v}</span>
+                  <span className="text-[11px] font-semibold text-lp-ink">{lead.n}</span>
+                  <span className="text-[11px] font-bold text-lp-brand">{lead.v}</span>
                 </div>
-                <div className="mt-2 h-1 w-full rounded bg-stone-100">
-                  <div className="h-1 rounded bg-gradient-to-r from-orange-500 to-amber-400" style={{ width: '60%' }} />
+                <div className="mt-2 h-1 w-full rounded bg-lp-tint">
+                  <div className="h-1 rounded bg-lp-brandLit" style={{ width: '60%' }} />
                 </div>
               </div>
             ))}
@@ -317,14 +314,14 @@ function ClientsVisual() {
       {CLIENT_ROWS.map((c) => (
         <div
           key={c.name}
-          className="flex items-center gap-3 rounded-xl border border-stone-200/80 bg-stone-50/70 px-3.5 py-2.5"
+          className="flex items-center gap-3 rounded-xl border border-lp-line bg-lp-tint px-3.5 py-2.5"
         >
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-orange-100 text-xs font-bold text-orange-600">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-lp-tint2 text-xs font-bold text-lp-brand">
             {c.name[0]}
           </div>
           <div className="flex-1">
-            <div className="text-sm font-semibold text-gray-800">{c.name}</div>
-            <div className="mt-1.5 h-1.5 w-24 rounded bg-stone-200" />
+            <div className="text-sm font-semibold text-lp-ink">{c.name}</div>
+            <div className="mt-1.5 h-1.5 w-24 rounded bg-lp-line" />
           </div>
           <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${c.tint}`}>{c.tag}</span>
         </div>
@@ -334,11 +331,11 @@ function ClientsVisual() {
 }
 
 const KANBAN = [
-  { title: 'To do', dot: 'bg-stone-400', bar: 'bg-stone-300', cards: [[70, 30], [55, 20]] },
+  { title: 'To do', dot: 'bg-lp-muted', bar: 'bg-lp-line', cards: [[70, 30], [55, 20]] },
   {
     title: 'Doing',
-    dot: 'bg-orange-500',
-    bar: 'bg-gradient-to-r from-orange-500 to-amber-400',
+    dot: 'bg-lp-brandLit',
+    bar: 'bg-lp-brandLit',
     cards: [[65, 60], [50, 45]],
   },
   { title: 'Done', dot: 'bg-emerald-500', bar: 'bg-emerald-400', cards: [[60, 100]] },
@@ -348,17 +345,17 @@ function KanbanVisual() {
   return (
     <div className="grid grid-cols-3 gap-2.5">
       {KANBAN.map((col) => (
-        <div key={col.title} className="rounded-xl border border-stone-200/80 bg-stone-50/70 p-2.5">
+        <div key={col.title} className="rounded-xl border border-lp-line bg-lp-tint p-2.5">
           <div className="flex items-center gap-1.5 px-1 pb-2">
             <span className={`h-1.5 w-1.5 rounded-full ${col.dot}`} />
-            <span className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+            <span className="text-[10px] font-semibold text-lp-muted">
               {col.title}
             </span>
           </div>
           <div className="space-y-2">
             {col.cards.map(([w, progress], i) => (
-              <div key={i} className="rounded-lg border border-stone-200/80 bg-white p-2">
-                <div className="h-1.5 rounded bg-stone-200" style={{ width: `${w}%` }} />
+              <div key={i} className="rounded-lg border border-lp-line bg-white p-2">
+                <div className="h-1.5 rounded bg-lp-line" style={{ width: `${w}%` }} />
                 <div className={`mt-2 h-1 rounded ${col.bar}`} style={{ width: `${progress}%` }} />
               </div>
             ))}
@@ -371,19 +368,19 @@ function KanbanVisual() {
 
 function InvoiceVisual() {
   return (
-    <div className="rounded-xl border border-stone-200/80 bg-stone-50/70 p-4">
+    <div className="rounded-xl border border-lp-line bg-lp-tint p-4">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-bold tracking-wide text-gray-600">INV-2026-042</span>
+        <span className="text-xs font-bold tracking-wide text-lp-copy">INV-2026-042</span>
         <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-600">PAID</span>
       </div>
       <div className="mt-3.5 space-y-2">
-        <div className="h-1.5 w-3/4 rounded bg-stone-200" />
-        <div className="h-1.5 w-1/2 rounded bg-stone-200" />
-        <div className="h-1.5 w-2/3 rounded bg-stone-200" />
+        <div className="h-1.5 w-3/4 rounded bg-lp-line" />
+        <div className="h-1.5 w-1/2 rounded bg-lp-line" />
+        <div className="h-1.5 w-2/3 rounded bg-lp-line" />
       </div>
-      <div className="mt-4 flex items-center justify-between border-t border-dashed border-stone-300 pt-3">
-        <span className="text-[11px] text-gray-400">Total · GST 18%</span>
-        <span className="font-display text-lg font-bold text-gray-900">₹45,000</span>
+      <div className="mt-4 flex items-center justify-between border-t border-dashed border-lp-lineStrong pt-3">
+        <span className="text-[11px] text-lp-muted">Total · GST 18%</span>
+        <span className="font-display text-lg font-semibold text-lp-heading">₹45,000</span>
       </div>
     </div>
   )
@@ -398,37 +395,37 @@ const REVIEWS = [
 function ReviewsVisual() {
   return (
     <div>
-      <div className="flex items-center justify-between rounded-xl border border-stone-200/80 bg-stone-50/70 px-3.5 py-2.5">
+      <div className="flex items-center justify-between rounded-xl border border-lp-line bg-lp-tint px-3.5 py-2.5">
         <div className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-orange-500 to-amber-500 text-xs font-bold text-white">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-lp-brandLit text-xs font-bold text-white">
             YS
           </span>
-          <span className="text-sm font-semibold text-gray-800">Your Studio</span>
+          <span className="text-sm font-semibold text-lp-ink">Your Studio</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <div className="flex gap-0.5 text-orange-400">
+          <div className="flex gap-0.5 text-lp-brandLit">
             {Array.from({ length: 5 }).map((_, i) => (
               <Star key={i} className="h-3.5 w-3.5 fill-current" />
             ))}
           </div>
-          <span className="text-xs font-bold text-gray-800">4.9</span>
+          <span className="text-xs font-bold text-lp-ink">4.9</span>
         </div>
       </div>
       <div className="mt-2.5 space-y-2">
         {REVIEWS.map((r) => (
-          <div key={r.n} className="rounded-xl border border-stone-200/80 bg-white p-2.5">
+          <div key={r.n} className="rounded-xl border border-lp-line bg-white p-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-gray-700">{r.n}</span>
+              <span className="text-[11px] font-semibold text-lp-ink">{r.n}</span>
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[9px] font-bold text-emerald-600">
                 <BadgeCheck className="h-2.5 w-2.5" /> Verified
               </span>
             </div>
-            <div className="mt-1.5 flex gap-0.5 text-orange-400">
+            <div className="mt-1.5 flex gap-0.5 text-lp-brandLit">
               {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className={`h-2.5 w-2.5 ${i < r.s ? 'fill-current' : 'text-stone-200'}`} />
+                <Star key={i} className={`h-2.5 w-2.5 ${i < r.s ? 'fill-current' : 'text-lp-line'}`} />
               ))}
             </div>
-            <div className="mt-1.5 h-1 rounded bg-stone-200" style={{ width: r.w === '5/6' ? '83%' : r.w === '4/6' ? '66%' : '60%' }} />
+            <div className="mt-1.5 h-1 rounded bg-lp-line" style={{ width: r.w === '5/6' ? '83%' : r.w === '4/6' ? '66%' : '60%' }} />
           </div>
         ))}
       </div>
@@ -463,9 +460,7 @@ const GROUPS: Group[] = [
     title: (
       <>
         Turn conversations into{' '}
-        <span className="text-gradient-brand font-serif-display text-[1.1em] font-normal italic">
-          paying clients
-        </span>
+        <Accent>paying clients</Accent>
       </>
     ),
     sub: 'From the first cold lead to a signed proposal — capture, qualify, and close without a single deal slipping through the cracks.',
@@ -479,9 +474,7 @@ const GROUPS: Group[] = [
     title: (
       <>
         Run every project like{' '}
-        <span className="text-gradient-brand font-serif-display text-[1.1em] font-normal italic">
-          clockwork
-        </span>
+        <Accent>clockwork</Accent>
       </>
     ),
     sub: 'Boards, budgets, portals, and meetings that keep the actual work — and your clients — moving on time.',
@@ -495,9 +488,7 @@ const GROUPS: Group[] = [
     title: (
       <>
         Get paid faster and see the{' '}
-        <span className="text-gradient-brand font-serif-display text-[1.1em] font-normal italic">
-          whole picture
-        </span>
+        <Accent>whole picture</Accent>
       </>
     ),
     sub: 'GST-ready invoices in a minute, verified reviews that build your reputation, and live analytics that turn your day-to-day work into decisions.',
@@ -511,9 +502,7 @@ const GROUPS: Group[] = [
     title: (
       <>
         Grow from solo into an{' '}
-        <span className="text-gradient-brand font-serif-display text-[1.1em] font-normal italic">
-          agency
-        </span>
+        <Accent>agency</Accent>
       </>
     ),
     sub: 'Bring on developers and designers, hand off work, and stay on top of who you’ve paid.',
@@ -534,8 +523,8 @@ const STATS = [
 
 function FeatureNamePill({ icon: Icon, label }: { icon: LucideIcon; label: string }) {
   return (
-    <span className="mx-1.5 inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-stone-200/80 bg-white px-4 py-2 text-sm font-medium text-gray-600 shadow-soft">
-      <Icon className="h-4 w-4 text-orange-400" />
+    <span className="mx-1.5 inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-lp-line bg-white px-5 py-2.5 text-sm font-semibold text-lp-copy shadow-lp-pill">
+      <Icon className="h-4 w-4 text-lp-brandLit" />
       {label}
     </span>
   )
@@ -548,17 +537,17 @@ function FlagshipRow({ feature }: { feature: Feature }) {
   return (
     <section id={slug(feature.title)} className="scroll-mt-28 grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
       <Reveal className={v.flip ? 'lg:order-2' : ''}>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-orange-600">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[13px] font-semibold text-lp-brand ring-1 ring-inset ring-lp-line">
           <Icon className="h-3.5 w-3.5" /> {feature.title}
         </span>
-        <h3 className="mt-5 font-display text-2xl font-extrabold tracking-tight text-gray-900 sm:text-[2rem] sm:leading-[1.15]">
+        <h3 className="mt-5 font-display text-2xl font-semibold tracking-tight text-lp-heading sm:text-[2rem] sm:leading-[1.15]">
           {feature.tagline}
         </h3>
-        <p className="mt-4 text-[15px] leading-relaxed text-gray-600 sm:text-base">{feature.benefit}</p>
+        <p className="mt-4 text-[15px] leading-relaxed text-lp-copy sm:text-base">{feature.benefit}</p>
         <ul className="mt-6 space-y-3">
           {feature.how.map((h) => (
-            <li key={h} className="flex items-start gap-3 text-[15px] text-gray-700">
-              <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-orange-100 text-orange-600">
+            <li key={h} className="flex items-start gap-3 text-[15px] text-lp-ink">
+              <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-lp-brandLit text-white">
                 <Check className="h-3 w-3" />
               </span>
               {h}
@@ -568,7 +557,7 @@ function FlagshipRow({ feature }: { feature: Feature }) {
         {DETAIL_PATHS[feature.title] && (
           <Link
             href={DETAIL_PATHS[feature.title]}
-            className="mt-6 inline-flex items-center gap-1.5 font-semibold text-orange-600 transition-colors hover:text-orange-700"
+            className="mt-6 inline-flex items-center gap-1.5 font-semibold text-lp-brand transition-colors hover:text-lp-brandDeep"
           >
             Learn more about {feature.title}
             <ArrowRight className="h-4 w-4" />
@@ -587,27 +576,27 @@ function FlagshipRow({ feature }: { feature: Feature }) {
 function LiteFeature({ feature }: { feature: Feature }) {
   const Icon = feature.icon
   return (
-    <div id={slug(feature.title)} className="scroll-mt-28 border-t border-stone-200/70 pt-6">
+    <div id={slug(feature.title)} className="scroll-mt-28 border-t border-lp-line pt-6">
       <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 text-white shadow-lg shadow-orange-500/25">
+        <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-lp-brandLit text-white shadow-[0_10px_24px_-12px_rgba(249,115,22,0.8)]">
           <Icon className="h-5 w-5" />
         </span>
-        <h4 className="font-display text-lg font-bold text-gray-900">{feature.title}</h4>
+        <h4 className="font-display text-lg font-semibold text-lp-heading">{feature.title}</h4>
       </div>
-      <p className="mt-3 text-sm font-medium text-orange-600">{feature.tagline}</p>
+      <p className="mt-3 text-sm font-medium text-lp-brand">{feature.tagline}</p>
       <ul className="mt-4 space-y-2.5">
         {feature.how.map((h) => (
-          <li key={h} className="flex items-start gap-2.5 text-sm leading-relaxed text-gray-600">
-            <Check className="mt-1 h-3.5 w-3.5 flex-none text-orange-500" />
+          <li key={h} className="flex items-start gap-2.5 text-sm leading-relaxed text-lp-copy">
+            <Check className="mt-1 h-3.5 w-3.5 flex-none text-lp-brandLit" />
             {h}
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-sm italic leading-relaxed text-gray-500">{feature.benefit}</p>
+      <p className="mt-4 text-sm italic leading-relaxed text-lp-muted">{feature.benefit}</p>
       {DETAIL_PATHS[feature.title] && (
         <Link
           href={DETAIL_PATHS[feature.title]}
-          className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-600 transition-colors hover:text-orange-700"
+          className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-lp-brand transition-colors hover:text-lp-brandDeep"
         >
           Learn more
           <ArrowRight className="h-3.5 w-3.5" />
@@ -624,25 +613,25 @@ function LiteRow({ feature }: { feature: Feature }) {
     <Reveal>
       <div
         id={slug(feature.title)}
-        className="scroll-mt-28 grid items-center gap-8 rounded-3xl border border-stone-200/70 bg-white/60 p-7 shadow-soft backdrop-blur-sm sm:p-10 lg:grid-cols-[1fr_1.2fr]"
+        className="scroll-mt-28 grid items-center gap-8 rounded-lp-card border border-lp-line bg-white p-7 shadow-lp-card sm:p-10 lg:grid-cols-[1fr_1.2fr]"
       >
         <div>
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 text-white shadow-lg shadow-orange-500/25">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-lp-brandLit text-white shadow-[0_12px_28px_-12px_rgba(249,115,22,0.8)]">
             <Icon className="h-6 w-6" />
           </span>
-          <h4 className="mt-5 font-display text-2xl font-extrabold tracking-tight text-gray-900">
+          <h4 className="mt-5 font-display text-2xl font-semibold tracking-tight text-lp-heading">
             {feature.title}
           </h4>
-          <p className="mt-2 text-[15px] font-medium text-orange-600">{feature.tagline}</p>
-          <p className="mt-4 text-[15px] leading-relaxed text-gray-600">{feature.benefit}</p>
+          <p className="mt-2 text-[15px] font-medium text-lp-brand">{feature.tagline}</p>
+          <p className="mt-4 text-[15px] leading-relaxed text-lp-copy">{feature.benefit}</p>
         </div>
         <ul className="grid gap-3 sm:grid-cols-1">
           {feature.how.map((h) => (
             <li
               key={h}
-              className="flex items-start gap-3 rounded-2xl border border-stone-200/70 bg-stone-50/60 px-4 py-3 text-[15px] text-gray-700"
+              className="flex items-start gap-3 rounded-2xl border border-lp-line bg-lp-tint px-4 py-3 text-[15px] text-lp-ink"
             >
-              <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-orange-100 text-orange-600">
+              <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-lp-brandLit text-white">
                 <Check className="h-3 w-3" />
               </span>
               {h}
@@ -657,15 +646,15 @@ function LiteRow({ feature }: { feature: Feature }) {
 function GroupHeading({ step, eyebrow, title, sub }: Pick<Group, 'step' | 'eyebrow' | 'title' | 'sub'>) {
   return (
     <Reveal className="mx-auto max-w-2xl text-center">
-      <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-orange-600">
+      <span className="inline-flex items-center justify-center gap-2 text-[13px] font-semibold text-lp-brand">
         <span className="font-display">{step}</span>
-        <span className="h-1 w-1 rounded-full bg-orange-300" />
+        <span className="h-1 w-1 rounded-full bg-lp-brandLit" />
         {eyebrow}
       </span>
-      <h2 className="mt-5 font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+      <Title size="md" className="mt-5">
         {title}
-      </h2>
-      <p className="mt-4 text-lg leading-relaxed text-gray-600">{sub}</p>
+      </Title>
+      <p className="mt-4 text-lg leading-relaxed text-lp-copy">{sub}</p>
     </Reveal>
   )
 }
@@ -693,14 +682,14 @@ export default function FeaturesPage() {
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
             href={signupUrl('feature', '/features')}
-            className="press group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gray-900 px-7 py-3.5 text-base font-semibold text-white shadow-lg transition-all hover:bg-gray-800 sm:w-auto"
+            className="press group inline-flex w-full items-center justify-center gap-2 rounded-full bg-lp-brand px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_14px_34px_-16px_rgba(194,65,12,0.7)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-lp-brandDeep sm:w-auto"
           >
             {PRIMARY_CTA}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
           <Link
             href="/how-it-works"
-            className="inline-flex w-full items-center justify-center rounded-full border border-gray-200 bg-white px-7 py-3.5 text-base font-semibold text-gray-700 transition-colors hover:bg-gray-50 sm:w-auto"
+            className="press inline-flex w-full items-center justify-center rounded-full bg-white px-7 py-3.5 text-[15px] font-semibold text-lp-heading ring-1 ring-inset ring-[rgba(194,65,12,0.14)] transition-transform duration-200 hover:-translate-y-0.5 sm:w-auto"
           >
             See how it works
           </Link>
@@ -722,26 +711,26 @@ export default function FeaturesPage() {
       </div>
 
       {/* ── Honest product-fact stat band ── */}
-      <section className="mt-16 border-y border-stone-200/70 bg-white/60 backdrop-blur-sm sm:mt-20">
+      <Band tone="tint" className="mt-16 py-4 sm:mt-20">
         <div className="mx-auto grid max-w-6xl grid-cols-2 lg:grid-cols-4">
           {STATS.map((s, i) => (
             <Reveal
               key={s.label}
               delay={i * 80}
-              className="border-stone-200/70 px-4 py-9 text-center sm:py-11 [&:nth-child(n+3)]:border-t lg:border-l lg:first:border-l-0 lg:[&:nth-child(n+3)]:border-t-0"
+              className="border-lp-line px-4 py-9 text-center sm:py-11 [&:nth-child(n+3)]:border-t lg:border-l lg:first:border-l-0 lg:[&:nth-child(n+3)]:border-t-0"
             >
-              <div className="text-gradient-brand font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
+              <div className="font-display text-4xl font-semibold tracking-[-0.02em] text-lp-brand sm:text-5xl">
                 <CountUp to={s.to} prefix={s.prefix} suffix={s.suffix} />
               </div>
-              <div className="mt-2 text-sm text-gray-500">{s.label}</div>
+              <div className="mt-2 text-sm text-lp-muted">{s.label}</div>
             </Reveal>
           ))}
         </div>
-      </section>
+      </Band>
 
       {/* ── Grouped feature sections ── */}
-      {GROUPS.map((group) => (
-        <section key={group.step} className="py-16 sm:py-24">
+      {GROUPS.map((group, gi) => (
+        <Band key={group.step} tone={gi % 2 === 0 ? 'page' : 'tint'} className="py-16 sm:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <GroupHeading step={group.step} eyebrow={group.eyebrow} title={group.title} sub={group.sub} />
 
@@ -768,7 +757,7 @@ export default function FeaturesPage() {
                 </div>
               ))}
           </div>
-        </section>
+        </Band>
       ))}
 
       {/* ── Closing note before CTA ── */}
@@ -776,7 +765,7 @@ export default function FeaturesPage() {
         <Reveal className="mx-auto max-w-2xl px-4 text-center">
           <Link
             href="/pricing"
-            className="inline-flex items-center gap-1.5 font-semibold text-orange-600 transition-colors hover:text-orange-700"
+            className="inline-flex items-center gap-1.5 font-semibold text-lp-brand transition-colors hover:text-lp-brandDeep"
           >
             See what’s included on each plan
             <ArrowUpRight className="h-4 w-4" />

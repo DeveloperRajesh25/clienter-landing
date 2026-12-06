@@ -60,28 +60,23 @@ export function DataSecurity({
   }
 
   return (
-    <section className={`px-4 sm:px-6 lg:px-8 ${className}`}>
-      <Reveal className="mx-auto max-w-6xl">
-        <div className="relative overflow-hidden rounded-[2rem] border border-stone-200/70 bg-white/60 shadow-soft-lg backdrop-blur">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-orange-200/25 blur-3xl"
-          />
-
+    <section className={`px-3 sm:px-5 ${className}`}>
+      <Reveal className="mx-auto w-full max-w-[1400px]">
+        <div className="relative overflow-hidden rounded-[1.75rem] border border-lp-line bg-lp-tint shadow-lp-panel sm:rounded-lp">
           <div className="relative z-10 grid items-center gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-10">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-orange-600">
-                <Lock className="h-3.5 w-3.5" /> Security &amp; privacy
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/70 py-1.5 pl-3 pr-4 text-[13px] font-semibold text-lp-brand ring-1 ring-inset ring-[rgba(194,65,12,0.12)]">
+                <Lock className="h-3.5 w-3.5" /> Security and privacy
               </span>
-              <h2 className="mt-4 font-display text-2xl font-extrabold tracking-tight text-gray-900">
-                Your data is <span className="text-gradient-brand">100% private</span>.
+              <h2 className="mt-4 font-display text-2xl font-semibold tracking-[-0.02em] text-lp-heading">
+                Your data is 100% private.
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-gray-500">
+              <p className="mt-2 text-sm leading-[1.6] text-lp-copy">
                 Row-level isolation, encrypted tokens, and zero data-sharing, even we can’t read
                 it.{' '}
                 <Link
                   href="/security"
-                  className="focus-ember rounded font-semibold text-orange-600 transition-colors hover:text-orange-700"
+                  className="focus-ember rounded font-semibold text-lp-brand transition-colors hover:text-lp-brandDeep"
                 >
                   See how we protect it →
                 </Link>
@@ -89,7 +84,7 @@ export function DataSecurity({
             </div>
 
             {/* Single sliding ticker of guarantees — fades at both edges. */}
-            <div className="relative min-w-0 lg:border-l lg:border-stone-200/70 lg:pl-10">
+            <div className="relative min-w-0 lg:border-l lg:border-lp-line lg:pl-10">
               <Marquee speed={30}>
                 {GUARANTEES.slice(0, -1).map((g) => (
                   <Tick key={g.label} icon={g.icon} label={g.label} />

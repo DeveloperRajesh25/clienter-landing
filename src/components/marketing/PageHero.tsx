@@ -4,8 +4,16 @@ import { ChevronRight } from 'lucide-react'
 type Crumb = { name: string; href: string }
 
 /**
- * Consistent page header for marketing sub-pages: soft branded backdrop, an
- * optional eyebrow label, breadcrumb, an H1, and a lead paragraph.
+ * Consistent page header for marketing sub-pages, on the `lp` design system.
+ *
+ * No animated blobs, no faint grid, no gradient-filled text — those were the
+ * old page's "generated landing page" tells. This is one calm, inset-feeling
+ * light header: a soft brand eyebrow, a weight-600 display H1 with an optional
+ * serif-italic editorial accent, and a lead paragraph on a single measure.
+ *
+ * The API is unchanged so the ~26 callers (and the SEO templates) keep working:
+ *  - `highlight` renders in Instrument Serif italic (same ink, never a gradient).
+ *    It may be a phrase; the serif italic reads as an editorial accent either way.
  */
 export function PageHero({
   eyebrow,
@@ -17,63 +25,67 @@ export function PageHero({
 }: {
   eyebrow?: React.ReactNode
   title: string
-  /** Trailing portion of the title rendered in the brand gradient. */
   highlight?: string
   subtitle?: string
   crumbs?: Crumb[]
   children?: React.ReactNode
 }) {
   return (
-    <section className="relative overflow-hidden pt-28 sm:pt-36">
-      <div className="absolute inset-0 -z-10 bg-grid-faint" />
-      <div className="absolute inset-x-0 top-0 -z-10 h-[420px] bg-gradient-to-b from-orange-50/80 via-amber-50/30 to-white" />
-      <div className="absolute -left-24 top-10 -z-10 h-64 w-64 animate-blob rounded-full bg-orange-300/20 blur-3xl" />
-      <div className="absolute -right-20 top-24 -z-10 h-64 w-64 animate-blob rounded-full bg-amber-300/20 blur-3xl [animation-delay:3s]" />
-
-      <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-        {crumbs && crumbs.length > 0 && (
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-6 flex items-center justify-center gap-1 text-sm text-gray-500"
-          >
-            {crumbs.map((c, i) => (
-              <span key={c.href} className="flex items-center gap-1">
-                {i > 0 && <ChevronRight className="h-3.5 w-3.5 text-gray-300" />}
-                {i === crumbs.length - 1 ? (
-                  <span className="font-medium text-gray-700">{c.name}</span>
-                ) : (
-                  <Link href={c.href} className="transition-colors hover:text-orange-600">
-                    {c.name}
-                  </Link>
-                )}
-              </span>
-            ))}
-          </nav>
-        )}
-
-        {eyebrow && (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 px-3 py-1 text-sm font-semibold text-orange-600">
-            {eyebrow}
-          </span>
-        )}
-
-        <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">
-          {title}
-          {highlight && (
-            <>
-              {' '}
-              <span className="text-gradient-brand animate-gradient-pan">{highlight}</span>
-            </>
+    <section className="px-3 pt-24 sm:px-5 sm:pt-28">
+      <div className="relative mx-auto w-full max-w-[1400px] overflow-clip rounded-[1.75rem] bg-lp-tint sm:rounded-lp">
+        <span aria-hidden className="lp-dots" />
+        <div className="relative z-[2] mx-auto max-w-3xl px-6 py-16 text-center sm:px-10 sm:py-20 lg:py-24">
+          {crumbs && crumbs.length > 0 && (
+            <nav
+              aria-label="Breadcrumb"
+              className="mb-6 flex flex-wrap items-center justify-center gap-1 text-sm text-lp-muted"
+            >
+              {crumbs.map((c, i) => (
+                <span key={c.href} className="flex items-center gap-1">
+                  {i > 0 && <ChevronRight className="h-3.5 w-3.5 text-lp-muted/60" />}
+                  {i === crumbs.length - 1 ? (
+                    <span className="font-medium text-lp-copy">{c.name}</span>
+                  ) : (
+                    <Link
+                      href={c.href}
+                      className="transition-colors hover:text-lp-brand"
+                    >
+                      {c.name}
+                    </Link>
+                  )}
+                </span>
+              ))}
+            </nav>
           )}
-        </h1>
 
-        {subtitle && (
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-gray-600">
-            {subtitle}
-          </p>
-        )}
+          {eyebrow && (
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/70 px-4 py-1.5 text-[13px] font-semibold text-lp-brand ring-1 ring-inset ring-[rgba(194,65,12,0.12)] backdrop-blur-sm">
+              {eyebrow}
+            </span>
+          )}
 
-        {children && <div className="mt-9">{children}</div>}
+          <h1
+            className={`text-balance font-display font-semibold text-lp-heading ${
+              eyebrow ? 'mt-6' : ''
+            } text-[2.125rem] leading-[1.12] tracking-[-0.024em] sm:text-lp-sm lg:text-lp-md`}
+          >
+            {title}
+            {highlight && (
+              <>
+                {' '}
+                <span className="lp-accent">{highlight}</span>
+              </>
+            )}
+          </h1>
+
+          {subtitle && (
+            <p className="mx-auto mt-6 max-w-[48ch] text-[17px] leading-[1.6] text-lp-copy sm:text-[19px]">
+              {subtitle}
+            </p>
+          )}
+
+          {children && <div className="mt-9">{children}</div>}
+        </div>
       </div>
     </section>
   )

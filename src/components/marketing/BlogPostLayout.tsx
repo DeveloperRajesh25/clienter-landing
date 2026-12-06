@@ -3,6 +3,7 @@ import { ArrowUpRight, Clock, Calendar, ArrowRight } from 'lucide-react'
 import { PageShell } from '@/components/marketing/PageShell'
 import { CtaSection } from '@/components/marketing/CtaSection'
 import { Faq } from '@/components/landing/Faq'
+import { Band, Title, Card } from '@/components/landing/lp'
 import { Reveal } from '@/components/landing/Reveal'
 import { PreferredSourceLink } from '@/components/marketing/PreferredSourceLink'
 import { JsonLd } from '@/components/marketing/JsonLd'
@@ -59,26 +60,25 @@ export function BlogPostLayout({
       />
 
       {/* Header */}
-      <header className="relative overflow-hidden pt-28 sm:pt-36">
-        <div className="absolute inset-x-0 top-0 -z-10 h-[380px] bg-gradient-to-b from-orange-50/80 via-amber-50/30 to-white" />
+      <header className="pt-28 sm:pt-36">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-gray-500">
-            <Link href="/blog" className="hover:text-orange-600">Blog</Link>
-            <span className="text-gray-300">/</span>
-            <Link href={`/blog/category/${post.categorySlug}`} className="hover:text-orange-600">{post.category}</Link>
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-lp-muted">
+            <Link href="/blog" className="hover:text-lp-brand">Blog</Link>
+            <span className="text-lp-muted/50">/</span>
+            <Link href={`/blog/category/${post.categorySlug}`} className="hover:text-lp-brand">{post.category}</Link>
           </nav>
-          <h1 className="mt-5 font-display text-3xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-4xl lg:text-5xl">
+          <Title as="h1" size="md" className="mt-5">
             {post.title}
-          </h1>
-          <p className="mt-5 text-lg leading-relaxed text-gray-600">{post.description}</p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-gray-500">
-            <span className="font-medium text-gray-700">{post.author}</span>
+          </Title>
+          <p className="mt-5 text-lg leading-relaxed text-lp-copy">{post.description}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-lp-muted">
+            <span className="font-medium text-lp-ink">{post.author}</span>
             <span className="inline-flex items-center gap-1.5">
-              <Calendar className="h-4 w-4 text-orange-500" />
+              <Calendar className="h-4 w-4 text-lp-brandLit" />
               {formatDate(post.date)}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-4 w-4 text-orange-500" />
+              <Clock className="h-4 w-4 text-lp-brandLit" />
               {minutes} min read
             </span>
           </div>
@@ -88,12 +88,12 @@ export function BlogPostLayout({
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
         {/* Table of contents */}
         {toc.length > 2 && (
-          <nav className="mb-10 rounded-2xl border border-stone-200/70 bg-white/60 p-5 shadow-soft backdrop-blur-sm">
-            <p className="font-display text-sm font-bold uppercase tracking-[0.16em] text-stone-400">On this page</p>
+          <nav className="lp-card mb-10 p-5">
+            <p className="font-display text-sm font-semibold text-lp-heading">On this page</p>
             <ul className="mt-3 space-y-2">
               {toc.map((h) => (
                 <li key={h.id}>
-                  <a href={`#${h.id}`} className="text-[15px] text-gray-600 transition-colors hover:text-orange-600">
+                  <a href={`#${h.id}`} className="text-[15px] text-lp-copy transition-colors hover:text-lp-brand">
                     {h.text}
                   </a>
                 </li>
@@ -103,7 +103,7 @@ export function BlogPostLayout({
         )}
 
         {/* Intro */}
-        <p className="text-xl font-medium leading-relaxed text-gray-800">{post.intro}</p>
+        <p className="text-xl font-medium leading-relaxed text-lp-ink">{post.intro}</p>
 
         {/* Body */}
         <div className="mt-8">
@@ -111,36 +111,34 @@ export function BlogPostLayout({
         </div>
 
         {/* Inline CTA */}
-        <div className="my-12 rounded-3xl border border-orange-200 bg-gradient-to-br from-orange-50 to-amber-50 p-7 text-center">
-          <h2 className="font-display text-xl font-extrabold text-gray-900">Run your freelance business in one place</h2>
-          <p className="mx-auto mt-2 max-w-md text-[15px] text-gray-600">
+        <div className="my-12 rounded-lp-card border border-lp-line bg-lp-tint p-7 text-center">
+          <h2 className="font-display text-xl font-semibold text-lp-heading">Run your freelance business in one place</h2>
+          <p className="mx-auto mt-2 max-w-md text-[15px] text-lp-copy">
             Clienter brings clients, projects, invoices, and payments together — free to start.
           </p>
           <Link
             href="/pricing"
-            className="press mt-5 inline-flex items-center gap-2 rounded-full bg-gray-900 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-gray-800"
+            className="press mt-5 inline-flex items-center gap-2 rounded-full bg-lp-brand px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-lp-brandDeep"
           >
             See pricing <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
         {/* Author box */}
-        <div className="flex items-center gap-4 rounded-2xl border border-stone-200/70 bg-white/60 p-5">
-          <div className="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-amber-500 font-display text-lg font-bold text-white">
+        <div className="lp-card flex items-center gap-4 p-5">
+          <div className="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-lp-brandLit font-display text-lg font-semibold text-white">
             {post.author.charAt(0)}
           </div>
           <div>
-            <p className="font-display font-bold text-gray-900">{post.author}</p>
-            <p className="text-sm text-gray-500">{FOUNDER.role}</p>
+            <p className="font-display font-semibold text-lp-heading">{post.author}</p>
+            <p className="text-sm text-lp-muted">{FOUNDER.role}</p>
           </div>
         </div>
 
         {/* FAQ */}
         {post.faqs.length > 0 && (
           <section className="mt-14">
-            <h2 className="font-display text-2xl font-extrabold tracking-tight text-gray-900">
-              Frequently asked questions
-            </h2>
+            <Title size="md">Frequently asked questions</Title>
             <div className="mt-6">
               <Faq items={post.faqs} />
             </div>
@@ -148,9 +146,9 @@ export function BlogPostLayout({
         )}
 
         {/* Google Preferred Sources — after the reader has finished the article. */}
-        <aside className="mt-14 flex flex-col gap-3 rounded-2xl border border-stone-200/70 bg-white/60 p-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-gray-600">
-            <span className="font-semibold text-gray-900">Found this useful?</span> Pick Clienter as a
+        <aside className="lp-card mt-14 flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-lp-copy">
+            <span className="font-semibold text-lp-heading">Found this useful?</span> Pick Clienter as a
             preferred source and Google shows you more of our guides in Top Stories.
           </p>
           <PreferredSourceLink className="shrink-0 self-start sm:self-auto" />
@@ -159,16 +157,14 @@ export function BlogPostLayout({
         {/* Related links */}
         {post.related.length > 0 && (
           <section className="mt-14">
-            <h2 className="font-display text-sm font-bold uppercase tracking-[0.16em] text-stone-400">Related in Clienter</h2>
+            <h2 className="font-display text-sm font-semibold text-lp-heading">Related in Clienter</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
               {post.related.map((r) => (
-                <Link
-                  key={r.href}
-                  href={r.href}
-                  className="group rounded-xl border border-stone-200/70 bg-white/60 p-4 transition-all hover:-translate-y-0.5 hover:border-orange-200"
-                >
-                  <span className="font-display text-sm font-bold text-gray-900 group-hover:text-orange-600">{r.label}</span>
-                  <span className="mt-1 block text-xs text-gray-500">{r.desc}</span>
+                <Link key={r.href} href={r.href} className="group block h-full">
+                  <Card className="h-full p-4" dots={false}>
+                    <span className="font-display text-sm font-semibold text-lp-heading group-hover:text-lp-brand">{r.label}</span>
+                    <span className="mt-1 block text-xs text-lp-copy">{r.desc}</span>
+                  </Card>
                 </Link>
               ))}
             </div>
@@ -178,31 +174,30 @@ export function BlogPostLayout({
 
       {/* Related posts */}
       {related.length > 0 && (
-        <section className="pb-16 sm:pb-24">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <Band tone="tint" className="py-16 sm:py-24">
+          <div className="px-6 sm:px-10 lg:px-16">
             <Reveal className="mx-auto max-w-2xl text-center">
-              <h2 className="font-display text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">
-                Keep reading
-              </h2>
+              <Title size="md">Keep reading</Title>
             </Reveal>
             <div className="mt-10 grid gap-4 sm:grid-cols-3">
               {related.map((p, i) => (
                 <Reveal key={p.slug} delay={i * 70}>
-                  <Link
-                    href={`/blog/${p.slug}`}
-                    className="group flex h-full flex-col rounded-2xl border border-stone-200/70 bg-white/60 p-5 shadow-soft backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-soft-lg"
-                  >
-                    <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-orange-500">{p.category}</span>
-                    <span className="mt-2 flex items-start justify-between gap-2">
-                      <span className="font-display text-base font-bold leading-snug text-gray-900">{p.title}</span>
-                      <ArrowUpRight className="h-4 w-4 flex-none text-gray-300 transition-colors group-hover:text-orange-500" />
-                    </span>
+                  <Link href={`/blog/${p.slug}`} className="group block h-full">
+                    <Card className="h-full p-5">
+                      <span className="inline-flex w-fit items-center rounded-full bg-lp-tint px-2.5 py-0.5 text-[11px] font-semibold text-lp-brand ring-1 ring-inset ring-[rgba(194,65,12,0.12)]">
+                        {p.category}
+                      </span>
+                      <span className="mt-3 flex items-start justify-between gap-2">
+                        <span className="font-display text-base font-semibold leading-snug text-lp-heading">{p.title}</span>
+                        <ArrowUpRight className="h-4 w-4 flex-none text-lp-muted/60 transition-colors group-hover:text-lp-brand" />
+                      </span>
+                    </Card>
                   </Link>
                 </Reveal>
               ))}
             </div>
           </div>
-        </section>
+        </Band>
       )}
 
       <CtaSection

@@ -5,6 +5,7 @@ import { PageShell } from '@/components/marketing/PageShell'
 import { PageHero } from '@/components/marketing/PageHero'
 import { CtaSection } from '@/components/marketing/CtaSection'
 import { HeroPreview } from '@/components/landing/HeroPreview'
+import { Band, Card } from '@/components/landing/lp'
 import { Reveal } from '@/components/landing/Reveal'
 import { JsonLd } from '@/components/marketing/JsonLd'
 import { pageMetadata } from '@/lib/site'
@@ -67,41 +68,43 @@ export default function DemoPage() {
         <HeroPreview />
       </Reveal>
 
-      <div className="mx-auto mt-20 max-w-5xl px-4 pb-8 sm:px-6 lg:px-8">
-        <div className="grid gap-5 sm:grid-cols-2">
-          {TOUR.map((t, i) => {
-            const Icon = t.icon
-            return (
-              <Reveal key={t.title} delay={(i % 2) * 100}>
-                <div className="h-full rounded-2xl border border-gray-200 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl hover:shadow-orange-500/5">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 text-white shadow-lg shadow-orange-500/20">
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <h2 className="mt-5 font-display text-lg font-bold text-gray-900">{t.title}</h2>
-                  <p className="mt-2 leading-relaxed text-gray-600">{t.desc}</p>
-                </div>
-              </Reveal>
-            )
-          })}
-        </div>
+      <Band tone="page" className="mt-20 pb-8">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-5 sm:grid-cols-2">
+            {TOUR.map((t, i) => {
+              const Icon = t.icon
+              return (
+                <Reveal key={t.title} delay={(i % 2) * 100}>
+                  <Card className="h-full p-7">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-lp-brandLit text-white">
+                      <Icon className="h-6 w-6" />
+                    </div>
+                    <h2 className="mt-5 font-display text-lg font-semibold text-lp-heading">{t.title}</h2>
+                    <p className="mt-2 leading-relaxed text-lp-copy">{t.desc}</p>
+                  </Card>
+                </Reveal>
+              )
+            })}
+          </div>
 
-        <div className="mt-14 text-center">
-          <Link
-            href={signupUrl('demo', '/demo')}
-            className="press group inline-flex items-center justify-center gap-2 rounded-full bg-gray-900 px-8 py-4 text-base font-semibold text-white shadow-lg transition-all hover:bg-gray-800"
-          >
-            Try it yourself — start free
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-          <p className="mt-3 text-sm text-gray-500">
-            Prefer a personal walkthrough?{' '}
-            <Link href="/contact" className="font-medium text-orange-600 hover:text-orange-700">
-              Request a live demo
+          <div className="mt-14 text-center">
+            <Link
+              href={signupUrl('demo', '/demo')}
+              className="press group inline-flex items-center justify-center gap-2 rounded-full bg-lp-brand px-8 py-4 text-base font-semibold text-white shadow-[0_14px_34px_-16px_rgba(194,65,12,0.7)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-lp-brandDeep"
+            >
+              Try it yourself — start free
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
-            .
-          </p>
+            <p className="mt-3 text-sm text-lp-muted">
+              Prefer a personal walkthrough?{' '}
+              <Link href="/contact" className="font-medium text-lp-brand hover:text-lp-brandDeep">
+                Request a live demo
+              </Link>
+              .
+            </p>
+          </div>
         </div>
-      </div>
+      </Band>
 
       <CtaSection medium="demo" campaign="/demo" />
     </PageShell>

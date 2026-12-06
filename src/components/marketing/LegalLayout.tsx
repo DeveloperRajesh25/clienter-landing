@@ -29,14 +29,20 @@ export function LegalLayout({
         ])}
       />
 
-      <section className="relative overflow-hidden pt-28 sm:pt-36">
-        <div className="absolute inset-x-0 top-0 -z-10 h-64 bg-gradient-to-b from-orange-50/70 to-white" />
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <h1 className="font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl">
-            {title}
-          </h1>
-          <p className="mt-3 text-sm text-gray-500">Last updated: {updated}</p>
-          {intro && <p className="mt-6 text-lg leading-relaxed text-gray-600">{intro}</p>}
+      <section className="px-3 pt-24 sm:px-5 sm:pt-28">
+        <div className="relative mx-auto w-full max-w-[1400px] overflow-clip rounded-[1.75rem] bg-lp-tint sm:rounded-lp">
+          <span aria-hidden className="lp-dots" />
+          <div className="relative z-[2] mx-auto max-w-3xl px-6 py-14 sm:px-10 sm:py-16">
+            <h1 className="font-display text-[2.125rem] font-semibold leading-[1.12] tracking-[-0.024em] text-lp-heading sm:text-lp-sm">
+              {title}
+            </h1>
+            <p className="mt-3 text-sm text-lp-muted">Last updated: {updated}</p>
+            {intro && (
+              <p className="mt-6 max-w-[60ch] text-[17px] leading-[1.6] text-lp-copy sm:text-[19px]">
+                {intro}
+              </p>
+            )}
+          </div>
         </div>
       </section>
 

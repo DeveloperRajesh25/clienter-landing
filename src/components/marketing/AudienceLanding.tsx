@@ -4,6 +4,7 @@ import { PageShell } from '@/components/marketing/PageShell'
 import { PageHero } from '@/components/marketing/PageHero'
 import { CtaSection } from '@/components/marketing/CtaSection'
 import { DataSecurity } from '@/components/marketing/DataSecurity'
+import { Band, Title, Lede, Card } from '@/components/landing/lp'
 import { Faq } from '@/components/landing/Faq'
 import { Reveal } from '@/components/landing/Reveal'
 import { JsonLd } from '@/components/marketing/JsonLd'
@@ -73,23 +74,23 @@ export function AudienceLanding({ config }: { config: AudiencePageConfig }) {
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a
             href={signupUrl('use-case', path)}
-            className="press group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gray-900 px-7 py-3.5 text-base font-semibold text-white shadow-lg transition-all hover:bg-gray-800 sm:w-auto"
+            className="press group inline-flex w-full items-center justify-center gap-2 rounded-full bg-lp-brand px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_14px_34px_-16px_rgba(194,65,12,0.7)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-lp-brandDeep sm:w-auto"
           >
             {PRIMARY_CTA}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </a>
           <Link
             href="/pricing"
-            className="inline-flex w-full items-center justify-center rounded-full border border-gray-200 bg-white px-7 py-3.5 text-base font-semibold text-gray-700 transition-colors hover:bg-gray-50 sm:w-auto"
+            className="press inline-flex w-full items-center justify-center rounded-full bg-white px-7 py-3.5 text-[15px] font-semibold text-lp-heading ring-1 ring-inset ring-[rgba(194,65,12,0.14)] transition-transform duration-200 hover:-translate-y-0.5 sm:w-auto"
           >
             See pricing
           </Link>
         </div>
 
-        <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-sm text-gray-500">
+        <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-sm text-lp-muted">
           {TRUST.map(({ icon: Icon, label }) => (
             <li key={label} className="inline-flex items-center gap-1.5">
-              <Icon className="h-4 w-4 text-orange-500" />
+              <Icon className="h-4 w-4 text-lp-brandLit" />
               {label}
             </li>
           ))}
@@ -97,133 +98,125 @@ export function AudienceLanding({ config }: { config: AudiencePageConfig }) {
       </PageHero>
 
       {/* ── Intro ── */}
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <Band tone="page" className="py-16 sm:py-24">
+        <div className="mx-auto max-w-3xl">
           <Reveal>
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-              {intro.heading}
-            </h2>
+            <Title size="md">{intro.heading}</Title>
             <div className="mt-6 space-y-5">
               {intro.body.map((p, i) => (
-                <p key={i} className="text-lg leading-relaxed text-gray-600">
+                <p key={i} className="text-[17px] leading-[1.7] text-lp-copy sm:text-[19px]">
                   {p}
                 </p>
               ))}
             </div>
           </Reveal>
         </div>
-      </section>
+      </Band>
 
       {/* ── Pain points ── */}
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <Band tone="tint" className="py-16 sm:py-24">
+        <div className="px-6 sm:px-10 lg:px-16">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-              {pains.heading}
-            </h2>
-            <p className="mt-4 text-lg text-gray-600">{pains.sub}</p>
+            <Title size="md">{pains.heading}</Title>
+            <Lede className="mx-auto mt-4">{pains.sub}</Lede>
           </Reveal>
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {pains.items.map(({ title, desc }, i) => (
               <Reveal key={title} delay={i * 70}>
-                <div className="h-full rounded-2xl border border-stone-200/70 bg-white/60 p-6 shadow-soft backdrop-blur-sm">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-stone-100 text-stone-400">
+                <Card className="h-full p-6">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-lp-tint text-lp-muted">
                     <X className="h-4 w-4" />
                   </span>
-                  <h3 className="mt-4 font-display text-base font-bold text-gray-900">{title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-gray-600">{desc}</p>
-                </div>
+                  <h3 className="mt-4 font-display text-base font-semibold text-lp-heading">{title}</h3>
+                  <p className="mt-1.5 text-sm leading-[1.6] text-lp-copy">{desc}</p>
+                </Card>
               </Reveal>
             ))}
           </div>
         </div>
-      </section>
+      </Band>
 
       {/* ── Workflow steps ── */}
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <Band tone="page" className="py-16 sm:py-24">
+        <div className="mx-auto max-w-3xl">
           <Reveal className="text-center">
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-              {workflow.heading}
-            </h2>
-            <p className="mt-4 text-lg text-gray-600">{workflow.sub}</p>
+            <Title size="md">{workflow.heading}</Title>
+            <Lede className="mx-auto mt-4">{workflow.sub}</Lede>
           </Reveal>
           <ol className="mt-12 space-y-6">
             {workflow.steps.map(({ title, desc }, i) => (
               <Reveal key={title} delay={i * 60}>
-                <li className="flex gap-5 rounded-2xl border border-stone-200/70 bg-white/60 p-6 shadow-soft backdrop-blur-sm">
-                  <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 font-display text-lg font-bold text-white shadow-lg shadow-orange-500/25">
-                    {i + 1}
-                  </span>
-                  <div>
-                    <h3 className="font-display text-lg font-bold text-gray-900">{title}</h3>
-                    <p className="mt-1 leading-relaxed text-gray-600">{desc}</p>
+                <Card className="p-6">
+                  <div className="flex gap-5">
+                    <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-lp-brandLit font-display text-lg font-semibold text-white shadow-[0_10px_24px_-12px_rgba(249,115,22,0.8)]">
+                      {i + 1}
+                    </span>
+                    <div>
+                      <h3 className="font-display text-lg font-semibold text-lp-heading">{title}</h3>
+                      <p className="mt-1 leading-[1.6] text-lp-copy">{desc}</p>
+                    </div>
                   </div>
-                </li>
+                </Card>
               </Reveal>
             ))}
           </ol>
         </div>
-      </section>
+      </Band>
 
       {/* ── Feature map ── */}
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <Band tone="tint" className="py-16 sm:py-24">
+        <div className="px-6 sm:px-10 lg:px-16">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-              {features.heading}
-            </h2>
-            <p className="mt-4 text-lg text-gray-600">{features.sub}</p>
+            <Title size="md">{features.heading}</Title>
+            <Lede className="mx-auto mt-4">{features.sub}</Lede>
           </Reveal>
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {features.items.map(({ icon: Icon, title, desc }, i) => (
               <Reveal key={title} delay={i * 70}>
-                <div className="h-full rounded-2xl border border-stone-200/70 bg-white/60 p-6 shadow-soft backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:shadow-soft-lg">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+                <Card className="h-full p-6">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-lp-tint text-lp-brand">
                     <Icon className="h-5 w-5" />
                   </span>
-                  <h3 className="mt-4 font-display text-base font-bold text-gray-900">{title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-gray-600">{desc}</p>
-                </div>
+                  <h3 className="mt-4 font-display text-base font-semibold text-lp-heading">{title}</h3>
+                  <p className="mt-1.5 text-sm leading-[1.6] text-lp-copy">{desc}</p>
+                </Card>
               </Reveal>
             ))}
           </div>
         </div>
-      </section>
+      </Band>
 
       {/* ── Compare ledger ── */}
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <Band tone="page" className="py-16 sm:py-24">
+        <div className="mx-auto max-w-5xl">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-              {compare.heading}
-            </h2>
-            <p className="mt-4 text-lg text-gray-600">{compare.sub}</p>
+            <Title size="md">{compare.heading}</Title>
+            <Lede className="mx-auto mt-4">{compare.sub}</Lede>
           </Reveal>
           <Reveal className="mt-14">
-            <div className="overflow-hidden rounded-3xl border border-stone-200/70 bg-white/60 shadow-soft-lg backdrop-blur-sm">
+            <div className="overflow-hidden rounded-lp-card border border-lp-line bg-white shadow-lp-card">
               <div className="grid grid-cols-2 text-sm font-semibold">
-                <div className="flex items-center gap-2 px-5 py-4 text-gray-400 sm:px-8">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-stone-100 text-gray-400">
+                <div className="flex items-center gap-2 px-5 py-4 text-lp-muted sm:px-8">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-lp-tint text-lp-muted">
                     <X className="h-3.5 w-3.5" />
                   </span>
                   The old way
                 </div>
-                <div className="flex items-center gap-2 bg-gradient-to-r from-orange-50/60 to-amber-50/40 px-5 py-4 text-orange-600 sm:px-8">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-orange-100 text-orange-600">
+                <div className="flex items-center gap-2 bg-lp-tint px-5 py-4 text-lp-brand sm:px-8">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-lp-brandLit text-white">
                     <Sparkles className="h-3.5 w-3.5" />
                   </span>
                   With Clienter
                 </div>
               </div>
               {compare.old.map((oldItem, i) => (
-                <div key={oldItem} className="group grid grid-cols-2 border-t border-stone-200/70 text-[15px]">
-                  <div className="flex items-start gap-3 px-5 py-4 text-gray-500 sm:px-8">
-                    <X className="mt-0.5 h-4 w-4 flex-none text-stone-300" />
+                <div key={oldItem} className="group grid grid-cols-2 border-t border-lp-line text-[15px]">
+                  <div className="flex items-start gap-3 px-5 py-4 text-lp-copy sm:px-8">
+                    <X className="mt-0.5 h-4 w-4 flex-none text-lp-muted/60" />
                     <span>{oldItem}</span>
                   </div>
-                  <div className="flex items-start gap-3 bg-gradient-to-r from-orange-50/60 to-amber-50/40 px-5 py-4 text-gray-800 transition-colors group-hover:from-orange-100/70 sm:px-8">
-                    <Check className="mt-0.5 h-4 w-4 flex-none text-orange-500" />
+                  <div className="flex items-start gap-3 bg-lp-tint px-5 py-4 text-lp-ink sm:px-8">
+                    <Check className="mt-0.5 h-4 w-4 flex-none text-lp-brandLit" />
                     <span className="font-medium">{compare.calm[i]}</span>
                   </div>
                 </div>
@@ -231,74 +224,67 @@ export function AudienceLanding({ config }: { config: AudiencePageConfig }) {
             </div>
           </Reveal>
         </div>
-      </section>
+      </Band>
 
       {/* ── Pricing note ── */}
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <Band tone="tint" className="py-16 sm:py-24">
+        <div className="mx-auto max-w-3xl px-6 sm:px-10 lg:px-16">
           <Reveal>
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-              {pricing.heading}
-            </h2>
+            <Title size="md">{pricing.heading}</Title>
             <div className="mt-6 space-y-5">
               {pricing.body.map((p, i) => (
-                <p key={i} className="text-lg leading-relaxed text-gray-600">
+                <p key={i} className="text-[17px] leading-[1.7] text-lp-copy sm:text-[19px]">
                   {p}
                 </p>
               ))}
             </div>
             <Link
               href="/pricing"
-              className="mt-8 inline-flex items-center gap-1.5 font-semibold text-orange-600 hover:text-orange-700"
+              className="mt-8 inline-flex items-center gap-1.5 font-semibold text-lp-brand hover:text-lp-brandDeep"
             >
               See full pricing
               <ArrowRight className="h-4 w-4" />
             </Link>
           </Reveal>
         </div>
-      </section>
+      </Band>
 
       {/* ── Data privacy ── */}
       <DataSecurity className="pb-4" />
 
       {/* ── Related pages ── */}
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="font-display text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">
-              Keep exploring
-            </h2>
-          </Reveal>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {related.map(({ href, label, desc }, i) => (
-              <Reveal key={href} delay={i * 70}>
-                <Link
-                  href={href}
-                  className="group flex h-full flex-col rounded-2xl border border-stone-200/70 bg-white/60 p-5 shadow-soft backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-soft-lg"
-                >
+      <Band tone="page" className="py-16 sm:py-24">
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <Title size="sm">Keep exploring</Title>
+        </Reveal>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {related.map(({ href, label, desc }, i) => (
+            <Reveal key={href} delay={i * 70}>
+              <Link href={href} className="group block h-full">
+                <Card className="h-full p-5" dots={false}>
                   <span className="flex items-center justify-between">
-                    <span className="font-display text-base font-bold text-gray-900">{label}</span>
-                    <ArrowUpRight className="h-4 w-4 text-gray-300 transition-colors group-hover:text-orange-500" />
+                    <span className="font-display text-base font-semibold text-lp-heading">{label}</span>
+                    <ArrowUpRight className="h-4 w-4 text-lp-muted/60 transition-colors group-hover:text-lp-brand" />
                   </span>
-                  <span className="mt-2 text-sm leading-relaxed text-gray-500">{desc}</span>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
+                  <span className="mt-2 text-sm leading-[1.6] text-lp-copy">{desc}</span>
+                </Card>
+              </Link>
+            </Reveal>
+          ))}
         </div>
-      </section>
+      </Band>
 
       {/* ── FAQ ── */}
-      <section className="mx-auto max-w-3xl px-4 pb-16 sm:px-6 sm:pb-24 lg:px-8">
+      <Band tone="page" className="mx-auto max-w-3xl pb-16 sm:pb-24">
         <Reveal>
-          <h2 className="text-center font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+          <Title size="md" className="text-center">
             {faqHeading}
-          </h2>
+          </Title>
         </Reveal>
         <div className="mt-10">
-          <Faq items={faqs} />
+          <Faq items={faqs} variant="cards" />
         </div>
-      </section>
+      </Band>
 
       <CtaSection title={ctaTitle} subtitle={ctaSubtitle} medium="use-case" campaign={path} />
     </PageShell>

@@ -3,9 +3,9 @@ import Link from 'next/link'
 import { Check, X, CreditCard, CalendarX, Download, FileText, type LucideIcon } from 'lucide-react'
 import { PageShell } from '@/components/marketing/PageShell'
 import { PageHero } from '@/components/marketing/PageHero'
+import { Band, Title } from '@/components/landing/lp'
 import { Faq } from '@/components/landing/Faq'
 import { Reveal } from '@/components/landing/Reveal'
-import { GlowCard } from '@/components/landing/GlowCard'
 import { CountUp } from '@/components/landing/CountUp'
 import { JsonLd } from '@/components/marketing/JsonLd'
 import { DataSecurity } from '@/components/marketing/DataSecurity'
@@ -346,66 +346,66 @@ const PRICING_FAQS = [
   },
 ]
 
-/** One plan's inner content — shared by the conic-border (popular) and GlowCard shells. */
+/** One plan's inner content — shared by the popular (ring) and standard lp panel shells. */
 function PlanCard({ plan }: { plan: Plan }) {
   const price = PLAN_PRICE_BY_NAME[plan.name]
   return (
     <div className="flex h-full flex-col p-7 sm:p-8">
       <div className="flex items-center justify-between">
-        <h2 className="font-display text-lg font-bold text-gray-900">{plan.name}</h2>
+        <h2 className="font-display text-lg font-semibold text-lp-heading">{plan.name}</h2>
         {plan.popular && (
-          <span className="rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm">
+          <span className="rounded-full bg-lp-brandLit px-3 py-1 text-[11px] font-semibold text-white shadow-lp-pill">
             Most popular
           </span>
         )}
       </div>
-      <p className="mt-1 text-sm text-gray-500">{plan.tagline}</p>
+      <p className="mt-1 text-sm text-lp-muted">{plan.tagline}</p>
       {/* USD leads because most of the audience is outside India, and the real
           INR price sits directly beneath it. Both are in the HTML, so both are
           indexable and neither needs JavaScript to appear. */}
       <div className="mt-6 flex items-baseline gap-2">
-        <span className="font-display text-5xl font-extrabold tracking-tight text-gray-900">
+        <span className="font-display text-5xl font-semibold tracking-[-0.03em] text-lp-heading">
           <PriceAmount price={price} />
         </span>
-        <span className="text-gray-500">/month</span>
+        <span className="text-lp-muted">/month</span>
       </div>
-      <p className="mt-2 text-[13px] font-medium text-gray-500">
+      <p className="mt-2 text-[13px] font-medium text-lp-copy">
         <PriceNote price={price} freeText="Free forever — no credit card" />
       </p>
 
-      <p className="mt-4 text-[13px] leading-relaxed text-gray-500">{plan.bestFor}</p>
+      <p className="mt-4 text-[13px] leading-relaxed text-lp-copy">{plan.bestFor}</p>
 
       {/* The numbers first, as a grid — what you can actually add, at a glance. */}
-      <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-stone-200/70 py-5">
+      <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-lp-line py-5">
         {plan.limits.map((limit) => (
           <div key={limit.label}>
-            <p className="font-display text-[15px] font-bold leading-tight tabular-nums text-gray-900">
+            <p className="font-display text-[15px] font-semibold leading-tight tabular-nums text-lp-heading">
               {limit.value}
             </p>
-            <p className="text-xs text-gray-500">{limit.label}</p>
+            <p className="text-xs text-lp-muted">{limit.label}</p>
           </div>
         ))}
       </div>
 
-      <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.14em] text-stone-400">
+      <p className="mt-6 text-[13px] font-semibold text-lp-brand">
         {plan.featuresHeading}
       </p>
       <ul className="mt-3.5 flex-1 space-y-3">
         {plan.features.map((feat) => (
           <li key={feat} className="flex items-start gap-3 text-[15px]">
-            <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-orange-50 text-orange-600">
+            <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-lp-tint text-lp-brand">
               <Check className="h-3.5 w-3.5" />
             </span>
-            <span className="text-gray-600">{feat}</span>
+            <span className="text-lp-copy">{feat}</span>
           </li>
         ))}
       </ul>
       <Link
         href={signupUrl('pricing', `pricing-${plan.name.toLowerCase()}`)}
-        className={`press mt-8 inline-flex w-full items-center justify-center rounded-full px-5 py-3.5 text-sm font-semibold transition-all ${
+        className={`press mt-8 inline-flex w-full items-center justify-center rounded-full px-5 py-3.5 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 ${
           plan.popular
-            ? 'bg-gradient-to-b from-orange-500 to-orange-600 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_10px_28px_-10px_rgba(249,115,22,0.8)] hover:brightness-105'
-            : 'bg-gray-900 text-white hover:bg-gray-800'
+            ? 'bg-lp-brand text-white shadow-[0_14px_34px_-16px_rgba(194,65,12,0.7)] hover:bg-lp-brandDeep'
+            : 'bg-lp-heading text-white hover:bg-lp-ink'
         }`}
       >
         {plan.cta}
@@ -417,12 +417,12 @@ function PlanCard({ plan }: { plan: Plan }) {
 function Cell({ value }: { value: string | boolean }) {
   if (value === true)
     return (
-      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-orange-50 text-orange-600">
+      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-lp-tint text-lp-brand">
         <Check className="h-3.5 w-3.5" />
       </span>
     )
-  if (value === false) return <X className="mx-auto h-4 w-4 text-gray-300" />
-  return <span className="text-sm font-medium text-gray-700">{value}</span>
+  if (value === false) return <X className="mx-auto h-4 w-4 text-lp-muted/50" />
+  return <span className="text-sm font-medium text-lp-ink">{value}</span>
 }
 
 export default function PricingPage() {
@@ -451,7 +451,8 @@ export default function PricingPage() {
 
       {/* Plan cards */}
       <BillingRegionProvider>
-      <section className="mx-auto mt-14 max-w-6xl px-4 sm:mt-16 sm:px-6 lg:px-8">
+      <Band tone="page" className="mt-14 sm:mt-16">
+      <div className="mx-auto max-w-6xl">
         <div className="mb-10 flex justify-center">
           <RegionToggle />
         </div>
@@ -459,22 +460,13 @@ export default function PricingPage() {
           {PLANS.map((plan, i) => (
             <Reveal key={plan.name} delay={i * 100} className="h-full">
               {plan.popular ? (
-                // Animated conic border: the spinning highlight sweeps the 1px
-                // ring exposed by p-px; the faint orange base keeps the ring
-                // visible where the sweep isn't. Matches the homepage pricing.
-                <div className="relative h-full overflow-hidden rounded-3xl bg-orange-300/50 p-px shadow-[0_24px_60px_-24px_rgba(249,115,22,0.5)] lg:-translate-y-3">
-                  <div
-                    aria-hidden
-                    className="absolute inset-[-100%] animate-[spin_7s_linear_infinite] [background:conic-gradient(from_0deg,transparent_0deg,transparent_240deg,rgba(251,146,60,0.9)_300deg,rgba(249,115,22,1)_330deg,transparent_360deg)]"
-                  />
-                  <div className="relative h-full rounded-[calc(1.5rem-1px)] bg-gradient-to-b from-orange-50/70 to-white">
-                    <PlanCard plan={plan} />
-                  </div>
+                <div className="relative h-full overflow-hidden rounded-lp-card border-2 border-lp-brand bg-white shadow-lp-raise lg:-translate-y-3">
+                  <PlanCard plan={plan} />
                 </div>
               ) : (
-                <GlowCard className="rounded-3xl">
+                <div className="relative h-full overflow-hidden rounded-lp-card border border-lp-line bg-white shadow-lp-card">
                   <PlanCard plan={plan} />
-                </GlowCard>
+                </div>
               )}
             </Reveal>
           ))}
@@ -483,22 +475,22 @@ export default function PricingPage() {
             line that used to sit here is gone along with the struck reference
             prices: a permanently-displayed limited-time offer is a false
             urgency claim, and nothing substantiates a former ₹499/₹1,999. */}
-        <p className="mt-8 text-center text-sm text-gray-600">
-          Billed monthly, cancel anytime. <strong className="font-semibold text-gray-800">Outside
-          India</strong> you pay in USD through PayPal; <strong className="font-semibold text-gray-800">in
+        <p className="mt-8 text-center text-sm text-lp-copy">
+          Billed monthly, cancel anytime. <strong className="font-semibold text-lp-ink">Outside
+          India</strong> you pay in USD through PayPal; <strong className="font-semibold text-lp-ink">in
           India</strong> you pay in INR through Razorpay (UPI, cards, net banking, wallets). Your
           billing region is set the first time you check out.
         </p>
-        <p className="mt-2 text-center text-sm text-gray-500">
+        <p className="mt-2 text-center text-sm text-lp-muted">
           Start on the Free plan — upgrade whenever you outgrow it, no card required.
         </p>
-        <p className="mt-2 text-center text-xs text-gray-400">
+        <p className="mt-2 text-center text-xs text-lp-muted">
           By signing up you agree to our{' '}
-          <Link href="/terms" className="font-semibold text-gray-500 hover:text-orange-600">
+          <Link href="/terms" className="font-semibold text-lp-copy hover:text-lp-brand">
             Terms
           </Link>{' '}
           and{' '}
-          <Link href="/privacy" className="font-semibold text-gray-500 hover:text-orange-600">
+          <Link href="/privacy" className="font-semibold text-lp-copy hover:text-lp-brand">
             Privacy Notice
           </Link>
           .
@@ -510,26 +502,27 @@ export default function PricingPage() {
             {GUARANTEES.map(({ icon: Icon, label }) => (
               <li
                 key={label}
-                className="inline-flex items-center gap-2 rounded-full border border-stone-200/80 bg-white/70 px-4 py-2 text-sm font-medium text-gray-700 shadow-soft backdrop-blur"
+                className="inline-flex items-center gap-2 rounded-full border border-lp-line bg-white px-4 py-2 text-sm font-medium text-lp-copy shadow-lp-pill"
               >
-                <Icon className="h-4 w-4 text-orange-500" />
+                <Icon className="h-4 w-4 text-lp-brandLit" />
                 {label}
               </li>
             ))}
           </ul>
         </Reveal>
-      </section>
+      </div>
+      </Band>
       </BillingRegionProvider>
 
       {/* What every plan includes — the point most pricing pages bury. */}
-      <section id="included" className="scroll-mt-24 mx-auto mt-16 max-w-5xl px-4 sm:mt-20 sm:px-6 lg:px-8">
-        <Reveal>
-          <div className="overflow-hidden rounded-3xl border border-stone-200/70 bg-white/70 shadow-soft-lg backdrop-blur">
-            <div className="border-b border-stone-200/70 bg-[#FFFBF7] px-6 py-5 text-center sm:px-8">
-              <h2 className="font-display text-xl font-bold tracking-tight text-gray-900 sm:text-2xl">
+      <Band tone="page" id="included" className="mt-16 sm:mt-20">
+        <Reveal className="mx-auto max-w-5xl">
+          <div className="overflow-hidden rounded-lp-card border border-lp-line bg-white shadow-lp-card">
+            <div className="border-b border-lp-line bg-lp-tint px-6 py-5 text-center sm:px-8">
+              <h2 className="font-display text-xl font-semibold tracking-tight text-lp-heading sm:text-2xl">
                 Every plan includes the whole product
               </h2>
-              <p className="mx-auto mt-2 max-w-2xl text-sm text-gray-600">
+              <p className="mx-auto mt-2 max-w-2xl text-sm text-lp-copy">
                 Free is not a stripped-down trial. You get the same tools on every plan — paid plans
                 raise the limits and add automation, payroll and white label.
               </p>
@@ -538,63 +531,67 @@ export default function PricingPage() {
               {EVERY_PLAN.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2.5 text-[15px] leading-snug text-gray-600"
+                  className="flex items-start gap-2.5 text-[15px] leading-snug text-lp-copy"
                 >
-                  <Check className="mt-[3px] h-3.5 w-3.5 flex-none text-orange-500" strokeWidth={3} />
+                  <Check className="mt-[3px] h-3.5 w-3.5 flex-none text-lp-brandLit" strokeWidth={3} />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
         </Reveal>
-      </section>
+      </Band>
 
       {/* Product-fact stat band */}
-      <section className="px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <Band tone="tint" className="py-16 sm:py-24">
         <Reveal className="mx-auto max-w-5xl">
-          <div className="grid grid-cols-1 divide-y divide-stone-200/70 overflow-hidden rounded-3xl border border-stone-200/70 bg-white/60 shadow-soft-lg backdrop-blur sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <div className="grid grid-cols-1 sm:grid-cols-3">
             {STATS.map((s) => (
-              <div key={s.label} className="px-6 py-8 text-center">
-                <div className="text-gradient-brand font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
+              <div
+                key={s.label}
+                className="border-lp-line px-6 py-8 text-center [&:not(:first-child)]:border-t sm:[&:not(:first-child)]:border-l sm:[&:not(:first-child)]:border-t-0"
+              >
+                <div className="font-display text-4xl font-semibold tracking-[-0.02em] text-lp-brand sm:text-5xl">
                   <CountUp to={s.to} prefix={s.prefix} suffix={s.suffix} />
                 </div>
-                <div className="mt-2 text-sm text-gray-500">{s.label}</div>
+                <div className="mt-2 text-sm text-lp-muted">{s.label}</div>
               </div>
             ))}
           </div>
         </Reveal>
-      </section>
+      </Band>
 
       {/* Comparison table */}
-      <section id="compare" className="scroll-mt-24 mx-auto max-w-5xl px-4 pb-16 sm:px-6 sm:pb-24 lg:px-8">
+      <Band tone="page" id="compare" className="pb-16 sm:pb-24">
+      <div className="mx-auto max-w-5xl">
         <Reveal className="text-center">
-          <h2 className="font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+          <Title size="lg">
             Compare every plan
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-gray-600">
+          </Title>
+          <p className="mx-auto mt-4 max-w-xl text-lg text-lp-copy">
             Line by line, so there are no surprises after you sign up.
           </p>
         </Reveal>
 
         <Reveal className="mt-12">
-          <div className="overflow-hidden rounded-3xl border border-stone-200/70 bg-white/70 shadow-soft-lg backdrop-blur">
+          <div className="overflow-hidden rounded-lp-card border border-lp-line bg-white shadow-lp-card">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[36rem] border-collapse text-left">
                 <thead>
                   <tr className="text-sm">
-                    <th className="sticky top-16 z-10 bg-white/95 px-4 py-5 font-semibold text-gray-900 backdrop-blur sm:px-8">
+                    <th className="sticky top-16 z-10 bg-white/95 px-4 py-5 font-semibold text-lp-heading backdrop-blur sm:px-8">
                       Feature
                     </th>
-                    <th className="sticky top-16 z-10 bg-white/95 px-4 py-5 text-center font-semibold text-gray-700 backdrop-blur">
+                    <th className="sticky top-16 z-10 bg-white/95 px-4 py-5 text-center font-semibold text-lp-ink backdrop-blur">
                       Free
                     </th>
-                    <th className="sticky top-16 z-10 bg-orange-50/90 px-4 py-5 text-center backdrop-blur">
-                      <span className="font-display text-base font-bold text-orange-600">Pro</span>
-                      <span className="mt-1 block text-[11px] font-semibold uppercase tracking-wide text-orange-500/80">
+                    <th className="sticky top-16 z-10 bg-lp-tint px-4 py-5 text-center backdrop-blur">
+                      <span className="font-display text-base font-semibold text-lp-brand">Pro</span>
+                      <span className="mt-1 block text-[11px] font-semibold text-lp-brand">
                         Most popular
                       </span>
                     </th>
-                    <th className="sticky top-16 z-10 bg-white/95 px-4 py-5 text-center font-semibold text-gray-700 backdrop-blur">
+                    <th className="sticky top-16 z-10 bg-white/95 px-4 py-5 text-center font-semibold text-lp-ink backdrop-blur">
                       Ultra
                     </th>
                   </tr>
@@ -602,28 +599,28 @@ export default function PricingPage() {
                 {COMPARE_GROUPS.map(({ group, rows }) => (
                   <tbody
                     key={group}
-                    className="divide-y divide-stone-200/70 border-t border-stone-200/70"
+                    className="divide-y divide-lp-line border-t border-lp-line"
                   >
                     <tr>
                       <th
                         colSpan={4}
-                        className="bg-stone-50/80 px-4 py-3 text-left text-[11px] font-bold uppercase tracking-[0.14em] text-stone-500 sm:px-8"
+                        className="bg-lp-tint px-4 py-3 text-left text-[13px] font-semibold text-lp-brand sm:px-8"
                       >
                         {group}
                       </th>
                     </tr>
                     {rows.map((row) => (
-                      <tr key={row.label} className="text-sm transition-colors hover:bg-stone-50/60">
+                      <tr key={row.label} className="text-sm transition-colors hover:bg-lp-tint/50">
                         <td className="px-4 py-4 sm:px-8">
-                          <span className="font-medium text-gray-700">{row.label}</span>
+                          <span className="font-medium text-lp-ink">{row.label}</span>
                           {row.hint && (
-                            <span className="mt-0.5 block text-xs text-gray-400">{row.hint}</span>
+                            <span className="mt-0.5 block text-xs text-lp-muted">{row.hint}</span>
                           )}
                         </td>
                         <td className="px-4 py-4 text-center">
                           <Cell value={row.free} />
                         </td>
-                        <td className="bg-orange-50/50 px-4 py-4 text-center">
+                        <td className="bg-lp-tint/50 px-4 py-4 text-center">
                           <Cell value={row.pro} />
                         </td>
                         <td className="px-4 py-4 text-center">
@@ -637,26 +634,27 @@ export default function PricingPage() {
             </div>
           </div>
         </Reveal>
-      </section>
+      </div>
+      </Band>
 
       {/* Data privacy / security */}
       <DataSecurity className="pb-16 sm:pb-24" />
 
       {/* Pricing FAQ */}
-      <section className="mx-auto max-w-3xl px-4 pb-16 sm:px-6 sm:pb-24 lg:px-8">
-        <h2 className="text-center font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+      <Band tone="page" className="mx-auto max-w-3xl pb-16 sm:pb-24">
+        <Title size="lg" className="text-center">
           Pricing questions
-        </h2>
+        </Title>
         <div className="mt-10">
-          <Faq items={PRICING_FAQS} />
+          <Faq items={PRICING_FAQS} variant="cards" />
         </div>
-      </section>
+      </Band>
 
       <section className="px-4 pb-20 text-center sm:px-6 sm:pb-28">
         <Reveal>
           <Link
             href={signupUrl('pricing', 'pricing-footer')}
-            className="press inline-flex items-center justify-center rounded-full bg-gray-900 px-8 py-4 text-base font-semibold text-white shadow-lg transition-all hover:bg-gray-800"
+            className="press inline-flex items-center justify-center rounded-full bg-lp-brand px-8 py-4 text-base font-semibold text-white shadow-[0_14px_34px_-16px_rgba(194,65,12,0.7)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-lp-brandDeep"
           >
             Start free
           </Link>

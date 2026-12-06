@@ -4,6 +4,7 @@ import { ArrowUpRight, GitCompare } from 'lucide-react'
 import { PageShell } from '@/components/marketing/PageShell'
 import { PageHero } from '@/components/marketing/PageHero'
 import { CtaSection } from '@/components/marketing/CtaSection'
+import { Band, Title, Card } from '@/components/landing/lp'
 import { Reveal } from '@/components/landing/Reveal'
 import { JsonLd } from '@/components/marketing/JsonLd'
 import { breadcrumbSchema, itemListSchema } from '@/lib/structured-data'
@@ -52,55 +53,57 @@ export default function CompareHubPage() {
         ]}
       />
 
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <Band tone="page" className="py-16 sm:py-24">
+        <div className="mx-auto max-w-6xl">
           <Reveal>
-            <h2 className="font-display text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">
+            <Title size="sm" as="h2">
               Clienter vs …
-            </h2>
+            </Title>
           </Reveal>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {COMPARE_PAGES.map((p, i) => (
               <Reveal key={p.slug} delay={(i % 3) * 60}>
-                <Link
-                  href={p.path}
-                  className="group flex h-full flex-col rounded-2xl border border-stone-200/70 bg-white/60 p-5 shadow-soft backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-soft-lg"
-                >
-                  <span className="flex items-center justify-between">
-                    <span className="font-display text-base font-bold text-gray-900">
-                      Clienter vs {p.competitor}
+                <Link href={p.path} className="group block h-full">
+                  <Card className="h-full p-5" dots={false}>
+                    <span className="flex items-center justify-between">
+                      <span className="font-display text-base font-semibold text-lp-heading">
+                        Clienter vs {p.competitor}
+                      </span>
+                      <ArrowUpRight className="h-4 w-4 text-lp-muted/60 transition-colors group-hover:text-lp-brand" />
                     </span>
-                    <ArrowUpRight className="h-4 w-4 text-gray-300 transition-colors group-hover:text-orange-500" />
-                  </span>
-                  <span className="mt-2 text-sm leading-relaxed text-gray-500">{p.competitorCategory}</span>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal className="mt-20">
-            <h2 className="font-display text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">
-              Looking for an alternative?
-            </h2>
-          </Reveal>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {ALTERNATIVE_PAGES.map((p, i) => (
-              <Reveal key={p.slug} delay={(i % 3) * 60}>
-                <Link
-                  href={p.path}
-                  className="group flex h-full flex-col rounded-2xl border border-stone-200/70 bg-white/60 p-5 shadow-soft backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-soft-lg"
-                >
-                  <span className="flex items-center justify-between">
-                    <span className="font-display text-base font-bold text-gray-900">{p.breadcrumbLabel}</span>
-                    <ArrowUpRight className="h-4 w-4 text-gray-300 transition-colors group-hover:text-orange-500" />
-                  </span>
-                  <span className="mt-2 text-sm leading-relaxed text-gray-500">{p.tagline}</span>
+                    <span className="mt-2 text-sm leading-[1.6] text-lp-copy">{p.competitorCategory}</span>
+                  </Card>
                 </Link>
               </Reveal>
             ))}
           </div>
         </div>
-      </section>
+      </Band>
+
+      <Band tone="tint" className="py-16 sm:py-24">
+        <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-16">
+          <Reveal>
+            <Title size="sm" as="h2">
+              Looking for an alternative?
+            </Title>
+          </Reveal>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {ALTERNATIVE_PAGES.map((p, i) => (
+              <Reveal key={p.slug} delay={(i % 3) * 60}>
+                <Link href={p.path} className="group block h-full">
+                  <Card className="h-full p-5" dots={false}>
+                    <span className="flex items-center justify-between">
+                      <span className="font-display text-base font-semibold text-lp-heading">{p.breadcrumbLabel}</span>
+                      <ArrowUpRight className="h-4 w-4 text-lp-muted/60 transition-colors group-hover:text-lp-brand" />
+                    </span>
+                    <span className="mt-2 text-sm leading-[1.6] text-lp-copy">{p.tagline}</span>
+                  </Card>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </Band>
 
       <CtaSection
         title="Stop comparing, start running your business"

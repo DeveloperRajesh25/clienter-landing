@@ -4,6 +4,7 @@ import { PageShell } from '@/components/marketing/PageShell'
 import { PageHero } from '@/components/marketing/PageHero'
 import { InvoiceGenerator } from '@/components/marketing/InvoiceGenerator'
 import { CtaSection } from '@/components/marketing/CtaSection'
+import { Band } from '@/components/landing/lp'
 import { JsonLd } from '@/components/marketing/JsonLd'
 import { pageMetadata } from '@/lib/site'
 import { breadcrumbSchema } from '@/lib/structured-data'
@@ -70,19 +71,21 @@ export default function InvoicePage() {
         <InvoiceGenerator />
       </section>
 
-      <section className="mx-auto mt-20 max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-8 sm:grid-cols-3">
-          {VALUE_PROPS.map(({ icon: Icon, title, desc }) => (
-            <div key={title} className="text-center sm:text-left">
-              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 text-white shadow-lg shadow-orange-500/20 sm:mx-0">
-                <Icon className="h-5 w-5" />
+      <Band tone="page" className="mt-20">
+        <div className="mx-auto max-w-5xl">
+          <div className="grid gap-8 sm:grid-cols-3">
+            {VALUE_PROPS.map(({ icon: Icon, title, desc }) => (
+              <div key={title} className="text-center sm:text-left">
+                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-lp-brandLit text-white shadow-[0_10px_24px_-12px_rgba(249,115,22,0.8)] sm:mx-0">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <h2 className="mt-4 font-display text-base font-semibold text-lp-heading">{title}</h2>
+                <p className="mt-1 text-sm leading-[1.6] text-lp-copy">{desc}</p>
               </div>
-              <h2 className="mt-4 font-display text-base font-bold text-gray-900">{title}</h2>
-              <p className="mt-1 text-sm leading-relaxed text-gray-500">{desc}</p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </section>
+      </Band>
 
       <div className="h-8" />
 

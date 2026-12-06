@@ -3,6 +3,7 @@ import { ArrowUpRight, BookText, ArrowRight } from 'lucide-react'
 import { PageShell } from '@/components/marketing/PageShell'
 import { PageHero } from '@/components/marketing/PageHero'
 import { CtaSection } from '@/components/marketing/CtaSection'
+import { Band, Title, Card } from '@/components/landing/lp'
 import { Reveal } from '@/components/landing/Reveal'
 import { JsonLd } from '@/components/marketing/JsonLd'
 import { breadcrumbSchema, faqSchema } from '@/lib/structured-data'
@@ -40,12 +41,12 @@ export function GlossaryTermPage({ config }: { config: GlossaryTermConfig }) {
         ]}
       />
 
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <Band tone="page" className="py-16 sm:py-20">
+        <div className="mx-auto max-w-3xl">
           <Reveal>
             <div className="space-y-5">
               {body.map((p, i) => (
-                <p key={i} className="text-lg leading-relaxed text-gray-600">
+                <p key={i} className="text-[17px] leading-[1.7] text-lp-copy sm:text-[19px]">
                   {p}
                 </p>
               ))}
@@ -54,12 +55,12 @@ export function GlossaryTermPage({ config }: { config: GlossaryTermConfig }) {
 
           {clienterNote && (
             <Reveal className="mt-10">
-              <div className="rounded-2xl border border-orange-200 bg-orange-50/50 p-6">
-                <h2 className="font-display text-lg font-bold text-gray-900">How it works in Clienter</h2>
-                <p className="mt-2 leading-relaxed text-gray-700">{clienterNote}</p>
+              <div className="rounded-lp-card border border-lp-line bg-lp-tint p-6">
+                <h2 className="font-display text-lg font-semibold text-lp-heading">How it works in Clienter</h2>
+                <p className="mt-2 leading-[1.7] text-lp-copy">{clienterNote}</p>
                 <Link
                   href="/features"
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-600 hover:text-orange-700"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-lp-brand hover:text-lp-brandDeep"
                 >
                   Explore Clienter’s features
                   <ArrowRight className="h-4 w-4" />
@@ -70,15 +71,13 @@ export function GlossaryTermPage({ config }: { config: GlossaryTermConfig }) {
 
           {relatedTerms.length > 0 && (
             <Reveal className="mt-12">
-              <h2 className="font-display text-sm font-bold uppercase tracking-[0.16em] text-stone-400">
-                Related terms
-              </h2>
+              <h2 className="font-display text-sm font-semibold text-lp-heading">Related terms</h2>
               <div className="mt-4 flex flex-wrap gap-2.5">
                 {relatedTerms.map((t) => (
                   <Link
                     key={t.slug}
                     href={`/glossary/${t.slug}`}
-                    className="rounded-full border border-stone-200 bg-white/70 px-4 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:border-orange-200 hover:text-orange-600"
+                    className="rounded-full bg-lp-tint px-4 py-1.5 text-sm font-medium text-lp-brand ring-1 ring-inset ring-[rgba(194,65,12,0.12)] transition-colors hover:text-lp-brandDeep"
                   >
                     {t.term}
                   </Link>
@@ -87,34 +86,31 @@ export function GlossaryTermPage({ config }: { config: GlossaryTermConfig }) {
             </Reveal>
           )}
         </div>
-      </section>
+      </Band>
 
       {related.length > 0 && (
-        <section className="pb-16 sm:pb-24">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <Band tone="tint" className="py-16 sm:py-24">
+          <div className="px-6 sm:px-10 lg:px-16">
             <Reveal className="mx-auto max-w-2xl text-center">
-              <h2 className="font-display text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">
-                Put it into practice
-              </h2>
+              <Title size="md">Put it into practice</Title>
             </Reveal>
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {related.map(({ href, label, desc }, i) => (
                 <Reveal key={href} delay={i * 70}>
-                  <Link
-                    href={href}
-                    className="group flex h-full flex-col rounded-2xl border border-stone-200/70 bg-white/60 p-5 shadow-soft backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-soft-lg"
-                  >
-                    <span className="flex items-center justify-between">
-                      <span className="font-display text-base font-bold text-gray-900">{label}</span>
-                      <ArrowUpRight className="h-4 w-4 text-gray-300 transition-colors group-hover:text-orange-500" />
-                    </span>
-                    <span className="mt-2 text-sm leading-relaxed text-gray-500">{desc}</span>
+                  <Link href={href} className="group block h-full">
+                    <Card className="h-full p-5" dots={false}>
+                      <span className="flex items-center justify-between">
+                        <span className="font-display text-base font-semibold text-lp-heading">{label}</span>
+                        <ArrowUpRight className="h-4 w-4 text-lp-muted/60 transition-colors group-hover:text-lp-brand" />
+                      </span>
+                      <span className="mt-2 text-sm leading-[1.6] text-lp-copy">{desc}</span>
+                    </Card>
                   </Link>
                 </Reveal>
               ))}
             </div>
           </div>
-        </section>
+        </Band>
       )}
 
       <CtaSection

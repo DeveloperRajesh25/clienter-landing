@@ -4,6 +4,7 @@ import { BookText } from 'lucide-react'
 import { PageShell } from '@/components/marketing/PageShell'
 import { PageHero } from '@/components/marketing/PageHero'
 import { CtaSection } from '@/components/marketing/CtaSection'
+import { Band, Card } from '@/components/landing/lp'
 import { Reveal } from '@/components/landing/Reveal'
 import { JsonLd } from '@/components/marketing/JsonLd'
 import { breadcrumbSchema, itemListSchema } from '@/lib/structured-data'
@@ -49,29 +50,27 @@ export default function GlossaryHubPage() {
         ]}
       />
 
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <Band tone="page" className="py-16 sm:py-24">
+        <div className="mx-auto max-w-5xl">
           {GLOSSARY_CATEGORIES.map((category) => {
             const terms = GLOSSARY_TERMS.filter((t) => t.category === category)
             if (terms.length === 0) return null
             return (
               <Reveal key={category} className="mb-14">
-                <h2 className="font-display text-sm font-bold uppercase tracking-[0.16em] text-orange-500">
+                <h2 className="text-[13px] font-semibold text-lp-brand">
                   {category}
                 </h2>
                 <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {terms.map((t) => (
-                    <Link
-                      key={t.slug}
-                      href={t.path}
-                      className="group rounded-xl border border-stone-200/70 bg-white/60 px-4 py-3 shadow-soft backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-soft-lg"
-                    >
-                      <span className="font-display text-[15px] font-bold text-gray-900 group-hover:text-orange-600">
-                        {t.term}
-                      </span>
-                      <span className="mt-0.5 line-clamp-2 block text-xs leading-relaxed text-gray-500">
-                        {t.definition}
-                      </span>
+                    <Link key={t.slug} href={t.path} className="group block h-full">
+                      <Card className="h-full px-4 py-3" dots={false}>
+                        <span className="font-display text-[15px] font-semibold text-lp-heading transition-colors group-hover:text-lp-brand">
+                          {t.term}
+                        </span>
+                        <span className="mt-0.5 line-clamp-2 block text-xs leading-[1.6] text-lp-copy">
+                          {t.definition}
+                        </span>
+                      </Card>
                     </Link>
                   ))}
                 </div>
@@ -79,7 +78,7 @@ export default function GlossaryHubPage() {
             )
           })}
         </div>
-      </section>
+      </Band>
 
       <CtaSection
         title="From glossary to getting it done"

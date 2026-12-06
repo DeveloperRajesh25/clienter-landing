@@ -6,6 +6,7 @@ import {
   Shield, Smartphone, Wrench, Mail,
 } from 'lucide-react'
 import { PageShell } from '@/components/marketing/PageShell'
+import { Band, Title, Card } from '@/components/landing/lp'
 import { JsonLd } from '@/components/marketing/JsonLd'
 import { breadcrumbSchema } from '@/lib/structured-data'
 import { DocsSearch } from '@/components/docs/DocsSearch'
@@ -32,72 +33,72 @@ export default function HelpPage() {
     <PageShell>
       <JsonLd data={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Help Center', path: '/help' }])} />
 
-      <section className="relative overflow-hidden pt-28 sm:pt-36 pb-16">
-        <div className="absolute inset-x-0 top-0 -z-10 h-80 bg-gradient-to-b from-blue-50/60 to-transparent" />
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="font-display text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl">
+      <Band tone="page" className="pt-28 sm:pt-36 pb-16">
+        <div className="mx-auto max-w-5xl text-center">
+          <Title as="h1" size="lg">
             Help Center
-          </h1>
-          <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
+          </Title>
+          <p className="mt-4 text-lg text-lp-copy max-w-2xl mx-auto">
             Find answers to common questions and learn how to get the most out of Clienter.
           </p>
           <div className="mt-8 mx-auto max-w-xl">
             <DocsSearch items={searchItems} />
           </div>
         </div>
-      </section>
+      </Band>
 
-      <section className="pb-20">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <Band tone="page" className="pb-20">
+        <div className="mx-auto max-w-5xl">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {HELP_CATEGORIES.map((cat) => {
               const Icon = CATEGORY_ICONS[cat.icon] ?? FileText
               const href = cat.articles.length > 0 ? `/help/${cat.articles[0]}` : '/contact'
               return (
-                <Link
-                  key={cat.slug}
-                  href={href}
-                  className="group rounded-2xl border border-gray-200/70 bg-white p-6 shadow-sm transition-all duration-200 hover:border-blue-300 hover:shadow-md"
-                >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <h2 className="mt-4 font-display text-lg font-bold text-gray-900">
-                    {cat.title}
-                  </h2>
-                  <p className="mt-1 text-sm text-gray-500 leading-relaxed">
-                    {cat.description}
-                  </p>
-                  {cat.articles.length > 0 && (
-                    <p className="mt-3 text-xs font-medium text-blue-600">
-                      {cat.articles.length} article{cat.articles.length !== 1 ? 's' : ''}
+                <Link key={cat.slug} href={href} className="group block h-full">
+                  <Card className="h-full p-6" dots={false}>
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-lp-brandLit text-white">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h2 className="mt-4 font-display text-lg font-semibold text-lp-heading">
+                      {cat.title}
+                    </h2>
+                    <p className="mt-1 text-sm text-lp-copy leading-relaxed">
+                      {cat.description}
                     </p>
-                  )}
+                    {cat.articles.length > 0 && (
+                      <p className="mt-3 text-xs font-semibold text-lp-brand">
+                        {cat.articles.length} article{cat.articles.length !== 1 ? 's' : ''}
+                      </p>
+                    )}
+                  </Card>
                 </Link>
               )
             })}
           </div>
 
-          <div className="mt-16 rounded-2xl border border-gray-200 bg-white p-8 text-center">
-            <h2 className="font-display text-xl font-bold text-gray-900">Still need help?</h2>
-            <p className="mt-2 text-gray-600">
+          <Card className="mt-16 p-8 text-center" dots={false} spot={false}>
+            <h2 className="font-display text-xl font-semibold text-lp-heading">Still need help?</h2>
+            <p className="mt-2 text-lp-copy">
               Our support team is ready to help you with any question.
             </p>
             <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
               <a
                 href="mailto:support@clienter.co.in"
-                className="btn-primary"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-lp-brand px-7 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-lp-brandDeep"
               >
                 <Mail className="h-4 w-4" />
                 Email Support
               </a>
-              <Link href="/contact" className="btn-secondary">
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-[15px] font-semibold text-lp-heading ring-1 ring-inset ring-[rgba(194,65,12,0.14)] transition-transform hover:-translate-y-0.5"
+              >
                 Contact Us
               </Link>
             </div>
-          </div>
+          </Card>
         </div>
-      </section>
+      </Band>
     </PageShell>
   )
 }

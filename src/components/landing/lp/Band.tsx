@@ -20,12 +20,20 @@ export function Band({
   tone = 'tint',
   className = '',
   innerClassName = '',
+  bare = false,
   id,
 }: {
   children: ReactNode
   tone?: 'page' | 'tint' | 'brand' | 'brandFlat'
   className?: string
   innerClassName?: string
+  /**
+   * Skip the colored block's built-in internal padding. Pass this only when the
+   * block's own content already supplies its vertical padding (the homepage's
+   * FAQ and closing CTA do). Every other colored band relies on the default so
+   * its content never sits flush against the rounded edge.
+   */
+  bare?: boolean
   id?: string
 }) {
   if (tone === 'page') {
@@ -43,10 +51,12 @@ export function Band({
         ? 'lp-ground-flat text-white'
         : 'bg-lp-tint text-lp-ink'
 
+  const pad = bare ? '' : 'py-16 sm:py-24'
+
   return (
     <section id={id} className={`scroll-mt-28 px-3 sm:px-5 ${className}`}>
       <div
-        className={`relative mx-auto w-full max-w-[1400px] overflow-clip rounded-[1.75rem] sm:rounded-lp ${fill} ${innerClassName}`}
+        className={`relative mx-auto w-full max-w-[1400px] overflow-clip rounded-[1.75rem] sm:rounded-lp ${fill} ${pad} ${innerClassName}`}
       >
         {children}
       </div>
