@@ -184,10 +184,9 @@ export default function LandingPage() {
             </Reveal>
 
             <Reveal delay={160}>
-              <p className="mx-auto mt-7 max-w-[64ch] text-balance text-[16px] leading-[1.6] text-white sm:text-[18px]">
-                One login for leads, quotes, e-signed contracts, projects, your client portal,
-                invoices and payment tracking. Built for agencies and established freelancers, in
-                about 30 currencies, with GST-compliant invoicing in India.
+              <p className="mx-auto mt-6 max-w-[86ch] text-balance text-[15px] leading-[1.6] text-white/95 sm:text-[16px]">
+                Leads, quotes, contracts, projects, client portal and invoices in one login. Built
+                for agencies and freelancers, with GST-ready invoicing in India.
               </p>
             </Reveal>
 

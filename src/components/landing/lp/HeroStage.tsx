@@ -33,6 +33,7 @@ export function HeroStage({ children }: { children: ReactNode }) {
     const CONTENT = 1400 // px — matches the content column's max-width
     const DISTANCE = 360 // px of scroll over which the ground opens up
     const FLOOR = 4 // px — extra inset kept even when fully expanded
+    const MIN_GAP = 8 // px — canvas gap left above the ground once scrolled
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -52,7 +53,11 @@ export function HeroStage({ children }: { children: ReactNode }) {
       const base = el.offsetTop
       const room = (el.parentElement?.clientHeight ?? 0) - base - 160
       const push = reduce ? 0 : Math.min(Math.max(window.scrollY, 0), Math.max(room, 0))
-      el.style.top = `${base + push}px`
+      // As the ground widens it also grows a little taller: its top edge rises
+      // so the canvas gap above it narrows (never closes) while scrolled.
+      const gap = base - (base - MIN_GAP) * p
+      el.style.top = `${base + push - (base - gap)}px`
+      el.parentElement?.style.setProperty('--hero-gap', `${gap}px`)
     }
 
     let raf = 0
@@ -155,7 +160,7 @@ export function HeroStage({ children }: { children: ReactNode }) {
           inside the section, it leaves with the hero rather than masking the
           rest of the page. */}
       <div aria-hidden className="pointer-events-none sticky top-0 z-[3] -mt-3 mb-3 h-0 sm:-mt-5 sm:mb-5">
-        <div className="absolute inset-x-0 top-0 h-3 bg-lp-page sm:h-5" />
+        <div className="absolute inset-x-0 top-0 h-[var(--hero-gap,0.75rem)] bg-lp-page sm:h-[var(--hero-gap,1.25rem)]" />
       </div>
 
       {/* The content column — fixed width, never moves. */}

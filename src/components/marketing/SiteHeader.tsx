@@ -85,11 +85,14 @@ export function SiteHeader({ onBrand = false }: { onBrand?: boolean } = {}) {
   const [showAppBanner, setShowAppBanner] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
+    // Over the brand hero the header holds its glass state until the visitor
+    // is about halfway through the hero, not on the first nudge of scroll.
+    const onScroll = () =>
+      setScrolled(window.scrollY > (onBrand ? window.innerHeight * 0.5 : 12))
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  }, [onBrand])
 
   useEffect(() => {
     if (localStorage.getItem(APP_BANNER_DISMISSED_KEY) !== '1') {
@@ -129,47 +132,33 @@ export function SiteHeader({ onBrand = false }: { onBrand?: boolean } = {}) {
       }`}
     >
       {showAppBanner && (
-        <Link
-          href="/download"
-          className={`group relative mx-auto mb-2.5 flex h-9 max-w-3xl items-center justify-center gap-2 rounded-full border px-4 text-center text-xs font-medium backdrop-blur-xl backdrop-saturate-150 transition-colors duration-200 sm:h-10 sm:text-sm ${
-            overBrand
-              ? 'border-white/25 bg-white/15 text-white hover:bg-white/25'
-              : 'border-white/60 bg-white/55 text-lp-copy shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_8px_24px_-10px_rgba(67,36,16,0.18)] hover:bg-white/70'
-          }`}
-        >
-          <Smartphone
-            className={`hidden h-3.5 w-3.5 shrink-0 sm:block ${overBrand ? 'text-white' : 'text-lp-brandLit'}`}
-          />
-          <span className="truncate">
-            <span className={overBrand ? 'font-semibold text-white' : 'font-semibold text-lp-heading'}>
-              The Clienter mobile app is here.
-            </span>{' '}
-            <span className={overBrand ? 'font-semibold text-white' : 'font-semibold text-lp-brand'}>
-              Download it now
+        <div className="fixed bottom-5 right-5 z-[60] hidden w-[320px] sm:block">
+          <Link
+            href="/download"
+            className="group flex items-center gap-3 rounded-2xl border border-line/80 bg-white/95 p-3.5 pr-10 shadow-[0_18px_50px_-12px_rgba(24,16,8,0.28)] backdrop-blur-md transition-transform duration-200 hover:-translate-y-0.5"
+          >
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+              <Smartphone className="h-5 w-5" />
             </span>
-          </span>
-          <ArrowRight
-            className={`h-3.5 w-3.5 shrink-0 -translate-x-0.5 transition-transform duration-200 group-hover:translate-x-0 ${
-              overBrand ? 'text-white' : 'text-lp-brandLit'
-            }`}
-          />
+            <span className="min-w-0 text-left">
+              <span className="block text-[13px] font-semibold leading-tight text-lp-heading">
+                The Clienter mobile app is here
+              </span>
+              <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-lp-brand">
+                Download it now
+                <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5" />
+              </span>
+            </span>
+          </Link>
           <button
             type="button"
-            onClick={(e) => {
-              e.preventDefault()
-              e.stopPropagation()
-              dismissAppBanner()
-            }}
+            onClick={dismissAppBanner}
             aria-label="Dismiss"
-            className={`absolute right-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-full transition-colors ${
-              overBrand
-                ? 'text-white/70 hover:bg-white/20 hover:text-white'
-                : 'text-lp-muted hover:bg-lp-tint hover:text-lp-heading'
-            }`}
+            className="absolute right-2.5 top-2.5 flex h-6 w-6 items-center justify-center rounded-full bg-stone-100 text-stone-500 transition-colors hover:bg-stone-200 hover:text-gray-800"
           >
             <X className="h-3.5 w-3.5" />
           </button>
-        </Link>
+        </div>
       )}
       <nav className="mx-auto flex max-w-[1340px] items-center justify-between gap-3">
         <Link
@@ -286,14 +275,24 @@ export function SiteHeader({ onBrand = false }: { onBrand?: boolean } = {}) {
           >
             Sign in
           </a>
-          <SpotlightButton
-            href={signupUrl('nav', 'header')}
-            className="px-4 py-2.5 text-sm font-semibold"
-            dropClassName="h-8 w-8"
-          >
-            {PRIMARY_CTA}
-            <ArrowRight className="h-3.5 w-3.5" />
-          </SpotlightButton>
+          {overBrand ? (
+            <a
+              href={signupUrl('nav', 'header')}
+              className="press inline-flex items-center justify-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-lp-heading shadow-[0_12px_34px_-12px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:-translate-y-0.5"
+            >
+              {PRIMARY_CTA}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </a>
+          ) : (
+            <SpotlightButton
+              href={signupUrl('nav', 'header')}
+              className="px-4 py-2.5 text-sm font-semibold"
+              dropClassName="h-8 w-8"
+            >
+              {PRIMARY_CTA}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </SpotlightButton>
+          )}
         </div>
 
         <button

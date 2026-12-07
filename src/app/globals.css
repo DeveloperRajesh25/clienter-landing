@@ -493,9 +493,9 @@
      pasted on it. The corner bloom keeps the flat fill from looking printed. */
   .lp-ground {
     background:
-      radial-gradient(42% 46% at 0% 96%, rgba(255, 214, 170, 0.42), transparent 70%),
-      radial-gradient(38% 40% at 100% 4%, rgba(255, 180, 120, 0.28), transparent 70%),
-      linear-gradient(180deg, #8f3410 0%, #a93d0a 38%, #c2410c 62%, #e4722c 84%, #f79b55 100%);
+      radial-gradient(46% 50% at 100% 0%, rgba(244, 63, 94, 0.32), transparent 70%),
+      radial-gradient(50% 50% at 0% 100%, rgba(255, 224, 170, 0.5), transparent 70%),
+      linear-gradient(165deg, #d9480f 0%, #ea5f1a 35%, #f47a2c 65%, #fbb270 100%);
   }
 
   /* The CTA ground — same family, but it holds one even tone because the

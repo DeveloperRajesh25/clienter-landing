@@ -109,53 +109,53 @@ function ConsentBanner({ onAccept, onDecline }: { onAccept: () => void; onDeclin
       aria-describedby="consent-body"
       className="fixed bottom-0 left-0 z-[100] px-3 pb-3 sm:px-5 sm:pb-5"
     >
-      <div className="max-w-sm overflow-hidden rounded-2xl border border-line/80 bg-white/95 shadow-[0_18px_50px_-12px_rgba(24,16,8,0.28)] backdrop-blur-md">
-        <div className="relative flex gap-4 p-4">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-orange-50 text-orange-600">
+      <div className="relative w-[min(27.5rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border border-line/80 bg-white/95 shadow-[0_18px_50px_-12px_rgba(24,16,8,0.28)] backdrop-blur-md">
+        <button
+          type="button"
+          onClick={onDecline}
+          aria-label="Close and decline analytics"
+          className="focus-ember absolute right-2.5 top-2.5 flex h-6 w-6 items-center justify-center rounded-full bg-stone-100 text-stone-500 transition-colors hover:bg-stone-200 hover:text-gray-800"
+        >
+          <X className="h-3.5 w-3.5" aria-hidden />
+        </button>
+
+        <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2.5 py-3 pl-4 pr-11">
+          <div className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-orange-50 text-orange-600 sm:flex">
             <Cookie className="h-4 w-4" aria-hidden />
           </div>
 
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 basis-60">
             <h2 id="consent-title" className="text-sm font-bold text-gray-900">
               A quick word about analytics
             </h2>
-            <p id="consent-body" className="mt-2 line-clamp-3 text-xs leading-relaxed text-gray-600">
-              We use strictly necessary cookies to make this site work. We&apos;d also like to use Google Analytics to understand which pages are useful.{' '}
+            <p id="consent-body" className="mt-0.5 text-xs leading-relaxed text-gray-600">
+              We&apos;d like to use Google Analytics to see which pages help.{' '}
               <Link href="/cookies" className="font-semibold text-orange-600 hover:text-orange-700">
                 Cookie Policy
               </Link>{' '}
               ·{' '}
               <Link href="/privacy" className="font-semibold text-orange-600 hover:text-orange-700">
-                Privacy Notice
+                Privacy
               </Link>
             </p>
-
-            <div className="mt-3 flex gap-2">
-              <button
-                type="button"
-                onClick={onDecline}
-                className="focus-ember rounded-full border border-line px-3.5 py-1.5 text-xs font-semibold text-gray-700 transition-colors hover:bg-stone-50"
-              >
-                Decline
-              </button>
-              <button
-                type="button"
-                onClick={onAccept}
-                className="focus-ember rounded-full bg-gray-900 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-gray-800"
-              >
-                Allow
-              </button>
-            </div>
           </div>
 
-          <button
-            type="button"
-            onClick={onDecline}
-            aria-label="Close and decline analytics"
-            className="focus-ember shrink-0 rounded-full p-1 text-stone-400 transition-colors hover:bg-stone-100 hover:text-gray-700"
-          >
-            <X className="h-3.5 w-3.5" aria-hidden />
-          </button>
+          <div className="flex w-full gap-2 sm:pl-[3.125rem]">
+            <button
+              type="button"
+              onClick={onDecline}
+              className="focus-ember rounded-full border border-line px-3.5 py-1.5 text-xs font-semibold text-gray-700 transition-colors hover:bg-stone-50"
+            >
+              Decline
+            </button>
+            <button
+              type="button"
+              onClick={onAccept}
+              className="focus-ember rounded-full bg-gray-900 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-gray-800"
+            >
+              Allow
+            </button>
+          </div>
         </div>
       </div>
     </div>
