@@ -498,6 +498,18 @@
       linear-gradient(165deg, #d9480f 0%, #ea5f1a 35%, #f47a2c 65%, #fbb270 100%);
   }
 
+  /* Icon / number mark. No box: just the glyph or numeral in the deep brand orange.
+     hairline edge and a soft top sheen — reads as a crafted object instead of a
+     flat orange chip. Size and radius come from the utility classes it sits on. */
+  .lp-tile {
+    background: none;
+    color: theme('colors.lp.brand');
+    font-family: theme('fontFamily.display');
+    font-size: 1.05rem;
+    font-weight: 600;
+    justify-content: flex-start;
+  }
+
   /* The CTA ground — same family, but it holds one even tone because the
      whole block is type, with no screenshot to blend into at the foot. */
   .lp-ground-flat {

@@ -90,11 +90,11 @@ const PLANS: Plan[] = [
 // handful of paid extras.
 const INCLUDED = [
   'Clients, projects & tasks',
-  'Invoices in ~30 currencies, payments & expenses',
-  'Leads pipeline & e-signed documents',
-  'Client portal with your logo',
-  'Meetings & Google Calendar',
-  'Android app, export anytime',
+  'Invoices in ~30 currencies',
+  'Leads & e-signed contracts',
+  'Client portal',
+  'Meetings & Calendar',
+  'Android app',
 ]
 
 function PlanCard({ plan, index }: { plan: Plan; index: number }) {
@@ -238,14 +238,16 @@ export function PricingSection() {
 
       {/* The shared floor, said once along the base. */}
       <Reveal className="mt-12 lg:mt-16">
-        <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 rounded-lp-card border border-[rgba(194,65,12,0.12)] bg-lp-tint px-6 py-5">
-          <span className="text-[13px] font-semibold text-lp-heading">Every plan includes</span>
-          {INCLUDED.map((item) => (
-            <span key={item} className="inline-flex items-center gap-2 text-[13px] text-lp-copy">
-              <span aria-hidden className="h-1 w-1 flex-none rounded-full bg-lp-brandLit" />
-              {item}
-            </span>
-          ))}
+        <div className="flex flex-col items-center gap-3 border-y border-lp-line py-5 lg:flex-row lg:justify-between lg:gap-8">
+          <span className="whitespace-nowrap text-[13px] font-semibold text-lp-heading">Every plan includes</span>
+          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 lg:flex-nowrap lg:gap-x-5">
+            {INCLUDED.map((item) => (
+              <li key={item} className="inline-flex items-center gap-1.5 whitespace-nowrap text-[12.5px] text-lp-copy">
+                <Check aria-hidden className="h-3.5 w-3.5 flex-none text-lp-brandLit" />
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </Reveal>
 

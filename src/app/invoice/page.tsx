@@ -76,7 +76,7 @@ export default function InvoicePage() {
           <div className="grid gap-8 sm:grid-cols-3">
             {VALUE_PROPS.map(({ icon: Icon, title, desc }) => (
               <div key={title} className="text-center sm:text-left">
-                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-lp-brandLit text-white shadow-[0_10px_24px_-12px_rgba(249,115,22,0.8)] sm:mx-0">
+                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl lp-tile  sm:mx-0">
                   <Icon className="h-5 w-5" />
                 </div>
                 <h2 className="mt-4 font-display text-base font-semibold text-lp-heading">{title}</h2>

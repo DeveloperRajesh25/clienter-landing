@@ -38,7 +38,7 @@ export default function HelpContactPage() {
           <div className="space-y-4">
             <Card className="p-6" dots={false} spot={false}>
               <div className="flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lp-brandLit text-white">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl lp-tile">
                   <Mail className="h-5 w-5" />
                 </div>
                 <div>
@@ -58,7 +58,7 @@ export default function HelpContactPage() {
 
             <Card className="p-6" dots={false} spot={false}>
               <div className="flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lp-brandLit text-white">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl lp-tile">
                   <MessageCircle className="h-5 w-5" />
                 </div>
                 <div>
@@ -72,7 +72,7 @@ export default function HelpContactPage() {
 
             <Card className="p-6" dots={false} spot={false}>
               <div className="flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lp-brandLit text-white">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl lp-tile">
                   <Clock className="h-5 w-5" />
                 </div>
                 <div>

@@ -214,7 +214,7 @@ export default function AboutPage() {
               const Icon = m.icon
               return (
                 <Reveal key={m.phase} as="li" delay={i * 100} className="relative flex gap-5 sm:gap-7">
-                  <div className="relative z-10 flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-lp-brandLit text-white shadow-[0_12px_28px_-12px_rgba(249,115,22,0.8)] sm:h-14 sm:w-14">
+                  <div className="relative z-10 flex h-12 w-12 flex-none items-center justify-center rounded-2xl lp-tile  sm:h-14 sm:w-14">
                     <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
                   </div>
                   <div className="pt-1">
@@ -321,7 +321,7 @@ export default function AboutPage() {
                   <span className="font-serif-display text-4xl italic text-lp-brandLit/35 sm:text-5xl">
                     0{i + 1}
                   </span>
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-lp-brandLit text-white shadow-[0_10px_24px_-12px_rgba(249,115,22,0.7)] sm:mt-1">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl lp-tile  sm:mt-1">
                     <Icon className="h-5 w-5" />
                   </div>
                   <div className="col-span-2 sm:col-span-1">

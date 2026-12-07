@@ -299,7 +299,7 @@ export function VerifiedReviews({ className = '' }: { className?: string }) {
           {HOW.map(({ icon: Icon, title, desc }, i) => (
             <Reveal key={title} delay={i * 100}>
               <Card className="h-full p-6" dots={false}>
-                <span className="flex h-11 w-11 items-center justify-center rounded-lp-tile bg-lp-tint text-lp-brand">
+                <span className="flex h-11 w-11 items-center justify-center rounded-lp-tile lp-tile">
                   <Icon className="h-5 w-5" strokeWidth={1.9} />
                 </span>
                 <h3 className="mt-5 font-display text-[17px] font-semibold tracking-[-0.015em] text-lp-heading">

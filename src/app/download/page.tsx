@@ -225,7 +225,7 @@ export default function DownloadPage() {
             {FEATURES.map((f, i) => (
               <Reveal key={f.title} delay={i * 80}>
                 <Card className="h-full p-6">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-lp-tint text-lp-brand">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl lp-tile">
                     <f.icon className="h-5 w-5" />
                   </span>
                   <h3 className="mt-4 font-semibold text-lp-heading">{f.title}</h3>
@@ -251,7 +251,7 @@ export default function DownloadPage() {
               <Reveal key={n.title} delay={i * 60}>
                 <Card className="p-5">
                   <div className="flex gap-4">
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-lp-tint text-lp-brand">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl lp-tile">
                       <n.icon className="h-[18px] w-[18px]" />
                     </span>
                     <div>
@@ -319,7 +319,7 @@ export default function DownloadPage() {
             <Card className="p-7 sm:p-9">
               <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-4">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lp-tint text-lp-brand">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl lp-tile">
                     <Apple className="h-5 w-5" />
                   </span>
                   <div>
@@ -350,7 +350,7 @@ export default function DownloadPage() {
           <Reveal>
             <Card className="p-9">
               <div className="text-center">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-lp-tint text-lp-brand">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl lp-tile">
                   <CheckCircle2 className="h-6 w-6" />
                 </span>
                 <Title as="h2" size="sm" className="mt-5">

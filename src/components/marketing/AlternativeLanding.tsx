@@ -131,7 +131,7 @@ export function AlternativeLanding({ config }: { config: AlternativePageConfig }
           {clienterFit.items.map(({ icon: Icon, title, desc }, i) => (
             <Reveal key={title} delay={i * 70}>
               <Card className="h-full p-6">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-lp-tint text-lp-brand">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl lp-tile">
                   <Icon className="h-5 w-5" />
                 </span>
                 <h3 className="mt-4 font-display text-base font-semibold text-lp-heading">{title}</h3>

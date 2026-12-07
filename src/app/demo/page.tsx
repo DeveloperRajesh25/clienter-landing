@@ -76,7 +76,7 @@ export default function DemoPage() {
               return (
                 <Reveal key={t.title} delay={(i % 2) * 100}>
                   <Card className="h-full p-7">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-lp-brandLit text-white">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl lp-tile">
                       <Icon className="h-6 w-6" />
                     </div>
                     <h2 className="mt-5 font-display text-lg font-semibold text-lp-heading">{t.title}</h2>

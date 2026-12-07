@@ -147,7 +147,7 @@ export default function ContactPage() {
           <Reveal delay={140} className="mt-6">
             <Card className="p-5">
               <div className="flex items-center gap-4">
-                <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-lp-brandLit text-white">
+                <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full lp-tile">
                   <Clock className="h-5 w-5" />
                 </span>
                 <div>
@@ -192,7 +192,7 @@ export default function ContactPage() {
             <div className="overflow-hidden rounded-lp-card border border-lp-line bg-white shadow-lp-card">
               {/* Panel header bar */}
               <div className="flex items-center gap-3 border-b border-lp-line px-6 py-5 sm:px-8">
-                <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-lp-brandLit text-white">
+                <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl lp-tile">
                   <Mail className="h-5 w-5" />
                 </span>
                 <div>
@@ -220,7 +220,7 @@ export default function ContactPage() {
         <div className="grid gap-x-10 gap-y-8 border-t border-lp-line pt-12 sm:grid-cols-3">
           {REASSURANCES.map(({ icon: Icon, title, desc }, i) => (
             <Reveal key={title} delay={i * 100} className="flex gap-3.5">
-              <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-lp-tint text-lp-brand">
+              <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl lp-tile">
                 <Icon className="h-5 w-5" />
               </span>
               <div>
@@ -236,7 +236,7 @@ export default function ContactPage() {
           <Card className="p-6 sm:p-8">
             <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-4">
-                <span className="flex h-11 w-11 flex-none items-center justify-center rounded-2xl bg-lp-brandLit text-white">
+                <span className="flex h-11 w-11 flex-none items-center justify-center rounded-2xl lp-tile">
                   <HelpCircle className="h-5 w-5" />
                 </span>
                 <div>

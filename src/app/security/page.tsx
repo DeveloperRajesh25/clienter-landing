@@ -173,7 +173,7 @@ const SECURITY_FAQS = [
 function PracticeRow({ icon: Icon, title, desc }: Practice) {
   return (
     <div className="group flex gap-4 border-t border-lp-line py-5 first:border-t-0 first:pt-0">
-      <span className="mt-0.5 flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-lp-tint text-lp-brand">
+      <span className="mt-0.5 flex h-10 w-10 flex-none items-center justify-center rounded-xl lp-tile">
         <Icon className="h-5 w-5" />
       </span>
       <div>
@@ -191,7 +191,7 @@ function ThemeBlock({ theme, flip = false }: { theme: Theme; flip?: boolean }) {
     <div className="grid items-start gap-8 lg:grid-cols-5 lg:gap-14">
       <Reveal className={`lg:col-span-2 ${flip ? 'lg:order-2' : ''}`}>
         <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-lp-brandLit text-white">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl lp-tile">
             <Icon className="h-5 w-5" />
           </span>
           <span className="font-display text-sm font-semibold text-lp-muted">{theme.n}</span>
@@ -279,7 +279,7 @@ export default function SecurityPage() {
                       key={layer.title}
                       className="flex gap-4 border-t border-lp-line py-4 first:border-t-0"
                     >
-                      <span className="mt-0.5 flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-lp-tint text-lp-brand">
+                      <span className="mt-0.5 flex h-9 w-9 flex-none items-center justify-center rounded-xl lp-tile">
                         <Icon className="h-4 w-4" />
                       </span>
                       <div>
@@ -364,7 +364,7 @@ export default function SecurityPage() {
             <div className="grid items-center gap-8 lg:grid-cols-5 lg:gap-14">
               <Reveal className="lg:col-span-2">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-lp-brandLit text-white">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl lp-tile">
                     <CreditCard className="h-5 w-5" />
                   </span>
                   <span className="font-display text-sm font-semibold text-lp-muted">03</span>
@@ -460,7 +460,7 @@ export default function SecurityPage() {
             <Card className="p-8 sm:p-10">
               <div className="grid gap-8 lg:grid-cols-3 lg:gap-12">
                 <div>
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-lp-brandLit text-white">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl lp-tile">
                     <Bug className="h-6 w-6" />
                   </span>
                   <h2 className="mt-5 font-display text-xl font-semibold tracking-tight text-lp-heading">
@@ -483,7 +483,7 @@ export default function SecurityPage() {
                       href={`mailto:${CONTACT.support}`}
                       className="group flex items-center gap-3 rounded-lp-tile border border-lp-line bg-white px-4 py-3.5 transition-colors hover:bg-lp-tint"
                     >
-                      <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-lp-tint text-lp-brand">
+                      <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl lp-tile">
                         <Mail className="h-4 w-4" />
                       </span>
                       <span className="min-w-0">
@@ -499,7 +499,7 @@ export default function SecurityPage() {
                       href={`mailto:${LEGAL.grievanceOfficer.email}`}
                       className="group flex items-center gap-3 rounded-lp-tile border border-lp-line bg-white px-4 py-3.5 transition-colors hover:bg-lp-tint"
                     >
-                      <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-lp-tint text-lp-brand">
+                      <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl lp-tile">
                         <ShieldCheck className="h-4 w-4" />
                       </span>
                       <span className="min-w-0">

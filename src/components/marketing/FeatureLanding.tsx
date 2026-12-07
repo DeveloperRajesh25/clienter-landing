@@ -137,11 +137,8 @@ export function FeatureLanding({ config }: { config: FeaturePageConfig }) {
             {steps.map((step, i) => (
               <Reveal key={step.title} delay={i * 80}>
                 <Card className="flex h-full gap-4 p-6">
-                  <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-lp-brandLit font-display text-lg font-semibold text-white shadow-[0_10px_24px_-12px_rgba(249,115,22,0.8)]">
-                    {i + 1}
-                  </span>
                   <div>
-                    <h3 className="font-display text-lg font-semibold text-lp-heading">{step.title}</h3>
+                    <h3 className="font-display text-lg font-semibold text-lp-heading"><span className="mr-2 text-lp-brand">{i + 1}.</span>{step.title}</h3>
                     <p className="mt-1.5 text-[15px] leading-[1.6] text-lp-copy">{step.desc}</p>
                   </div>
                 </Card>
@@ -159,11 +156,8 @@ export function FeatureLanding({ config }: { config: FeaturePageConfig }) {
         <div className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2">
           {helps.map(({ icon: HIcon, title, desc }, i) => (
             <Reveal key={title} delay={i * 90} className="group flex gap-4">
-              <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-lp-brandLit text-white shadow-[0_10px_24px_-12px_rgba(249,115,22,0.8)] transition-transform duration-300 group-hover:-translate-y-0.5">
-                <HIcon className="h-5 w-5" />
-              </span>
               <div>
-                <h3 className="font-display text-lg font-semibold text-lp-heading">{title}</h3>
+                <h3 className="flex items-center gap-2.5 font-display text-lg font-semibold text-lp-heading"><HIcon className="h-5 w-5 flex-none text-lp-brand" />{title}</h3>
                 <p className="mt-1.5 text-[15px] leading-[1.6] text-lp-copy">{desc}</p>
               </div>
             </Reveal>
@@ -215,7 +209,7 @@ export function FeatureLanding({ config }: { config: FeaturePageConfig }) {
               <Link href={rPath} className="group block h-full">
                 <Card className="h-full p-5" dots={false}>
                   <span className="flex items-center justify-between">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-lp-tint text-lp-brand">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl lp-tile">
                       <RIcon className="h-5 w-5" />
                     </span>
                     <ArrowUpRight className="h-4 w-4 text-lp-muted/60 transition-colors group-hover:text-lp-brand" />

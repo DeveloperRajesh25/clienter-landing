@@ -126,7 +126,7 @@ export function BlogPostLayout({
 
         {/* Author box */}
         <div className="lp-card flex items-center gap-4 p-5">
-          <div className="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-lp-brandLit font-display text-lg font-semibold text-white">
+          <div className="flex h-12 w-12 flex-none items-center justify-center rounded-full lp-tile">
             {post.author.charAt(0)}
           </div>
           <div>

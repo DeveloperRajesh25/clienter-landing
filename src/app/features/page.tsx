@@ -578,7 +578,7 @@ function LiteFeature({ feature }: { feature: Feature }) {
   return (
     <div id={slug(feature.title)} className="scroll-mt-28 border-t border-lp-line pt-6">
       <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-lp-brandLit text-white shadow-[0_10px_24px_-12px_rgba(249,115,22,0.8)]">
+        <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl lp-tile ">
           <Icon className="h-5 w-5" />
         </span>
         <h4 className="font-display text-lg font-semibold text-lp-heading">{feature.title}</h4>
@@ -616,7 +616,7 @@ function LiteRow({ feature }: { feature: Feature }) {
         className="scroll-mt-28 grid items-center gap-8 rounded-lp-card border border-lp-line bg-white p-7 shadow-lp-card sm:p-10 lg:grid-cols-[1fr_1.2fr]"
       >
         <div>
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-lp-brandLit text-white shadow-[0_12px_28px_-12px_rgba(249,115,22,0.8)]">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl lp-tile ">
             <Icon className="h-6 w-6" />
           </span>
           <h4 className="mt-5 font-display text-2xl font-semibold tracking-tight text-lp-heading">

@@ -148,11 +148,8 @@ export function AudienceLanding({ config }: { config: AudiencePageConfig }) {
               <Reveal key={title} delay={i * 60}>
                 <Card className="p-6">
                   <div className="flex gap-5">
-                    <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-lp-brandLit font-display text-lg font-semibold text-white shadow-[0_10px_24px_-12px_rgba(249,115,22,0.8)]">
-                      {i + 1}
-                    </span>
                     <div>
-                      <h3 className="font-display text-lg font-semibold text-lp-heading">{title}</h3>
+                      <h3 className="font-display text-lg font-semibold text-lp-heading"><span className="mr-2 text-lp-brand">{i + 1}.</span>{title}</h3>
                       <p className="mt-1 leading-[1.6] text-lp-copy">{desc}</p>
                     </div>
                   </div>
@@ -174,7 +171,7 @@ export function AudienceLanding({ config }: { config: AudiencePageConfig }) {
             {features.items.map(({ icon: Icon, title, desc }, i) => (
               <Reveal key={title} delay={i * 70}>
                 <Card className="h-full p-6">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-lp-tint text-lp-brand">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl lp-tile">
                     <Icon className="h-5 w-5" />
                   </span>
                   <h3 className="mt-4 font-display text-base font-semibold text-lp-heading">{title}</h3>

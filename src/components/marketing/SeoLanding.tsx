@@ -123,11 +123,8 @@ export function SeoLanding({ config }: { config: SeoLandingConfig }) {
           <div className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2">
             {benefits.items.map(({ icon: Icon, title, desc }, i) => (
               <Reveal key={title} delay={i * 90} className="group flex gap-4">
-                <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-lp-brandLit text-white shadow-[0_10px_24px_-12px_rgba(249,115,22,0.8)] transition-transform duration-300 group-hover:-translate-y-0.5">
-                  <Icon className="h-5 w-5" />
-                </span>
                 <div>
-                  <h3 className="font-display text-lg font-semibold text-lp-heading">{title}</h3>
+                  <h3 className="flex items-center gap-2.5 font-display text-lg font-semibold text-lp-heading"><Icon className="h-5 w-5 flex-none text-lp-brand" />{title}</h3>
                   <p className="mt-1.5 text-[15px] leading-[1.6] text-lp-copy">{desc}</p>
                 </div>
               </Reveal>
@@ -146,7 +143,7 @@ export function SeoLanding({ config }: { config: SeoLandingConfig }) {
           {capabilities.items.map(({ icon: Icon, title, desc }, i) => (
             <Reveal key={title} delay={i * 70}>
               <Card className="h-full p-6">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-lp-tint text-lp-brand">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl lp-tile">
                   <Icon className="h-5 w-5" />
                 </span>
                 <h3 className="mt-4 font-display text-base font-semibold text-lp-heading">{title}</h3>

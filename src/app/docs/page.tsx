@@ -73,7 +73,7 @@ export default function DocsPage() {
               return (
                 <Link key={section.title} href={href} className="group block h-full">
                   <Card className="h-full p-6" dots={false}>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-lp-brandLit text-white">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl lp-tile">
                       <Icon className="h-5 w-5" />
                     </div>
                     <h2 className="mt-4 font-display text-lg font-semibold text-lp-heading">
