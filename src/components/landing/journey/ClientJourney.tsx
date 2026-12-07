@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useTransform } from 'framer-motion'
-import { ArrowRight, MoveRight } from 'lucide-react'
+import { ArrowRight, ChevronsDown, MoveRight } from 'lucide-react'
 import { useRef } from 'react'
 import { signupUrl, PRIMARY_CTA } from '@/lib/cta'
 import { Reveal } from '@/components/landing/Reveal'
@@ -79,6 +79,7 @@ export function ClientJourney() {
   const reduced = useReducedMotion()
   const mode = useLayoutMode()
   const trackRef = useRef<HTMLDivElement>(null)
+  const endRef = useRef<HTMLDivElement>(null)
   const { slot, scene, act, intro, beat, progress } = useJourney(trackRef, reduced)
   const live = SCENES[scene]
   const viewportH = useViewportHeight()
@@ -214,6 +215,19 @@ export function ClientJourney() {
                     </Frame>
                   </div>
                 </div>
+
+                {/* Skip: the sticky box only exists while the demo is pinned, so
+                    this appears for exactly that stretch of the scroll. */}
+                <button
+                  type="button"
+                  onClick={() =>
+                    endRef.current?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+                  }
+                  className="absolute bottom-6 right-0 z-30 inline-flex items-center gap-2 rounded-full border border-stone-200/80 bg-white/95 px-4 py-2 text-[13px] font-semibold text-lp-heading shadow-[0_8px_24px_-12px_rgba(28,25,23,0.35)] backdrop-blur transition hover:bg-white hover:text-lp-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lp-brand"
+                >
+                  Skip demo
+                  <ChevronsDown className="h-4 w-4" aria-hidden />
+                </button>
               </div>
             </div>
           </div>
@@ -242,7 +256,7 @@ export function ClientJourney() {
       )}
 
       {/* ── The resolution beat ────────────────────────────────────────── */}
-      <div className="mx-auto max-w-[1400px] px-5 pb-16 pt-16 sm:px-7 sm:pb-24 sm:pt-24">
+      <div ref={endRef} className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pb-16 pt-16 sm:px-7 sm:pb-24 sm:pt-24">
         <div className="rounded-lp-card border border-[rgba(194,65,12,0.12)] bg-lp-tint px-7 py-10 sm:px-12 sm:py-12">
           <div className="grid items-end gap-8 sm:grid-cols-12 sm:gap-12">
             <Reveal className="sm:col-span-7">

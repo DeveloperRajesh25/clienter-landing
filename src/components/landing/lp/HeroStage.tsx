@@ -144,7 +144,13 @@ export function HeroStage({ children }: { children: ReactNode }) {
       <div
         ref={groundRef}
         aria-hidden
-        className="lp-ground pointer-events-none absolute bottom-0 left-3 right-3 top-3 overflow-hidden rounded-[1.75rem] text-white will-change-[clip-path] sm:left-5 sm:right-5 sm:top-5 sm:rounded-lp"
+        className="lp-ground pointer-events-none absolute bottom-0 left-3 right-3 top-3 overflow-hidden rounded-[1.75rem] text-white will-change-[clip-path] sm:left-5 sm:right-5 sm:top-5 sm:rounded-lp [--hr:1.75rem] sm:[--hr:2.5rem]"
+        // First paint (SSR, before the effect runs) must already be the inset
+        // 1400px width, or the ground flashes full-width then snaps in.
+        style={{
+          clipPath:
+            'inset(0 max(4px, calc((100% - 1400px) / 2)) 0 max(4px, calc((100% - 1400px) / 2)) round var(--hr))',
+        }}
       >
         <span className="lp-dots-on-brand" />
         <div ref={fxRef} className="hero-fx" data-on="false">

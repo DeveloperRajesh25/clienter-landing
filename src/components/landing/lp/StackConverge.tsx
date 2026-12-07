@@ -148,7 +148,7 @@ export function StackConverge() {
       <Reveal delay={120}>
         <div
           ref={stageRef}
-          className="sc-stage relative mx-auto mt-8 hidden w-full max-w-[1020px] lg:block"
+          className="sc-stage relative mx-auto mt-4 hidden w-full max-w-[900px] lg:block"
           style={{ aspectRatio: `${VB.w} / ${VB.h}` }}
           onMouseLeave={() => setActive(null)}
         >

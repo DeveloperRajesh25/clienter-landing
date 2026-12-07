@@ -26,7 +26,7 @@ const SOCIAL_ICONS = [
 export function SiteFooter({ dark = false }: { dark?: boolean }) {
   const block = dark
     ? 'border border-white/10 bg-espresso'
-    : 'border border-[rgba(194,65,12,0.12)] bg-gradient-to-b from-white to-[#fff4ea] shadow-lp-card'
+    : ''
   const heading = dark ? 'text-white' : 'text-lp-heading'
   const body = dark ? 'text-stone-400' : 'text-lp-copy'
   const muted = dark ? 'text-stone-500' : 'text-lp-muted'
@@ -38,12 +38,12 @@ export function SiteFooter({ dark = false }: { dark?: boolean }) {
   return (
     <footer className="px-3 pb-3 sm:px-5 sm:pb-5">
       <div
-        className={`relative mx-auto w-full max-w-[1400px] overflow-hidden rounded-[1.75rem] sm:rounded-lp ${block}`}
+        className={`relative mx-auto w-full max-w-[1400px] overflow-hidden ${dark ? 'rounded-[1.75rem] sm:rounded-lp ' : ''}${block}`}
       >
         {/* One warm bloom in the upper-left, the only decoration down here. */}
         <div
           aria-hidden
-          className={`pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full blur-3xl ${
+          className={`${dark ? '' : 'hidden '}pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full blur-3xl ${
             dark
               ? 'bg-[radial-gradient(circle,rgba(249,115,22,0.16),transparent_65%)]'
               : 'bg-[radial-gradient(circle,rgba(249,115,22,0.12),transparent_65%)]'

@@ -184,7 +184,7 @@ export default function LandingPage() {
             </Reveal>
 
             <Reveal delay={160}>
-              <p className="mx-auto mt-6 max-w-[86ch] text-balance text-[15px] leading-[1.6] text-white/95 sm:text-[16px]">
+              <p className="mx-auto mt-6 max-w-[86ch] text-balance text-[15px] leading-[1.6] text-white/75 sm:text-[16px]">
                 Leads, quotes, contracts, projects, client portal and invoices in one login. Built
                 for agencies and freelancers, with GST-ready invoicing in India.
               </p>
@@ -217,12 +217,12 @@ export default function LandingPage() {
             {/* Plain CSS fade-in rather than <Reveal>'s IntersectionObserver, so
                 this paints immediately instead of waiting on a scroll check. */}
             <div
-              className="animate-fade-in mt-11 flex max-w-4xl flex-wrap items-center justify-center gap-x-7 gap-y-2.5 text-[13px] font-medium text-white"
+              className="animate-fade-in mt-11 flex max-w-4xl flex-wrap items-center justify-center gap-x-7 gap-y-2.5 text-[13px] font-medium text-white/65"
               style={{ animationDelay: '300ms' }}
             >
               {TRUST.map(({ icon: Icon, label }) => (
                 <span key={label} className="inline-flex items-center gap-1.5">
-                  <Icon className="h-4 w-4 text-white/80" />
+                  <Icon className="h-4 w-4 text-white/55" />
                   {label}
                 </span>
               ))}
@@ -267,7 +267,7 @@ export default function LandingPage() {
             is gone; the live diagram is the argument. Owner asked for this
             6 Dec: visual-first, logos from /public, mouse-reactive. */}
         <ExpandBand id="problem" className="py-4">
-          <div className="px-6 py-16 sm:px-12 sm:py-24">
+          <div className="px-6 py-10 sm:px-12 sm:py-14">
             <StackConverge />
           </div>
         </ExpandBand>
